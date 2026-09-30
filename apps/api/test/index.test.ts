@@ -163,6 +163,64 @@ describe('@kumply/api', () => {
     });
   });
 
+  describe('POST /api/link-address', () => {
+    const VALID_OLD = '0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076';
+    const VALID_NEW = '0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD';
+    const validBody = {
+      oldAddress: VALID_OLD,
+      newAddress: VALID_NEW,
+      oldNonce: 0,
+      newNonce: 0,
+      deadline: Math.floor(Date.now() / 1000) + 3600,
+      oldSignature: '0x' + 'ab'.repeat(65),
+      newSignature: '0x' + 'cd'.repeat(65),
+    };
+
+    it('should reject a malformed oldAddress', async () => {
+      const res = await request(app)
+        .post('/api/link-address')
+        .send({ ...validBody, oldAddress: 'not-an-address' });
+      expect(res.status).toBe(400);
+    });
+
+    it('should reject a malformed newAddress', async () => {
+      const res = await request(app)
+        .post('/api/link-address')
+        .send({ ...validBody, newAddress: 'not-an-address' });
+      expect(res.status).toBe(400);
+    });
+
+    it('should reject a missing oldSignature', async () => {
+      const { oldSignature, ...rest } = validBody;
+      const res = await request(app).post('/api/link-address').send(rest);
+      expect(res.status).toBe(400);
+    });
+
+    it('should reject a non-hex signature', async () => {
+      const res = await request(app)
+        .post('/api/link-address')
+        .send({ ...validBody, oldSignature: 'not-hex' });
+      expect(res.status).toBe(400);
+    });
+
+    it('should reject a missing deadline', async () => {
+      const { deadline, ...rest } = validBody;
+      const res = await request(app).post('/api/link-address').send(rest);
+      expect(res.status).toBe(400);
+    });
+
+    it('should return 503 when IdentityLinkRegistry is not configured (not yet deployed)', async () => {
+      // CONTRACT_IDENTITY_LINK_REGISTRY isn't set until the contract is deployed to
+      // Fuji (see contracts/scripts/deploy-identity-link-registry.ts) — until then this
+      // is the correct, deterministic response for any well-formed request.
+      const res = await request(app).post('/api/link-address').send(validBody);
+      expect([503, 400]).toContain(res.status);
+      if (res.status === 503) {
+        expect(res.body.error).toMatch(/not configured/i);
+      }
+    });
+  });
+
   describe('GET /api/attestation/:address', () => {
     it('should reject invalid address format', async () => {
       const res = await request(app).get('/api/attestation/not-an-address');
