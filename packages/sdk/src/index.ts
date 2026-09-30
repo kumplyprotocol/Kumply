@@ -10,10 +10,12 @@ export type {
   NetworkConfig,
   L1Validator,
   L1ValidatorSet,
+  LinkedIdentity,
 } from "./types";
 export {
   ATTESTATION_STORE_ABI,
   COMPLIANCE_GATE_ABI,
+  IDENTITY_LINK_REGISTRY_ABI,
 } from "./contracts";
 export {
   FUJI_CONFIG,

@@ -217,6 +217,106 @@ export const ATTESTATION_STORE_ABI = [
   },
 ] as const;
 
+/** ABI for IdentityLinkRegistry contract (Fuji only) */
+export const IDENTITY_LINK_REGISTRY_ABI = [
+  // ── Read: link-graph state ────────────────────────────────────────────
+  {
+    inputs: [{ name: "addr", type: "address" }],
+    name: "canonicalOf",
+    outputs: [{ name: "", type: "address" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ name: "addr", type: "address" }],
+    name: "isLinked",
+    outputs: [{ name: "", type: "bool" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ name: "addr", type: "address" }],
+    name: "groupSizeOf",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ name: "", type: "address" }],
+    name: "nonces",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { name: "oldAddress", type: "address" },
+      { name: "newAddress", type: "address" },
+      { name: "oldNonce", type: "uint256" },
+      { name: "newNonce", type: "uint256" },
+      { name: "deadline", type: "uint256" },
+    ],
+    name: "hashLinkRequest",
+    outputs: [{ name: "", type: "bytes32" }],
+    stateMutability: "view",
+    type: "function",
+  },
+
+  // ── Write: verifier actions ───────────────────────────────────────────
+  {
+    inputs: [
+      { name: "oldAddress", type: "address" },
+      { name: "newAddress", type: "address" },
+      { name: "oldNonce", type: "uint256" },
+      { name: "newNonce", type: "uint256" },
+      { name: "deadline", type: "uint256" },
+      { name: "oldSig", type: "bytes" },
+      { name: "newSig", type: "bytes" },
+    ],
+    name: "linkAddress",
+    outputs: [{ name: "canonicalRoot", type: "address" }],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ name: "addr", type: "address" }],
+    name: "revokeLink",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+
+  // ── Write: self-service ────────────────────────────────────────────────
+  {
+    inputs: [],
+    name: "bumpNonce",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+
+  // ── Events ────────────────────────────────────────────────────────────
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, name: "oldAddress", type: "address" },
+      { indexed: true, name: "newAddress", type: "address" },
+      { indexed: true, name: "canonicalRoot", type: "address" },
+    ],
+    name: "LinkCreated",
+    type: "event",
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: true, name: "addr", type: "address" },
+      { indexed: true, name: "canonicalRoot", type: "address" },
+    ],
+    name: "LinkRevoked",
+    type: "event",
+  },
+] as const;
+
 /** ABI for ComplianceGate contract */
 export const COMPLIANCE_GATE_ABI = [
   {
