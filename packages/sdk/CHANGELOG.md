@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
 ### Added
 - `checkErc8004Agent(agentId, { identityRegistry? })`: reads an ERC-8004 agent's owner and `agentWallet` from the Identity Registry and checks both against KUMPLY attestations. Returns `principalVerified`, `principalIsVerifiedBusiness`, `walletIsVerifiedAgent` and the details of each party. Read-only.
