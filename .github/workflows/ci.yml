@@ -65,6 +65,33 @@ jobs:
       - name: Run SDK tests
         run: pnpm --filter @kumply/sdk test
 
+  # ── CLI + MCP server: build + test (read-only wrappers over the SDK)
+  cli-mcp:
+    name: CLI and MCP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build CLI and MCP
+        run: pnpm --filter @kumply/cli --filter @kumply/mcp build
+
+      - name: Run CLI and MCP tests
+        run: pnpm --filter @kumply/cli --filter @kumply/mcp test
+
   # ── API: build ────────────────────────────────────────────────
   api:
     name: API
