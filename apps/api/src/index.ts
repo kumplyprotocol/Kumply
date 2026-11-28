@@ -5,10 +5,11 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import crypto from 'crypto';
-import { createPublicClient, createWalletClient, http } from 'viem';
+import { BaseError, ContractFunctionRevertedError, createPublicClient, createWalletClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { avalancheFuji } from 'viem/chains';
 import { KumplyClient, ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from '@kumply/sdk';
+import { isUndeployedSmartAccountSignature } from './link-signatures';
 
 dotenv.config({ path: '../../.env' });
 
@@ -479,6 +480,29 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
       return;
     }
 
+    // viem accepted the signatures, but it also accepts ERC-6492 signatures from smart accounts
+    // that are not deployed yet. The registry checks on-chain with EOA/ERC-1271 only, so reject
+    // that case here instead of sending a linkAddress tx that would revert.
+    const [oldCode, newCode] = await Promise.all([
+      publicClient.getCode({ address: oldAddress }),
+      publicClient.getCode({ address: newAddress }),
+    ]);
+    for (const [addr, code, sig] of [
+      [oldAddress, oldCode, oldSignature],
+      [newAddress, newCode, newSignature],
+    ] as const) {
+      if (isUndeployedSmartAccountSignature(code, sig)) {
+        log('WARN', 'link_smart_account_not_deployed', { address: addr });
+        res.status(400).json({
+          error: 'Smart account not deployed',
+          code: 'SMART_ACCOUNT_NOT_DEPLOYED',
+          address: addr,
+          hint: 'Deploy the smart account first (any first UserOperation does it), then sign the link request again.',
+        });
+        return;
+      }
+    }
+
     const oldStatus = await kumplyClient.verify(oldAddress);
     if (!oldStatus.verified) {
       res.status(400).json({ error: 'oldAddress does not hold a valid attestation' });
@@ -498,6 +522,31 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
 
     if (!alreadyLinked) {
       log('AUDIT', 'link_creating', { oldAddress, newAddress, tier: oldStatus.tier });
+
+      // Simulate first so a request the registry would reject (bad nonce, expired deadline,
+      // already attested, ERC-1271 wallet that rejects the signature) gets a 400 with the
+      // contract's own error name, and no gas is spent on a reverting tx.
+      try {
+        await publicClient.simulateContract({
+          account,
+          address: identityLinkRegistryAddress,
+          abi: IDENTITY_LINK_REGISTRY_ABI,
+          functionName: 'linkAddress',
+          args: [oldAddress, newAddress, oldNonce, newNonce, deadline, oldSignature as `0x${string}`, newSignature as `0x${string}`],
+        });
+      } catch (simError) {
+        const reverted =
+          simError instanceof BaseError
+            ? simError.walk((e) => e instanceof ContractFunctionRevertedError)
+            : null;
+        if (reverted instanceof ContractFunctionRevertedError) {
+          const reason = reverted.data?.errorName ?? 'reverted';
+          log('WARN', 'link_simulation_reverted', { oldAddress, newAddress, reason });
+          res.status(400).json({ error: 'Link request rejected by the registry', reason });
+          return;
+        }
+        throw simError;
+      }
 
       // Gas pinned for the same reason issueAttestation is below — Fuji's RPC has a
       // documented history of returning absurd eth_estimateGas values.

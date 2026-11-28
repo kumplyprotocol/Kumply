@@ -1,5 +1,12 @@
 export { KumplyClient } from "./client";
 export { meetsTierRequirement } from "./tier";
+export {
+  buildLinkRequestTypedData,
+  LINK_REQUEST_TYPES,
+  LINK_REQUEST_DOMAIN_NAME,
+  LINK_REQUEST_DOMAIN_VERSION,
+} from "./link";
+export type { LinkRequestMessage, LinkRequestTypedData } from "./link";
 export type {
   AttestationResult,
   Attestation,

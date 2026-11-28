@@ -11,6 +11,7 @@ import type {
 import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from "./contracts";
 import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER } from "./constants";
 import { meetsTierRequirement } from "./tier";
+import { buildLinkRequestTypedData, type LinkRequestTypedData } from "./link";
 
 /**
  * Viem chain definition for the KUMPLY Compliance L1 (Deploy-Ready).
@@ -410,6 +411,42 @@ export class KumplyClient {
       args: [address],
     });
     return result as bigint;
+  }
+
+  /**
+   * Read both registry nonces and build the EIP-712 LinkRequest that both wallets must sign.
+   * Each wallet signs the returned object as-is: an EOA with `signTypedData`, a smart account
+   * through its own SDK (checked on-chain with ERC-1271, so it must already be deployed).
+   * @param oldAddress - Address that already holds a valid attestation
+   * @param newAddress - Address to link to that identity
+   * @param validForSeconds - How long the signatures stay valid. Default 15 minutes.
+   */
+  async prepareLinkRequest(
+    oldAddress: string,
+    newAddress: string,
+    validForSeconds = 15 * 60
+  ): Promise<LinkRequestTypedData> {
+    this.assertAddress(oldAddress);
+    this.assertAddress(newAddress);
+    if (oldAddress.toLowerCase() === newAddress.toLowerCase()) {
+      throw new Error("@kumply/sdk: oldAddress and newAddress must be different.");
+    }
+    if (!Number.isInteger(validForSeconds) || validForSeconds <= 0) {
+      throw new Error(`@kumply/sdk: validForSeconds must be a positive integer (got ${validForSeconds}).`);
+    }
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+    const [oldNonce, newNonce] = await Promise.all([this.getLinkNonce(oldAddress), this.getLinkNonce(newAddress)]);
+    return buildLinkRequestTypedData({
+      chainId: this.chainId,
+      registryAddress,
+      message: {
+        oldAddress,
+        newAddress,
+        oldNonce,
+        newNonce,
+        deadline: BigInt(Math.floor(Date.now() / 1000) + validForSeconds),
+      },
+    });
   }
 
   /**
