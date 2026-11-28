@@ -147,6 +147,12 @@
     "subtitle": "Agrega verificación de compliance a tu app en menos de 10 minutos con nuestro SDK de TypeScript.",
     "step1": "1. Instalar el SDK",
     "step2": "2. Verificar si un Usuario está Verificado",
+    "toolsTitle": "Sin código: CLI y servidor MCP",
+    "toolsSubtitle": "Dos herramientas de solo lectura construidas sobre el mismo SDK. Ninguna pide llave privada, firma ni emite nada.",
+    "cliTitle": "@kumply/cli",
+    "cliNote": "Revisa una dirección desde la terminal. check regresa un código de salida, así que sirve como filtro en un script o en CI. La red por defecto es mainnet; usa --network fuji para atestaciones de prueba.",
+    "mcpTitle": "@kumply/mcp",
+    "mcpNote": "Permite que Claude, Cursor o cualquier cliente MCP consulte una atestación y la compare contra un requisito (nivel de persona, empresa o agente). Mismas reglas de tiers que el SDK.",
     "step3": "3. Contratos en Vivo — Mainnet y Fuji",
     "contractsTitle": "Direcciones de Contratos",
     "attestationStore": "AttestationStore",
@@ -423,6 +429,7 @@
       "quickstart": "Inicio rápido",
       "contracts": "Smart Contracts",
       "sdk": "Referencia SDK",
+      "tools": "CLI y MCP",
       "api": "REST API",
       "l1": "KUMPLY L1",
       "kya": "KYA Tier 5",
@@ -467,6 +474,13 @@
       "title": "Referencia del SDK",
       "subtitle": "TypeScript-first, construido sobre viem. Tree-shakable, sin dependencias runtime más allá de viem.",
       "note": "La referencia completa de la API y los tipos viven en el paquete @kumply/sdk. Todas las lecturas son sin gas; las escrituras requieren rol de verifier."
+    },
+    "tools": {
+      "title": "CLI y servidor MCP",
+      "subtitle": "Herramientas de solo lectura sobre el SDK, para la terminal y para asistentes de IA.",
+      "cliTitle": "Línea de comandos (@kumply/cli)",
+      "mcpTitle": "Servidor MCP (@kumply/mcp)",
+      "note": "Las dos solo leen. Sin llave privada, sin firmas, sin emitir. Los tiers 1-3 son una escalera para personas; 4 (empresa) y 5 (agente) son categorías exactas, así que una empresa o un agente nunca pasa un check de persona. Mainnet opera como beta de solo lectura; Fuji tiene atestaciones de prueba."
     },
     "api": {
       "title": "REST API",

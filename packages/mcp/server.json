@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kumplyprotocol/kumply",
+  "title": "KUMPLY",
+  "description": "Read-only checks of KUMPLY KYC, KYB and KYA attestations on Avalanche C-Chain.",
+  "repository": {
+    "url": "https://github.com/kumplyprotocol/Kumply",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "websiteUrl": "https://kumply.xyz/docs#tools",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@kumply/mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KUMPLY_NETWORK",
+          "description": "Default network for tool calls: mainnet or fuji (testnet). Defaults to mainnet.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "default": "mainnet",
+          "choices": ["mainnet", "fuji"]
+        },
+        {
+          "name": "KUMPLY_RPC_URL",
+          "description": "Optional RPC endpoint used for every read instead of the public Avalanche RPC.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

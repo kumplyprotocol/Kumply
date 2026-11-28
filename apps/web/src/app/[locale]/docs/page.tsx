@@ -99,12 +99,13 @@ export default function DocsPage() {
     { id: "quickstart", num: "02", label: t("toc.quickstart") },
     { id: "contracts", num: "03", label: t("toc.contracts") },
     { id: "sdk", num: "04", label: t("toc.sdk") },
-    { id: "api", num: "05", label: t("toc.api") },
-    { id: "l1", num: "06", label: t("toc.l1") },
-    { id: "kya", num: "07", label: t("toc.kya") },
-    { id: "tiers", num: "08", label: t("toc.tiers") },
-    { id: "architecture", num: "09", label: t("toc.architecture") },
-    { id: "resources", num: "10", label: t("toc.resources") },
+    { id: "tools", num: "05", label: t("toc.tools") },
+    { id: "api", num: "06", label: t("toc.api") },
+    { id: "l1", num: "07", label: t("toc.l1") },
+    { id: "kya", num: "08", label: t("toc.kya") },
+    { id: "tiers", num: "09", label: t("toc.tiers") },
+    { id: "architecture", num: "10", label: t("toc.architecture") },
+    { id: "resources", num: "11", label: t("toc.resources") },
   ];
 
   return (
@@ -284,7 +285,7 @@ await client.isVerified(address);        // → boolean
 await client.isPersonAtLeast(address, TIER.STANDARD); // → boolean (person, tier 2-3)
 await client.isBusiness(address);        // → boolean (exactly tier 4)
 await client.isAgent(address);           // → boolean (exactly tier 5)
-await client.getTotalAttestations();     // → bigint
+await client.getTotalAttestations();     // → number
 await client.getVerificationFee();       // → wei (current pay-per-use price)
 
 // Network info
@@ -296,9 +297,40 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
             </p>
           </section>
 
+          {/* 05 CLI + MCP */}
+          <section className="glass-card" style={SECTION_PADDING}>
+            <SectionHead id="tools" num="05" title={t("tools.title")} subtitle={t("tools.subtitle")} />
+            <div style={{ marginBottom: "1rem" }}>
+              <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("tools.cliTitle")}</h4>
+              <code style={CODE_BLOCK}>{`npm install -g @kumply/cli
+
+kumply verify <address> --network fuji
+kumply check <address> --person 2     # person at level 2 or 3
+kumply check <address> --business     # exactly tier 4
+kumply check <address> --agent        # exactly tier 5
+kumply stats | tiers | deployments
+
+# exit code: 0 meets, 1 does not, 2 error. --json for machine output.`}</code>
+            </div>
+            <div style={{ marginBottom: "1rem" }}>
+              <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("tools.mcpTitle")}</h4>
+              <code style={CODE_BLOCK}>{`# Claude Code
+claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
+
+# Claude Desktop, Cursor and other mcpServers configs
+{ "mcpServers": { "kumply": {
+    "command": "npx", "args": ["-y", "@kumply/mcp"],
+    "env": { "KUMPLY_NETWORK": "mainnet" } } } }
+
+# tools: verify_address, check_requirement, network_stats,
+#        list_tiers, get_deployments`}</code>
+            </div>
+            <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--text-secondary)" }}>{t("tools.note")}</p>
+          </section>
+
           {/* 05 API */}
           <section className="glass-card" style={SECTION_PADDING}>
-            <SectionHead id="api" num="05" title={t("api.title")} subtitle={t("api.subtitle")} />
+            <SectionHead id="api" num="06" title={t("api.title")} subtitle={t("api.subtitle")} />
             <div style={{ display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
               <div style={{ padding: "0.85rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
                 <code style={{ fontSize: "0.78rem", color: "var(--accent-light)", fontFamily: "monospace" }}>GET /health</code>
@@ -331,7 +363,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
 
           {/* 06 L1 */}
           <section className="glass-card" style={SECTION_PADDING}>
-            <SectionHead id="l1" num="06" title={t("l1.title")} subtitle={t("l1.subtitle")} />
+            <SectionHead id="l1" num="07" title={t("l1.title")} subtitle={t("l1.subtitle")} />
             <AddressRow label="Subnet ID" value={L1_SUBNET_ID} href={`https://subnets-test.avax.network/subnets/${L1_SUBNET_ID}`} />
             <AddressRow label="Blockchain ID" value={L1_BLOCKCHAIN_ID} href={`https://subnets-test.avax.network/blockchain/${L1_BLOCKCHAIN_ID}`} />
             <AddressRow label="Chain ID" value="43210" />
@@ -349,7 +381,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
 
           {/* 07 KYA — destacado */}
           <section className="glass-card" style={{ ...SECTION_PADDING, border: "1px solid var(--accent-light)" }}>
-            <SectionHead id="kya" num="07" title={t("kya.title")} subtitle={t("kya.subtitle")} />
+            <SectionHead id="kya" num="08" title={t("kya.title")} subtitle={t("kya.subtitle")} />
             <div style={{ display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
               {[
                 { l: t("kya.f1.label"), v: t("kya.f1.value") },
@@ -374,7 +406,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
 
           {/* 08 TIERS */}
           <section className="glass-card" style={SECTION_PADDING}>
-            <SectionHead id="tiers" num="08" title={t("tiers.title")} subtitle={t("tiers.subtitle")} />
+            <SectionHead id="tiers" num="09" title={t("tiers.title")} subtitle={t("tiers.subtitle")} />
             <div style={{ display: "grid", gap: "0.6rem" }}>
               {[
                 { n: "1", k: "tierOne" },
@@ -398,7 +430,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
 
           {/* 09 ARCHITECTURE */}
           <section className="glass-card" style={SECTION_PADDING}>
-            <SectionHead id="architecture" num="09" title={t("architecture.title")} subtitle={t("architecture.subtitle")} />
+            <SectionHead id="architecture" num="10" title={t("architecture.title")} subtitle={t("architecture.subtitle")} />
             <ul style={{ margin: 0, paddingLeft: "1.1rem", color: "var(--text-primary)", fontSize: "0.88rem", lineHeight: 1.85 }}>
               <li>
                 <a href={`${REPO}/blob/main/docs/diagrams/architecture.md`} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-light)" }}>
@@ -413,7 +445,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
 
           {/* 10 RESOURCES */}
           <section className="glass-card" style={SECTION_PADDING}>
-            <SectionHead id="resources" num="10" title={t("resources.title")} subtitle={t("resources.subtitle")} />
+            <SectionHead id="resources" num="11" title={t("resources.title")} subtitle={t("resources.subtitle")} />
             <div style={{ display: "grid", gap: "0.6rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))" }}>
               <a href={REPO} target="_blank" rel="noopener noreferrer" className="docs-resource">
                 <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-primary)" }}>GitHub</span>

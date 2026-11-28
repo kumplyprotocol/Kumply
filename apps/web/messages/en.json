@@ -147,6 +147,12 @@
     "subtitle": "Add compliance checks to your app in under 10 minutes with our TypeScript SDK.",
     "step1": "1. Install the SDK",
     "step2": "2. Check if a User is Verified",
+    "toolsTitle": "No code: CLI and MCP server",
+    "toolsSubtitle": "Two read-only tools built on the same SDK. Neither one takes a private key, signs or issues anything.",
+    "cliTitle": "@kumply/cli",
+    "cliNote": "Check an address from the terminal. check sets the exit code, so it works as a gate in a script or a CI job. Default network is mainnet; use --network fuji for test attestations.",
+    "mcpTitle": "@kumply/mcp",
+    "mcpNote": "Lets Claude, Cursor or any MCP client look up an attestation and check it against a requirement (person level, business or agent). Same tier rules as the SDK.",
     "step3": "3. Live Contracts — Mainnet & Fuji",
     "contractsTitle": "Contract Addresses",
     "attestationStore": "AttestationStore",
@@ -423,6 +429,7 @@
       "quickstart": "Quickstart",
       "contracts": "Smart Contracts",
       "sdk": "SDK Reference",
+      "tools": "CLI & MCP",
       "api": "REST API",
       "l1": "KUMPLY L1",
       "kya": "KYA Tier 5",
@@ -467,6 +474,13 @@
       "title": "SDK Reference",
       "subtitle": "TypeScript-first, built on viem. Tree-shakable, zero runtime dependencies beyond viem.",
       "note": "Full API reference and type definitions live in the @kumply/sdk package. All reads are gas-free; writes require a verifier role."
+    },
+    "tools": {
+      "title": "CLI & MCP server",
+      "subtitle": "Read-only tools on top of the SDK, for the terminal and for AI assistants.",
+      "cliTitle": "Command line (@kumply/cli)",
+      "mcpTitle": "MCP server (@kumply/mcp)",
+      "note": "Both only read. No private key, no signing, no issuing. Tiers 1-3 are a ladder for people; 4 (business) and 5 (agent) are exact categories, so a business or an agent never passes a person check. Mainnet runs as a read-only beta; Fuji has test attestations."
     },
     "api": {
       "title": "REST API",
