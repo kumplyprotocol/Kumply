@@ -63,6 +63,7 @@ const content = {
     statusTitle: "Where this stands",
     statusBody: "Everything above runs on Avalanche Fuji testnet. Attestations used for testing are demo attestations issued directly by KUMPLY's team, not a real KYC, KYB, or KYA check. Mainnet C-Chain stays at zero attestations issued until Sumsub production is active.",
     legalNote: "This is not legal advice. Each builder reviews the rules of their own jurisdiction.",
+    linksHackathon: "Hackathon kit",
     linksIntro: "Read the full integration guide",
     linksDevelopers: "SDK docs",
     linksDocs: "Technical docs",
@@ -120,6 +121,7 @@ const content = {
     statusTitle: "Dónde está esto hoy",
     statusBody: "Todo lo anterior corre en la testnet Fuji de Avalanche. Las attestations usadas para pruebas son attestations de demo emitidas directamente por el equipo de KUMPLY, no una revisión real de KYC, KYB o KYA. Mainnet C-Chain se mantiene en cero attestations emitidas hasta que Sumsub producción esté activo.",
     legalNote: "Esto no es asesoría legal. Cada builder revisa las reglas de su jurisdicción.",
+    linksHackathon: "Kit para hackathons",
     linksIntro: "Lee la guía completa de integración",
     linksDevelopers: "Documentación del SDK",
     linksDocs: "Documentación técnica",
@@ -166,6 +168,8 @@ export default async function BuildPage() {
       <p className="build-legal">{t.legalNote}</p>
 
       <p className="build-links">
+        <Link href="/hackathon">{t.linksHackathon}</Link>
+        {" · "}
         <Link href="/blog/building-with-kumply-kyc-kyb-kya">{t.linksIntro}</Link>
         {" · "}
         <Link href="/developers">{t.linksDevelopers}</Link>
