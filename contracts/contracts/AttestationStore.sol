@@ -34,12 +34,18 @@ contract AttestationStore is AccessControl, Pausable {
     error InvalidExpiry();
     /// @notice Thrown when querying an expired attestation
     error ExpiredAttestation();
-    /// @notice Thrown when a DApp calls checkCompliance without the required read fee
-    error InsufficientFee();
-    /// @notice Thrown when withdrawFees is called with no accumulated balance
+    /// @notice Thrown when a charged checkCompliance call does not send exactly the read fee
+    error IncorrectFee(uint256 expected, uint256 sent);
+    /// @notice Thrown when withdrawFees is called with no uncollected fees
     error NoFeesToWithdraw();
-    /// @notice Thrown when the AVAX transfer in withdrawFees fails
+    /// @notice Thrown when an AVAX transfer (fee withdrawal or refund) fails
     error TransferFailed();
+    /// @notice Thrown when a proposed fee is above MAX_VERIFICATION_FEE
+    error FeeAboveMax(uint256 fee, uint256 max);
+    /// @notice Thrown when applying or cancelling with no fee change pending
+    error NoPendingFeeChange();
+    /// @notice Thrown when applying a fee change before its effective time
+    error FeeChangeNotReady(uint256 effectiveAt);
 
     // ──────────────────────────────────────────────────────────────────
     //  Data Structures
@@ -76,12 +82,27 @@ contract AttestationStore is AccessControl, Pausable {
     /// @notice Counter of total attestations ever issued
     uint256 public totalAttestations;
 
+    /// @notice Hard upper bound for verificationFee, fixed at deployment. No admin can exceed it.
+    uint256 public constant MAX_VERIFICATION_FEE = 0.01 ether;
+
+    /// @notice Minimum notice between proposing a fee change and applying it
+    uint256 public constant FEE_CHANGE_DELAY = 7 days;
+
     /// @notice Per-call read fee (in wei) that non-subscribed DApps pay via checkCompliance
-    /// @dev Represents the "Verify Once" model: ~$0.50 in AVAX. Set by admin. Default: 0.
+    /// @dev Represents the "Verify Once" model. Changed only through propose/apply. Default: 0.
     uint256 public verificationFee;
+
+    /// @notice Fee announced by proposeVerificationFee, applicable at pendingFeeEffectiveAt
+    uint256 public pendingVerificationFee;
+
+    /// @notice Timestamp after which the pending fee can be applied; 0 when nothing is pending
+    uint256 public pendingFeeEffectiveAt;
 
     /// @notice Cumulative fees collected from DApp compliance checks
     uint256 public totalFeesCollected;
+
+    /// @notice Cumulative fees already sent to the admin by withdrawFees
+    uint256 public totalFeesWithdrawn;
 
     /// @notice Addresses exempt from per-call fees (L1 ComplianceGates with SaaS subscriptions)
     /// @dev Admin grants/revokes subscriptions via setSubscription(). Off-chain billing handled separately.
@@ -122,6 +143,12 @@ contract AttestationStore is AccessControl, Pausable {
 
     /// @notice Emitted when the per-call verification fee is updated
     event VerificationFeeUpdated(uint256 oldFee, uint256 newFee);
+
+    /// @notice Emitted when a fee change is announced
+    event VerificationFeeChangeProposed(uint256 currentFee, uint256 newFee, uint256 effectiveAt);
+
+    /// @notice Emitted when a pending fee change is cancelled
+    event VerificationFeeChangeCancelled(uint256 cancelledFee);
 
     /// @notice Emitted when a caller's SaaS subscription status changes
     event SubscriptionUpdated(address indexed caller, bool subscribed);
@@ -248,8 +275,11 @@ contract AttestationStore is AccessControl, Pausable {
     /// @notice Billable compliance check for DApps integrating the "Verify Once" model.
     ///         Collects the per-call read fee when a verified user is found.
     ///         Subscribed callers (L1 ComplianceGates with SaaS plans) are fee-exempt.
-    /// @dev Fee is only collected when the subject IS verified — failed checks do not charge.
-    ///      If the outer call reverts (e.g. insufficient tier in ComplianceGate), fee is also rolled back.
+    /// @dev Fee is only collected when the subject IS verified, failed checks do not charge.
+    ///      When a charge applies, msg.value must equal verificationFee exactly (no overpayment is
+    ///      kept). When no charge applies (unverified subject, subscribed caller, or fee 0), any
+    ///      msg.value is refunded to the caller, so the store never holds value it did not count.
+    ///      If the outer call reverts (e.g. insufficient tier in ComplianceGate), everything rolls back.
     /// @param _subject The address to check
     /// @return verified True if subject has a valid, non-expired attestation
     /// @return tier The KYC tier (0 if not verified)
@@ -258,9 +288,13 @@ contract AttestationStore is AccessControl, Pausable {
         bool ok = att.verified && att.expiry > uint64(block.timestamp);
 
         if (ok && !subscribedCallers[msg.sender] && verificationFee > 0) {
-            if (msg.value < verificationFee) revert InsufficientFee();
-            unchecked { totalFeesCollected += msg.value; }
+            if (msg.value != verificationFee) revert IncorrectFee(verificationFee, msg.value);
+            totalFeesCollected += msg.value;
             emit ComplianceChecked(msg.sender, _subject, msg.value);
+        } else if (msg.value > 0) {
+            // No state was changed above, so refunding last is safe against re-entry.
+            (bool refunded,) = payable(msg.sender).call{value: msg.value}("");
+            if (!refunded) revert TransferFailed();
         }
 
         return (ok, ok ? att.tier : 0);
@@ -270,13 +304,39 @@ contract AttestationStore is AccessControl, Pausable {
     //  Fee Administration
     // ──────────────────────────────────────────────────────────────────
 
-    /// @notice Admin sets the per-call read fee in wei for non-subscribed DApps
-    /// @dev Set to 0 to disable fees (e.g. during launch / incentive periods)
-    /// @param _fee The fee in wei (e.g. 500000000000000 for 0.0005 AVAX at $1000/AVAX ≈ $0.50)
-    function setVerificationFee(uint256 _fee) external onlyRole(DEFAULT_ADMIN_ROLE) {
+    /// @notice Admin announces a new per-call read fee. It can only take effect FEE_CHANGE_DELAY
+    ///         later, through applyVerificationFee, so integrators always get notice. A new
+    ///         proposal replaces any pending one and restarts the wait.
+    /// @dev Any value from 0 (fees off) up to MAX_VERIFICATION_FEE.
+    /// @param _fee The fee in wei
+    function proposeVerificationFee(uint256 _fee) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (_fee > MAX_VERIFICATION_FEE) revert FeeAboveMax(_fee, MAX_VERIFICATION_FEE);
+        uint256 effectiveAt = block.timestamp + FEE_CHANGE_DELAY;
+        pendingVerificationFee = _fee;
+        pendingFeeEffectiveAt = effectiveAt;
+        emit VerificationFeeChangeProposed(verificationFee, _fee, effectiveAt);
+    }
+
+    /// @notice Applies the announced fee once its effective time has passed. Callable by anyone.
+    function applyVerificationFee() external {
+        uint256 effectiveAt = pendingFeeEffectiveAt;
+        if (effectiveAt == 0) revert NoPendingFeeChange();
+        if (block.timestamp < effectiveAt) revert FeeChangeNotReady(effectiveAt);
         uint256 old = verificationFee;
-        verificationFee = _fee;
-        emit VerificationFeeUpdated(old, _fee);
+        uint256 newFee = pendingVerificationFee;
+        verificationFee = newFee;
+        pendingVerificationFee = 0;
+        pendingFeeEffectiveAt = 0;
+        emit VerificationFeeUpdated(old, newFee);
+    }
+
+    /// @notice Admin cancels the pending fee change
+    function cancelVerificationFeeChange() external onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (pendingFeeEffectiveAt == 0) revert NoPendingFeeChange();
+        uint256 cancelled = pendingVerificationFee;
+        pendingVerificationFee = 0;
+        pendingFeeEffectiveAt = 0;
+        emit VerificationFeeChangeCancelled(cancelled);
     }
 
     /// @notice Admin grants or revokes SaaS subscription status for a ComplianceGate address
@@ -288,10 +348,17 @@ contract AttestationStore is AccessControl, Pausable {
         emit SubscriptionUpdated(_caller, _subscribed);
     }
 
-    /// @notice Admin withdraws all accumulated compliance fees to their wallet
+    /// @notice Fees collected and not yet withdrawn
+    function withdrawableFees() public view returns (uint256) {
+        return totalFeesCollected - totalFeesWithdrawn;
+    }
+
+    /// @notice Admin withdraws the collected fees not yet withdrawn, and only those
+    /// @dev Pays out the accounted amount, not address(this).balance, so the books always match.
     function withdrawFees() external onlyRole(DEFAULT_ADMIN_ROLE) {
-        uint256 amount = address(this).balance;
+        uint256 amount = withdrawableFees();
         if (amount == 0) revert NoFeesToWithdraw();
+        totalFeesWithdrawn += amount;
         (bool ok,) = payable(msg.sender).call{value: amount}("");
         if (!ok) revert TransferFailed();
         emit FeesWithdrawn(msg.sender, amount);
@@ -323,7 +390,4 @@ contract AttestationStore is AccessControl, Pausable {
         eercToken = _eercToken;
         emit EercTokenUpdated(oldToken, _eercToken);
     }
-
-    /// @notice Accepts direct AVAX transfers (e.g. manual top-ups or fee overages)
-    receive() external payable {}
 }

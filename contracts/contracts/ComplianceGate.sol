@@ -26,8 +26,10 @@ contract ComplianceGate {
     error NotAdmin();
     /// @notice Thrown when an invalid tier is provided
     error InvalidRequiredTier();
-    /// @notice Thrown when caller does not include the required read fee in msg.value
-    error InsufficientFee();
+    /// @notice Thrown when a fee is due and msg.value is not exactly that fee
+    error IncorrectFee(uint256 expected, uint256 sent);
+    /// @notice Thrown when value is sent but no fee is due (fee is 0 or this gate is subscribed)
+    error UnexpectedValue();
 
     // ──────────────────────────────────────────────────────────────────
     //  State
@@ -79,22 +81,28 @@ contract ComplianceGate {
     //  Internal Helpers
     // ──────────────────────────────────────────────────────────────────
 
-    /// @dev Verifies compliance via AttestationStore. Forwards msg.value as read fee when required.
-    ///      Uses the fee-exempt verify() path for subscribed gates (SaaS model) or when fee is 0.
+    /// @dev Verifies compliance via AttestationStore. The gate never keeps value: when no fee is
+    ///      due (fee 0 or subscribed gate) any msg.value reverts, and when a fee is due msg.value
+    ///      must equal it exactly and all of it is forwarded to the store. The free verify() read
+    ///      runs first, so an unverified or under-tier caller is rejected before anything is paid.
     ///      Reverts with NotVerified or InsufficientTier on compliance failure.
     function _requireVerified(address subject) internal returns (uint32 tier) {
-        bool verified;
         uint256 fee = store.verificationFee();
-
-        if (fee > 0 && !store.subscribedCallers(address(this))) {
-            if (msg.value < fee) revert InsufficientFee();
-            (verified, tier) = store.checkCompliance{value: msg.value}(subject);
-        } else {
-            (verified, tier,,) = store.verify(subject);
+        bool feeDue = fee > 0 && !store.subscribedCallers(address(this));
+        if (feeDue) {
+            if (msg.value != fee) revert IncorrectFee(fee, msg.value);
+        } else if (msg.value > 0) {
+            revert UnexpectedValue();
         }
 
+        bool verified;
+        (verified, tier,,) = store.verify(subject);
         if (!verified) revert NotVerified();
         if (tier < requiredTier) revert InsufficientTier();
+
+        if (feeDue) {
+            store.checkCompliance{value: fee}(subject);
+        }
     }
 
     // ──────────────────────────────────────────────────────────────────
