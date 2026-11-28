@@ -49,21 +49,22 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
 
 `verify_address`, `check_requirement` and `network_stats` take an optional `network` (`mainnet` or `fuji`).
 
-Example `check_requirement` result on Fuji:
+Example `check_requirement` result on Fuji, with the seeded demo business used on
+[kumply.xyz/demo](https://kumply.xyz/demo) and `requirement: "business"`:
 
 ```json
 {
   "network": "fuji",
   "chainId": 43113,
-  "address": "0x08e8e969290bdf1a05484418505b0c52d778f9ba",
+  "address": "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076",
   "verified": true,
-  "tier": 5,
-  "tierName": "Agent",
-  "category": "agent",
-  "issuedAt": "2026-10-17T20:51:47.000Z",
-  "expiresAt": "2027-10-17T20:51:44.000Z",
+  "tier": 4,
+  "tierName": "Business",
+  "category": "business",
+  "issuedAt": "2026-07-17T01:21:21.000Z",
+  "expiresAt": "2027-07-17T01:21:12.000Z",
   "verifier": "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076",
-  "requirement": { "kind": "agent" },
+  "requirement": { "kind": "business" },
   "passes": true
 }
 ```

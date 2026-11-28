@@ -7,13 +7,18 @@ Licensed under the Apache License, Version 2.0. See the LICENSE file for terms.
 
 ---
 
-Third-party components:
+Third-party components (installed as dependencies, not bundled):
 
-  - OpenZeppelin Contracts (MIT License)
-    Copyright (c) OpenZeppelin
-    https://github.com/OpenZeppelin/openzeppelin-contracts
+  - @kumply/sdk (Apache License 2.0)
+    https://github.com/kumplyprotocol/Kumply/tree/main/packages/sdk
 
-  - viem (MIT License)
+  - MCP TypeScript SDK, @modelcontextprotocol/sdk (MIT License)
+    https://github.com/modelcontextprotocol/typescript-sdk
+
+  - zod (MIT License)
+    https://github.com/colinhacks/zod
+
+  - viem (MIT License), through @kumply/sdk
     https://github.com/wevm/viem
 
 ---

@@ -36,17 +36,20 @@ Options for every command:
 | `--rpc <url>` | Use your own RPC endpoint. |
 | `--json` | Print JSON instead of text. |
 
-Example on Fuji:
+Example on Fuji, with the seeded demo person used on [kumply.xyz/demo](https://kumply.xyz/demo):
 
 ```text
-$ kumply verify 0x08e8e969290bdf1a05484418505b0c52d778f9ba -n fuji
+$ kumply verify 0x1F98431c8aD98523631AE4a59f267346ea31F984 -n fuji
 Network:   Avalanche Fuji Testnet (43113)
-Address:   0x08e8e969290bdf1a05484418505b0c52d778f9ba
+Address:   0x1F98431c8aD98523631AE4a59f267346ea31F984
 Verified:  yes
-Tier:      5 (Agent, agent)
-Issued:    2026-10-17T20:51:47.000Z
-Expires:   2027-10-17T20:51:44.000Z
+Tier:      2 (Standard, person)
+Issued:    2026-07-17T02:11:42.000Z
+Expires:   2027-07-17T02:11:39.000Z
 Verifier:  0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076
+
+$ kumply check 0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076 --person 1 -n fuji
+FAIL  0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076 on fuji: needs a person at level 1 or higher (Tier 1-3), holds Tier 4 (Business, business)
 ```
 
 ## Using it in scripts
