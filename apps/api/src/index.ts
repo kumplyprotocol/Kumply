@@ -5,10 +5,11 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import crypto from 'crypto';
-import { createPublicClient, createWalletClient, http } from 'viem';
+import { BaseError, ContractFunctionRevertedError, createPublicClient, createWalletClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { avalancheFuji } from 'viem/chains';
-import { KumplyClient, ATTESTATION_STORE_ABI } from '@kumply/sdk';
+import { KumplyClient, ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from '@kumply/sdk';
+import { isUndeployedSmartAccountSignature } from './link-signatures';
 
 dotenv.config({ path: '../../.env' });
 
@@ -105,6 +106,14 @@ const healthLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+const linkLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many link requests, please try again later.' },
+});
+
 // ──────────────────────────────────────────────────────────────────
 // API Key middleware — protects public SDK token endpoint
 // ──────────────────────────────────────────────────────────────────
@@ -149,6 +158,31 @@ const kumplyClient = contractAddress ? new KumplyClient({
   rpcUrl: process.env.FUJI_RPC_URL,
 }) : null;
 
+// IdentityLinkRegistry — Fuji only. Lets a user link a new wallet to an already-verified
+// identity via dual EIP-712 signatures, without repeating Sumsub document KYC. See
+// contracts/contracts/IdentityLinkRegistry.sol for the on-chain half of this flow.
+const identityLinkRegistryAddress = process.env.CONTRACT_IDENTITY_LINK_REGISTRY as `0x${string}` | undefined;
+if (!identityLinkRegistryAddress) {
+  log('WARN', 'startup', { msg: 'CONTRACT_IDENTITY_LINK_REGISTRY not set — /api/link-address disabled' });
+}
+
+const LINK_REQUEST_DOMAIN = {
+  name: 'KumplyIdentityLinkRegistry',
+  version: '1',
+  chainId: avalancheFuji.id,
+  verifyingContract: identityLinkRegistryAddress,
+} as const;
+
+const LINK_REQUEST_TYPES = {
+  LinkRequest: [
+    { name: 'oldAddress', type: 'address' },
+    { name: 'newAddress', type: 'address' },
+    { name: 'oldNonce', type: 'uint256' },
+    { name: 'newNonce', type: 'uint256' },
+    { name: 'deadline', type: 'uint256' },
+  ],
+} as const;
+
 // ──────────────────────────────────────────────────────────────────
 // In-session idempotency cache
 // Primary guard: on-chain verify() check (persistent across restarts)
@@ -165,12 +199,35 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000);
 
+// Same pattern, keyed by lowercased oldAddress — serializes concurrent /api/link-address
+// requests for the same identity so they can't race the on-chain nonce.
+const processingLinks = new Map<string, number>();
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, ts] of processingLinks) {
+    if (now - ts > 5 * 60 * 1000) processingLinks.delete(key);
+  }
+}, 5 * 60 * 1000);
+
 // ──────────────────────────────────────────────────────────────────
 // Validation
 // ──────────────────────────────────────────────────────────────────
 const TokenRequestSchema = z.object({
   userId: z.string().min(1).max(200),
   levelName: z.string().min(1).max(100),
+});
+
+const ADDRESS_REGEX = /^0x[0-9a-fA-F]{40}$/;
+const HEX_SIGNATURE_REGEX = /^0x[0-9a-fA-F]+$/;
+
+const LinkAddressRequestSchema = z.object({
+  oldAddress: z.string().regex(ADDRESS_REGEX, 'oldAddress must be a valid Ethereum address'),
+  newAddress: z.string().regex(ADDRESS_REGEX, 'newAddress must be a valid Ethereum address'),
+  oldNonce: z.union([z.string(), z.number()]).transform((v) => BigInt(v)),
+  newNonce: z.union([z.string(), z.number()]).transform((v) => BigInt(v)),
+  deadline: z.union([z.string(), z.number()]).transform((v) => BigInt(v)),
+  oldSignature: z.string().regex(HEX_SIGNATURE_REGEX, 'oldSignature must be a hex string'),
+  newSignature: z.string().regex(HEX_SIGNATURE_REGEX, 'newSignature must be a hex string'),
 });
 
 // ──────────────────────────────────────────────────────────────────
@@ -356,6 +413,221 @@ app.post('/webhook/sumsub', webhookLimiter, async (req: Request, res: Response):
   } catch (error) {
     log('ERROR', 'webhook_exception', { message: String(error) });
     res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// ──────────────────────────────────────────────────────────────────
+// POST /api/link-address — link a new wallet to an already-verified identity
+//
+// Both oldAddress (already attested) and newAddress must sign the same EIP-712
+// LinkRequest off-chain — mutual consent, not a unilateral claim. This endpoint
+// pre-verifies both signatures, then submits two separate on-chain transactions:
+// IdentityLinkRegistry.linkAddress (bookkeeping only) followed by the existing,
+// unmodified AttestationStore.issueAttestation (mirrors oldAddress's current tier
+// onto newAddress). Kept as two txs rather than one atomic call so this feature
+// never needs IdentityLinkRegistry to hold VERIFIER_ROLE on the live, verified
+// AttestationStore — see docs/audits or the identity-linking design notes.
+// ──────────────────────────────────────────────────────────────────
+app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): Promise<void> => {
+  let lockKey: string | undefined;
+  try {
+    const parsed = LinkAddressRequestSchema.parse(req.body);
+    const oldAddress = parsed.oldAddress as `0x${string}`;
+    const newAddress = parsed.newAddress as `0x${string}`;
+    const { oldNonce, newNonce, deadline, oldSignature, newSignature } = parsed;
+
+    if (!walletClient || !account || !kumplyClient) {
+      res.status(503).json({ error: 'Attestation issuance not configured' });
+      return;
+    }
+    if (!identityLinkRegistryAddress) {
+      res.status(503).json({ error: 'IdentityLinkRegistry not configured' });
+      return;
+    }
+
+    // The contract enforces the deadline on linkAddress, but the retry path below never calls
+    // linkAddress, so check it here for every request, before any RPC work.
+    if (deadline < BigInt(Math.floor(Date.now() / 1000))) {
+      res.status(400).json({ error: 'Link request expired', reason: 'RequestExpired' });
+      return;
+    }
+
+    lockKey = oldAddress.toLowerCase();
+    if (processingLinks.has(lockKey)) {
+      log('INFO', 'link_duplicate_skipped', { oldAddress });
+      res.status(409).json({ error: 'A link request for this address is already in progress' });
+      return;
+    }
+    processingLinks.set(lockKey, Date.now());
+
+    const message = { oldAddress, newAddress, oldNonce, newNonce, deadline };
+
+    const [oldSigValid, newSigValid] = await Promise.all([
+      publicClient.verifyTypedData({
+        address: oldAddress,
+        domain: LINK_REQUEST_DOMAIN,
+        types: LINK_REQUEST_TYPES,
+        primaryType: 'LinkRequest',
+        message,
+        signature: oldSignature as `0x${string}`,
+      }),
+      publicClient.verifyTypedData({
+        address: newAddress,
+        domain: LINK_REQUEST_DOMAIN,
+        types: LINK_REQUEST_TYPES,
+        primaryType: 'LinkRequest',
+        message,
+        signature: newSignature as `0x${string}`,
+      }),
+    ]);
+
+    if (!oldSigValid || !newSigValid) {
+      log('WARN', 'link_invalid_signature', { oldAddress, newAddress, oldSigValid, newSigValid });
+      res.status(401).json({ error: 'Invalid signature' });
+      return;
+    }
+
+    // viem accepted the signatures, but it also accepts ERC-6492 signatures from smart accounts
+    // that are not deployed yet. The registry checks on-chain with EOA/ERC-1271 only, so reject
+    // that case here instead of sending a linkAddress tx that would revert.
+    const [oldCode, newCode] = await Promise.all([
+      publicClient.getCode({ address: oldAddress }),
+      publicClient.getCode({ address: newAddress }),
+    ]);
+    for (const [addr, code, sig] of [
+      [oldAddress, oldCode, oldSignature],
+      [newAddress, newCode, newSignature],
+    ] as const) {
+      if (isUndeployedSmartAccountSignature(code, sig)) {
+        log('WARN', 'link_smart_account_not_deployed', { address: addr });
+        res.status(400).json({
+          error: 'Smart account not deployed',
+          code: 'SMART_ACCOUNT_NOT_DEPLOYED',
+          address: addr,
+          hint: 'Deploy the smart account first (any first UserOperation does it), then sign the link request again.',
+        });
+        return;
+      }
+    }
+
+    const oldStatus = await kumplyClient.verify(oldAddress);
+    if (!oldStatus.verified) {
+      res.status(400).json({ error: 'oldAddress does not hold a valid attestation' });
+      return;
+    }
+
+    // Idempotent retry: if a previous attempt already linked on-chain (e.g. this process
+    // crashed between the two txs), skip straight to issuance instead of re-submitting
+    // linkAddress, which would now correctly revert with AlreadyLinked.
+    const currentCanonical = (await publicClient.readContract({
+      address: identityLinkRegistryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: 'canonicalOf',
+      args: [newAddress],
+    })) as `0x${string}`;
+    const alreadyLinked = currentCanonical.toLowerCase() !== newAddress.toLowerCase();
+
+    if (alreadyLinked) {
+      // Retry only within the same group. Signed requests are public once linkAddress lands
+      // (they are in its calldata), so without this check anyone could replay an old request
+      // to mirror oldAddress's tier onto an address that sits in a different group.
+      const oldRoot = (await publicClient.readContract({
+        address: identityLinkRegistryAddress,
+        abi: IDENTITY_LINK_REGISTRY_ABI,
+        functionName: 'canonicalOf',
+        args: [oldAddress],
+      })) as `0x${string}`;
+      if (oldRoot.toLowerCase() !== currentCanonical.toLowerCase()) {
+        log('WARN', 'link_retry_other_group', { oldAddress, newAddress, newRoot: currentCanonical, oldRoot });
+        res.status(409).json({ error: 'newAddress is linked to a different identity' });
+        return;
+      }
+    }
+
+    if (!alreadyLinked) {
+      log('AUDIT', 'link_creating', { oldAddress, newAddress, tier: oldStatus.tier });
+
+      // Simulate first so a request the registry would reject (bad nonce, expired deadline,
+      // already attested, ERC-1271 wallet that rejects the signature) gets a 400 with the
+      // contract's own error name, and no gas is spent on a reverting tx.
+      try {
+        await publicClient.simulateContract({
+          account,
+          address: identityLinkRegistryAddress,
+          abi: IDENTITY_LINK_REGISTRY_ABI,
+          functionName: 'linkAddress',
+          args: [oldAddress, newAddress, oldNonce, newNonce, deadline, oldSignature as `0x${string}`, newSignature as `0x${string}`],
+        });
+      } catch (simError) {
+        const reverted =
+          simError instanceof BaseError
+            ? simError.walk((e) => e instanceof ContractFunctionRevertedError)
+            : null;
+        if (reverted instanceof ContractFunctionRevertedError) {
+          const reason = reverted.data?.errorName ?? 'reverted';
+          log('WARN', 'link_simulation_reverted', { oldAddress, newAddress, reason });
+          res.status(400).json({ error: 'Link request rejected by the registry', reason });
+          return;
+        }
+        throw simError;
+      }
+
+      // Gas pinned for the same reason issueAttestation is below — Fuji's RPC has a
+      // documented history of returning absurd eth_estimateGas values.
+      const linkTxHash = await walletClient.writeContract({
+        address: identityLinkRegistryAddress,
+        abi: IDENTITY_LINK_REGISTRY_ABI,
+        functionName: 'linkAddress',
+        args: [oldAddress, newAddress, oldNonce, newNonce, deadline, oldSignature as `0x${string}`, newSignature as `0x${string}`],
+        gas: 300_000n,
+      });
+      const linkReceipt = await publicClient.waitForTransactionReceipt({ hash: linkTxHash });
+      log('AUDIT', 'link_created', {
+        oldAddress,
+        newAddress,
+        txHash: linkTxHash,
+        blockNumber: linkReceipt.blockNumber.toString(),
+      });
+    } else {
+      log('INFO', 'link_already_created_retrying_issuance', { oldAddress, newAddress });
+    }
+
+    const newAlreadyAttested = await kumplyClient.isVerified(newAddress);
+    if (!newAlreadyAttested) {
+      log('AUDIT', 'link_issuing_mirrored_attestation', {
+        oldAddress,
+        newAddress,
+        tier: oldStatus.tier,
+        expiry: oldStatus.expiry,
+      });
+
+      const issueTxHash = await walletClient.writeContract({
+        address: contractAddress,
+        abi: ATTESTATION_STORE_ABI,
+        functionName: 'issueAttestation',
+        args: [newAddress, oldStatus.tier, BigInt(oldStatus.expiry)],
+        gas: 300_000n,
+      });
+      const issueReceipt = await publicClient.waitForTransactionReceipt({ hash: issueTxHash });
+      log('AUDIT', 'link_issuance_confirmed', {
+        oldAddress,
+        newAddress,
+        tier: oldStatus.tier,
+        txHash: issueTxHash,
+        blockNumber: issueReceipt.blockNumber.toString(),
+      });
+    }
+
+    res.status(200).json({ oldAddress, newAddress, tier: oldStatus.tier, linked: true });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'Invalid request', details: error.errors });
+    } else {
+      log('ERROR', 'link_exception', { message: String(error) });
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  } finally {
+    if (lockKey) processingLinks.delete(lockKey);
   }
 });
 

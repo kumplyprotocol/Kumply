@@ -49,6 +49,7 @@ if (await client.isPersonAtLeast("0xUserAddress", TIER.STANDARD)) {
 | AttestationStore | Fuji Testnet | [`0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD`](https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD) |
 | ComplianceGate | Fuji Testnet | [`0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF`](https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF) |
 | KumplyValidatorSetManager | Fuji Testnet | [`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64) |
+| IdentityLinkRegistry | Fuji Testnet | [`0x5853e1582Adb38301DF87b415f481A2d37c79DAc`](https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc) |
 
 All addresses ship in the SDK as the `DEPLOYMENTS` constant — no copy-pasting needed.
 Mainnet currently runs as a **read-only beta with `verificationFee = 0`**; the automated
@@ -64,6 +65,40 @@ The SDK only reads. Attestations are written to `AttestationStore` by KUMPLY's v
 - **Mainnet:** read-only beta. Attestations are issued manually for now.
 
 Your app then checks that wallet with `verify()` or one of the helpers below.
+
+## Linking a second wallet (Fuji)
+
+A user who already holds an attestation can link another wallet they control, for example the
+smart account their MetaMask or Core wallet owns, without repeating KYC. Both wallets sign the same
+EIP-712 request, then KUMPLY's API links them and mirrors the tier onto the new address.
+
+```typescript
+import { KumplyClient, DEPLOYMENTS } from "@kumply/sdk";
+
+const client = new KumplyClient({
+  network: "fuji",
+  contractAddress: DEPLOYMENTS.fuji.attestationStore,
+  identityLinkRegistryAddress: DEPLOYMENTS.fuji.identityLinkRegistry,
+});
+
+const request = await client.prepareLinkRequest(verifiedWallet, newWallet); // valid 15 minutes
+const oldSignature = await verifiedWalletClient.signTypedData(request);      // EOA
+const newSignature = await smartAccount.signTypedData(request);              // its own SDK, ERC-1271
+
+await fetch("https://kumply-api.fly.dev/api/link-address", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ ...request.message, oldSignature, newSignature }, (_, v) =>
+    typeof v === "bigint" ? v.toString() : v),
+});
+
+await client.getLinkedAddresses(verifiedWallet); // [verifiedWallet, newWallet]
+```
+
+A smart account must be **deployed** before it signs: the registry checks ERC-1271 on-chain and
+does not accept ERC-6492 signatures from counterfactual accounts. The API answers
+`400 SMART_ACCOUNT_NOT_DEPLOYED` in that case, before sending anything. With 0xGasless, any first
+UserOperation deploys the account. The new wallet must not already hold its own attestation.
 
 ## API reference
 

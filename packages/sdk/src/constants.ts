@@ -71,6 +71,8 @@ export const DEPLOYMENTS = {
     attestationStore: "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD",
     complianceGate: "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF",
     validatorSetManager: "0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64",
+    /** Multi-address identity linking (Fuji only). Pass as `identityLinkRegistryAddress`. */
+    identityLinkRegistry: "0x5853e1582Adb38301DF87b415f481A2d37c79DAc",
   },
 } as const;
 

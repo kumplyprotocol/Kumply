@@ -1,13 +1,39 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { useAccount } from "wagmi";
+import { useAccount, useDisconnect, useSignTypedData } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { useTranslations } from "next-intl";
-import { createPublicClient, http, parseAbiItem } from "viem";
+import { createPublicClient, http, parseAbiItem, isAddress } from "viem";
 import { avalancheFuji, avalanche } from "viem/chains";
 import { KumplyClient, ATTESTATION_STORE_ABI } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+
+// KUMPLY's public API (same URL /developers links to). Override for local development only.
+const KUMPLY_API_URL = (process.env.NEXT_PUBLIC_KUMPLY_API_URL || "https://kumply-api.fly.dev").replace(/\/$/, "");
+
+// EIP-712 domain/types — must stay byte-identical to IdentityLinkRegistry.sol's
+// LINK_REQUEST_TYPEHASH and apps/api's LINK_REQUEST_DOMAIN/TYPES. Fuji only.
+const LINK_REQUEST_TYPES = {
+  LinkRequest: [
+    { name: "oldAddress", type: "address" },
+    { name: "newAddress", type: "address" },
+    { name: "oldNonce", type: "uint256" },
+    { name: "newNonce", type: "uint256" },
+    { name: "deadline", type: "uint256" },
+  ],
+} as const;
+
+type LinkWalletStep =
+  | "idle"
+  | "enterAddress"
+  | "signingOld"
+  | "switchWallet"
+  | "signingNew"
+  | "submitting"
+  | "polling"
+  | "done"
+  | "error";
 
 const TIER_COLORS: Record<number, string> = {
   1: "var(--text-secondary)",
@@ -43,9 +69,12 @@ interface AttestationStatus {
 
 export default function DashboardPage() {
   const t = useTranslations("Dashboard");
+  const tLink = useTranslations("LinkWallet");
   const { address, isConnected } = useAccount();
   const { open } = useAppKit();
-  const { network, contractAddress, rpcUrl } = useKumplyNetwork();
+  const { disconnect } = useDisconnect();
+  const { signTypedDataAsync } = useSignTypedData();
+  const { network, contractAddress, identityLinkRegistryAddress, rpcUrl, capabilities } = useKumplyNetwork();
 
   const [events, setEvents] = useState<AttestationEvent[]>([]);
   const [totalAttestations, setTotalAttestations] = useState<number | null>(null);
@@ -57,6 +86,177 @@ export default function DashboardPage() {
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [lookupLoading, setLookupLoading] = useState(false);
   const [tierStats, setTierStats] = useState<Record<number, number>>({});
+
+  // ── Link another wallet (IdentityLinkRegistry, Fuji only) ──
+  const [linkStep, setLinkStep] = useState<LinkWalletStep>("idle");
+  const [linkOldAddress, setLinkOldAddress] = useState<string | null>(null);
+  const [linkNewAddressInput, setLinkNewAddressInput] = useState("");
+  const [linkOldSig, setLinkOldSig] = useState<`0x${string}` | null>(null);
+  const [linkRequestParams, setLinkRequestParams] = useState<{
+    oldAddress: `0x${string}`;
+    newAddress: `0x${string}`;
+    oldNonce: bigint;
+    newNonce: bigint;
+    deadline: bigint;
+  } | null>(null);
+  const [linkedAddresses, setLinkedAddresses] = useState<string[]>([]);
+  const [linkError, setLinkError] = useState<string | null>(null);
+
+  const canLinkWallets =
+    capabilities.linking && !!identityLinkRegistryAddress && isConnected && !!address;
+
+  function resetLinkFlow() {
+    setLinkStep("idle");
+    setLinkOldAddress(null);
+    setLinkNewAddressInput("");
+    setLinkOldSig(null);
+    setLinkRequestParams(null);
+    setLinkedAddresses([]);
+    setLinkError(null);
+  }
+
+  function startLinkFlow() {
+    if (!address) return;
+    setLinkOldAddress(address);
+    setLinkStep("enterAddress");
+    setLinkError(null);
+  }
+
+  // Step 1: sign as the currently connected (already-verified) wallet.
+  async function signAsOldAddress() {
+    if (!identityLinkRegistryAddress || !linkOldAddress || !address) return;
+    const newAddress = linkNewAddressInput.trim();
+    if (!isAddress(newAddress)) {
+      setLinkError(tLink("invalidAddress"));
+      return;
+    }
+    if (newAddress.toLowerCase() === linkOldAddress.toLowerCase()) {
+      setLinkError(tLink("sameAddress"));
+      return;
+    }
+
+    setLinkStep("signingOld");
+    setLinkError(null);
+    try {
+      const client = new KumplyClient({ network, contractAddress, identityLinkRegistryAddress });
+      const [oldNonce, newNonce] = await Promise.all([
+        client.getLinkNonce(linkOldAddress),
+        client.getLinkNonce(newAddress),
+      ]);
+      const deadline = BigInt(Math.floor(Date.now() / 1000) + 3600);
+      const params = {
+        oldAddress: linkOldAddress as `0x${string}`,
+        newAddress: newAddress as `0x${string}`,
+        oldNonce,
+        newNonce,
+        deadline,
+      };
+
+      const signature = await signTypedDataAsync({
+        domain: {
+          name: "KumplyIdentityLinkRegistry",
+          version: "1",
+          chainId: avalancheFuji.id,
+          verifyingContract: identityLinkRegistryAddress,
+        },
+        types: LINK_REQUEST_TYPES,
+        primaryType: "LinkRequest",
+        message: params,
+      });
+
+      setLinkRequestParams(params);
+      setLinkOldSig(signature);
+      setLinkStep("switchWallet");
+    } catch (e: any) {
+      setLinkError(e?.shortMessage || e?.message || tLink("signError"));
+      setLinkStep("enterAddress");
+    }
+  }
+
+  // Step 2: after the user switches wallets, sign the same request as newAddress.
+  async function signAsNewAddress() {
+    if (!linkRequestParams || !address) return;
+    if (address.toLowerCase() !== linkRequestParams.newAddress.toLowerCase()) {
+      setLinkError(tLink("wrongWalletConnected"));
+      return;
+    }
+
+    setLinkStep("signingNew");
+    setLinkError(null);
+    try {
+      const signature = await signTypedDataAsync({
+        domain: {
+          name: "KumplyIdentityLinkRegistry",
+          version: "1",
+          chainId: avalancheFuji.id,
+          verifyingContract: identityLinkRegistryAddress as `0x${string}`,
+        },
+        types: LINK_REQUEST_TYPES,
+        primaryType: "LinkRequest",
+        message: linkRequestParams,
+      });
+
+      await submitLinkRequest(signature);
+    } catch (e: any) {
+      setLinkError(e?.shortMessage || e?.message || tLink("signError"));
+      setLinkStep("switchWallet");
+    }
+  }
+
+  async function submitLinkRequest(newSignature: `0x${string}`) {
+    if (!linkRequestParams || !linkOldSig) return;
+    setLinkStep("submitting");
+    try {
+      // The link endpoint lives on KUMPLY's API (Fly), not on this Next.js app: there is no
+      // /api/link-address route here, and the API's CORS allows kumply.xyz.
+      const res = await fetch(`${KUMPLY_API_URL}/api/link-address`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          oldAddress: linkRequestParams.oldAddress,
+          newAddress: linkRequestParams.newAddress,
+          oldNonce: linkRequestParams.oldNonce.toString(),
+          newNonce: linkRequestParams.newNonce.toString(),
+          deadline: linkRequestParams.deadline.toString(),
+          oldSignature: linkOldSig,
+          newSignature,
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        // reason: the registry's error name when the API's simulation reverts.
+        // hint: e.g. "deploy the smart account first" for SMART_ACCOUNT_NOT_DEPLOYED.
+        const detail = [err.error, err.reason, err.hint].filter(Boolean).join(". ");
+        throw new Error(detail || tLink("submitError"));
+      }
+      setLinkStep("polling");
+      await pollLinkConfirmation(linkRequestParams.oldAddress, linkRequestParams.newAddress);
+    } catch (e: any) {
+      setLinkError(e?.message || tLink("submitError"));
+      setLinkStep("error");
+    }
+  }
+
+  async function pollLinkConfirmation(oldAddress: `0x${string}`, newAddress: `0x${string}`, retries = 10, intervalMs = 4000) {
+    if (!identityLinkRegistryAddress) return;
+    const client = new KumplyClient({ network, contractAddress, identityLinkRegistryAddress });
+    for (let i = 0; i < retries; i++) {
+      await new Promise((r) => setTimeout(r, intervalMs));
+      try {
+        const canonical = await client.canonicalOf(newAddress);
+        if (canonical.toLowerCase() === oldAddress.toLowerCase()) {
+          const all = await client.getLinkedAddresses(oldAddress);
+          setLinkedAddresses(all);
+          setLinkStep("done");
+          return;
+        }
+      } catch {
+        /* continue */
+      }
+    }
+    setLinkError(tLink("pollError"));
+    setLinkStep("error");
+  }
 
   const chain = network === "mainnet" ? avalanche : avalancheFuji;
   const explorerUrl = network === "mainnet" ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
@@ -405,6 +605,137 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* ── Link Another Wallet (IdentityLinkRegistry, Fuji only) ── */}
+      {capabilities.linking && (
+        <div className="glass-card" style={{ padding: "1.75rem", marginBottom: "2rem" }}>
+          <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "0.4rem" }}>
+            {tLink("title")}
+          </h2>
+          <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginBottom: "1.25rem", lineHeight: 1.5 }}>
+            {tLink("description")}
+          </p>
+
+          {!identityLinkRegistryAddress ? (
+            <div style={{ padding: "0.85rem 1rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", color: "var(--text-tertiary)", fontSize: "0.85rem" }}>
+              {tLink("notDeployedYet")}
+            </div>
+          ) : !canLinkWallets && linkStep === "idle" ? (
+            <button className="btn btn-secondary" onClick={() => open()} style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}>
+              {tLink("connectFirst")}
+            </button>
+          ) : (
+            <>
+              {linkStep === "idle" && (
+                <button className="btn btn-primary" onClick={startLinkFlow} style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}>
+                  {tLink("startBtn")}
+                </button>
+              )}
+
+              {linkStep === "enterAddress" && (
+                <div>
+                  <p style={{ fontSize: "0.8rem", color: "var(--text-tertiary)", marginBottom: "0.75rem" }}>
+                    {tLink("oldAddressLabel")}: <code style={{ color: "var(--accent-light)" }}>{linkOldAddress}</code>
+                  </p>
+                  <label style={{ display: "block", fontSize: "0.8rem", color: "var(--text-secondary)", marginBottom: "0.5rem" }}>
+                    {tLink("newAddressLabel")}
+                  </label>
+                  <div style={{ display: "flex", gap: "0.75rem", marginBottom: "1rem" }}>
+                    <input
+                      type="text"
+                      placeholder="0x..."
+                      value={linkNewAddressInput}
+                      onChange={(e) => setLinkNewAddressInput(e.target.value)}
+                      style={{ flex: 1, background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "0.65rem 1rem", color: "var(--text-primary)", fontSize: "0.875rem", fontFamily: "monospace", outline: "none" }}
+                    />
+                    <button className="btn btn-primary" onClick={signAsOldAddress} style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}>
+                      {tLink("signAsOldBtn")}
+                    </button>
+                  </div>
+                  <button className="btn btn-secondary" onClick={resetLinkFlow} style={{ fontSize: "0.78rem", padding: "0.4rem 0.9rem" }}>
+                    {tLink("cancelBtn")}
+                  </button>
+                </div>
+              )}
+
+              {linkStep === "signingOld" && (
+                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>{tLink("waitingSignature")}</p>
+              )}
+
+              {linkStep === "switchWallet" && linkRequestParams && (
+                <div>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginBottom: "1rem", lineHeight: 1.6 }}>
+                    {tLink("switchWalletInstructions", { address: linkRequestParams.newAddress })}
+                  </p>
+                  <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+                    <button
+                      className="btn btn-secondary"
+                      onClick={() => disconnect()}
+                      style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}
+                    >
+                      {tLink("disconnectBtn")}
+                    </button>
+                    <button
+                      className="btn btn-secondary"
+                      onClick={() => open()}
+                      style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}
+                    >
+                      {tLink("connectNewBtn")}
+                    </button>
+                    <button
+                      className="btn btn-primary"
+                      onClick={signAsNewAddress}
+                      disabled={!isConnected || address?.toLowerCase() !== linkRequestParams.newAddress.toLowerCase()}
+                      style={{ fontSize: "0.85rem", padding: "0.6rem 1.25rem" }}
+                    >
+                      {tLink("signAsNewBtn")}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {(linkStep === "signingNew" || linkStep === "submitting") && (
+                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>{tLink("submitting")}</p>
+              )}
+
+              {linkStep === "polling" && (
+                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                  <div style={{ width: "24px", height: "24px", border: "3px solid var(--accent)", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 1s linear infinite" }} />
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>{tLink("confirming")}</p>
+                </div>
+              )}
+
+              {linkStep === "done" && (
+                <div>
+                  <p style={{ fontSize: "0.85rem", color: "var(--success)", fontWeight: 700, marginBottom: "0.75rem" }}>
+                    ✓ {tLink("doneMessage")}
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", marginBottom: "1rem" }}>
+                    {linkedAddresses.map((a) => (
+                      <code key={a} style={{ fontSize: "0.8rem", color: "var(--text-primary)" }}>{a}</code>
+                    ))}
+                  </div>
+                  <button className="btn btn-secondary" onClick={resetLinkFlow} style={{ fontSize: "0.78rem", padding: "0.4rem 0.9rem" }}>
+                    {tLink("linkAnotherBtn")}
+                  </button>
+                </div>
+              )}
+
+              {linkError && (
+                <div style={{ marginTop: "1rem", padding: "0.75rem 1rem", background: "var(--error-bg)", borderRadius: "var(--radius-md)", color: "var(--error)", fontSize: "0.85rem", border: "1px solid rgba(239,68,68,0.3)" }}>
+                  {linkError}
+                </div>
+              )}
+
+              {linkStep === "error" && (
+                <button className="btn btn-secondary" onClick={resetLinkFlow} style={{ marginTop: "0.75rem", fontSize: "0.78rem", padding: "0.4rem 0.9rem" }}>
+                  {tLink("tryAgainBtn")}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      )}
 
       {/* ── Recent Attestations Table ── */}
       <div className="glass-card" style={{ padding: "1.75rem" }}>

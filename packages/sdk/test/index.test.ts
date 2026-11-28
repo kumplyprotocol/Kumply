@@ -3,6 +3,7 @@ import {
   KumplyClient,
   ATTESTATION_STORE_ABI,
   COMPLIANCE_GATE_ABI,
+  IDENTITY_LINK_REGISTRY_ABI,
   FUJI_CONFIG,
   MAINNET_CONFIG,
   TIER_DEFINITIONS,
@@ -44,6 +45,12 @@ describe('@kumply/sdk', () => {
     it('should export COMPLIANCE_GATE_ABI', () => {
       expect(COMPLIANCE_GATE_ABI).toBeDefined();
       expect(Array.isArray(COMPLIANCE_GATE_ABI)).toBe(true);
+    });
+
+    it('should export IDENTITY_LINK_REGISTRY_ABI', () => {
+      expect(IDENTITY_LINK_REGISTRY_ABI).toBeDefined();
+      expect(Array.isArray(IDENTITY_LINK_REGISTRY_ABI)).toBe(true);
+      expect(IDENTITY_LINK_REGISTRY_ABI.length).toBeGreaterThan(0);
     });
 
     it('should export network configs', () => {
@@ -167,6 +174,31 @@ describe('@kumply/sdk', () => {
     });
   });
 
+  describe('IDENTITY_LINK_REGISTRY_ABI', () => {
+    it('should include canonicalOf, isLinked, groupSizeOf, nonces view functions', () => {
+      for (const name of ['canonicalOf', 'isLinked', 'groupSizeOf', 'nonces']) {
+        const fn = IDENTITY_LINK_REGISTRY_ABI.find((item) => 'name' in item && item.name === name);
+        expect(fn, `expected ${name} in ABI`).toBeDefined();
+      }
+    });
+
+    it('should include linkAddress and revokeLink write functions', () => {
+      for (const name of ['linkAddress', 'revokeLink']) {
+        const fn = IDENTITY_LINK_REGISTRY_ABI.find((item) => 'name' in item && item.name === name);
+        expect(fn, `expected ${name} in ABI`).toBeDefined();
+      }
+    });
+
+    it('should include LinkCreated and LinkRevoked events', () => {
+      for (const name of ['LinkCreated', 'LinkRevoked']) {
+        const event = IDENTITY_LINK_REGISTRY_ABI.find(
+          (item) => 'name' in item && item.name === name && item.type === 'event'
+        );
+        expect(event, `expected ${name} event in ABI`).toBeDefined();
+      }
+    });
+  });
+
   describe('KumplyClient constructor', () => {
     it('should throw if contractAddress is not provided', () => {
       expect(() => new KumplyClient({ network: 'fuji' } as any)).toThrowError(
@@ -256,6 +288,61 @@ describe('@kumply/sdk', () => {
         contractAddress: DEPLOYMENTS.fuji.attestationStore,
       });
       expect(typeof client.hasTier).toBe('function');
+    });
+  });
+
+  describe('identityLinkRegistryAddress', () => {
+    const FAKE_REGISTRY = '0xf1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1';
+
+    it('is optional — constructor succeeds without it', () => {
+      const client = new KumplyClient({
+        network: 'fuji',
+        contractAddress: DEPLOYMENTS.fuji.attestationStore,
+      });
+      expect(client.identityLinkRegistryAddress).toBeUndefined();
+    });
+
+    it('is stored when provided', () => {
+      const client = new KumplyClient({
+        network: 'fuji',
+        contractAddress: DEPLOYMENTS.fuji.attestationStore,
+        identityLinkRegistryAddress: FAKE_REGISTRY,
+      });
+      expect(client.identityLinkRegistryAddress).toBe(FAKE_REGISTRY);
+    });
+
+    it('rejects a malformed identityLinkRegistryAddress at construction', () => {
+      expect(
+        () =>
+          new KumplyClient({
+            network: 'fuji',
+            contractAddress: DEPLOYMENTS.fuji.attestationStore,
+            identityLinkRegistryAddress: 'not-an-address',
+          })
+      ).toThrowError('@kumply/sdk');
+    });
+
+    it('link-graph methods reject calls when identityLinkRegistryAddress was not provided', async () => {
+      const client = new KumplyClient({
+        network: 'fuji',
+        contractAddress: DEPLOYMENTS.fuji.attestationStore,
+      });
+      const validAddr = '0x1234567890123456789012345678901234567890';
+      await expect(client.canonicalOf(validAddr)).rejects.toThrow('identityLinkRegistryAddress');
+      await expect(client.isLinked(validAddr)).rejects.toThrow('identityLinkRegistryAddress');
+      await expect(client.groupSizeOf(validAddr)).rejects.toThrow('identityLinkRegistryAddress');
+      await expect(client.getLinkNonce(validAddr)).rejects.toThrow('identityLinkRegistryAddress');
+      await expect(client.getLinkedAddresses(validAddr)).rejects.toThrow('identityLinkRegistryAddress');
+    });
+
+    it('link-graph methods reject a malformed subject address before the registry check', async () => {
+      const client = new KumplyClient({
+        network: 'fuji',
+        contractAddress: DEPLOYMENTS.fuji.attestationStore,
+        identityLinkRegistryAddress: FAKE_REGISTRY,
+      });
+      await expect(client.canonicalOf('not-an-address')).rejects.toThrow('@kumply/sdk');
+      await expect(client.isLinked('not-an-address')).rejects.toThrow('@kumply/sdk');
     });
   });
 

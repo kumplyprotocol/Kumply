@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0
+
+### Added
+- Multi-address identity linking on Fuji (`IdentityLinkRegistry`, `DEPLOYMENTS.fuji.identityLinkRegistry`). Pass `identityLinkRegistryAddress` to `KumplyClient` to use:
+  - `canonicalOf`, `isLinked`, `groupSizeOf`, `getLinkNonce`, `getLinkedIdentity`, `getLinkedAddresses` (reads the contract's `membersOf()`, no event-log scan).
+  - `prepareLinkRequest(oldAddress, newAddress, validForSeconds?)`: reads both nonces and returns the EIP-712 `LinkRequest` both wallets sign.
+  - `buildLinkRequestTypedData()` and `LINK_REQUEST_TYPES`: the same payload, built without network calls.
+- `IDENTITY_LINK_REGISTRY_ABI`.
+
+### Notes
+- An EOA (MetaMask, Core, a Privy embedded wallet) signs the request with `signTypedData`. A smart account (0xGasless, a Privy smart wallet, a Safe) signs through its own SDK and is checked on-chain with ERC-1271, so it must already be deployed. A counterfactual account's ERC-6492 signature is not accepted.
+- Linking is Fuji only. Nothing changes on mainnet.
+
 ## 1.4.1
 
 ### Docs

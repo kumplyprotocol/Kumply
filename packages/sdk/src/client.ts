@@ -6,10 +6,12 @@ import type {
   TierConfig,
   KumplyClientOptions,
   KumplyNetwork,
+  LinkedIdentity,
 } from "./types";
-import { ATTESTATION_STORE_ABI } from "./contracts";
+import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from "./contracts";
 import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER } from "./constants";
 import { meetsTierRequirement } from "./tier";
+import { buildLinkRequestTypedData, type LinkRequestTypedData } from "./link";
 
 /**
  * Viem chain definition for the KUMPLY Compliance L1 (Deploy-Ready).
@@ -49,6 +51,8 @@ export class KumplyClient {
   readonly publicClient: PublicClient;
   /** AttestationStore address this client reads from. */
   readonly contractAddress: `0x${string}`;
+  /** IdentityLinkRegistry address this client reads from (Fuji only), if provided. */
+  readonly identityLinkRegistryAddress?: `0x${string}`;
   /** Network this client is connected to. */
   readonly network: KumplyNetwork;
   private chain: Chain;
@@ -84,6 +88,13 @@ export class KumplyClient {
       throw new Error('@kumply/sdk: contractAddress is required. Deploy AttestationStore first or pass the deployed address.');
     }
     this.contractAddress = options.contractAddress as `0x${string}`;
+
+    if (options.identityLinkRegistryAddress) {
+      if (!isAddress(options.identityLinkRegistryAddress)) {
+        throw new Error(`@kumply/sdk: "${options.identityLinkRegistryAddress}" is not a valid identityLinkRegistryAddress.`);
+      }
+      this.identityLinkRegistryAddress = options.identityLinkRegistryAddress as `0x${string}`;
+    }
   }
 
   /** Chain ID of the connected network (43113 Fuji · 43114 Mainnet · 43210 KUMPLY L1). */
@@ -101,6 +112,16 @@ export class KumplyClient {
     if (!isAddress(address)) {
       throw new Error(`@kumply/sdk: "${address}" is not a valid address.`);
     }
+  }
+
+  /** Throws if this client wasn't constructed with an identityLinkRegistryAddress. */
+  private requireIdentityLinkRegistryAddress(): `0x${string}` {
+    if (!this.identityLinkRegistryAddress) {
+      throw new Error(
+        "@kumply/sdk: identityLinkRegistryAddress was not provided to this client. Pass it in KumplyClientOptions."
+      );
+    }
+    return this.identityLinkRegistryAddress;
   }
 
   /**
@@ -317,5 +338,151 @@ export class KumplyClient {
       functionName: "totalFeesCollected",
     });
     return result as bigint;
+  }
+
+  // ──────────────────────────────────────────────────────────────────
+  //  IdentityLinkRegistry (Fuji only) — requires identityLinkRegistryAddress
+  // ──────────────────────────────────────────────────────────────────
+
+  /**
+   * Resolve an address to its link group's canonical root (itself if never linked).
+   * @param address - The wallet address to resolve
+   */
+  async canonicalOf(address: string): Promise<string> {
+    this.assertAddress(address);
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+
+    const result = await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "canonicalOf",
+      args: [address],
+    });
+    return result as string;
+  }
+
+  /**
+   * Check whether an address currently participates in a link group (root or member).
+   * @param address - The wallet address to check
+   */
+  async isLinked(address: string): Promise<boolean> {
+    this.assertAddress(address);
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+
+    const result = await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "isLinked",
+      args: [address],
+    });
+    return result as boolean;
+  }
+
+  /**
+   * Get the active linked-member count for an address's group root.
+   * @param address - Any address in the group (root or member)
+   */
+  async groupSizeOf(address: string): Promise<number> {
+    this.assertAddress(address);
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+
+    const result = await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "groupSizeOf",
+      args: [address],
+    });
+    return Number(result);
+  }
+
+  /**
+   * Get the current replay-protection nonce for an address — needed to construct a
+   * LinkRequest for signing (see IdentityLinkRegistry.linkAddress).
+   * @param address - The wallet address to query
+   */
+  async getLinkNonce(address: string): Promise<bigint> {
+    this.assertAddress(address);
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+
+    const result = await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "nonces",
+      args: [address],
+    });
+    return result as bigint;
+  }
+
+  /**
+   * Read both registry nonces and build the EIP-712 LinkRequest that both wallets must sign.
+   * Each wallet signs the returned object as-is: an EOA with `signTypedData`, a smart account
+   * through its own SDK (checked on-chain with ERC-1271, so it must already be deployed).
+   * @param oldAddress - Address that already holds a valid attestation
+   * @param newAddress - Address to link to that identity
+   * @param validForSeconds - How long the signatures stay valid. Default 15 minutes.
+   */
+  async prepareLinkRequest(
+    oldAddress: string,
+    newAddress: string,
+    validForSeconds = 15 * 60
+  ): Promise<LinkRequestTypedData> {
+    this.assertAddress(oldAddress);
+    this.assertAddress(newAddress);
+    if (oldAddress.toLowerCase() === newAddress.toLowerCase()) {
+      throw new Error("@kumply/sdk: oldAddress and newAddress must be different.");
+    }
+    if (!Number.isInteger(validForSeconds) || validForSeconds <= 0) {
+      throw new Error(`@kumply/sdk: validForSeconds must be a positive integer (got ${validForSeconds}).`);
+    }
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+    const [oldNonce, newNonce] = await Promise.all([this.getLinkNonce(oldAddress), this.getLinkNonce(newAddress)]);
+    return buildLinkRequestTypedData({
+      chainId: this.chainId,
+      registryAddress,
+      message: {
+        oldAddress,
+        newAddress,
+        oldNonce,
+        newNonce,
+        deadline: BigInt(Math.floor(Date.now() / 1000) + validForSeconds),
+      },
+    });
+  }
+
+  /**
+   * Get an address's resolved link group: its canonical root and current member count.
+   * @param address - The wallet address to query
+   */
+  async getLinkedIdentity(address: string): Promise<LinkedIdentity> {
+    const [canonical, groupSize] = await Promise.all([
+      this.canonicalOf(address),
+      this.groupSizeOf(address),
+    ]);
+    return { canonical, groupSize };
+  }
+
+  /**
+   * Enumerate every address currently linked in an address's group, root first.
+   * Returns an empty array if the address isn't part of any link group. Reads the registry's
+   * on-chain `membersOf()` list in one call: no event-log scan, which public RPCs cap to small
+   * block ranges (Fuji's public endpoint allows 100 blocks per eth_getLogs).
+   * @param address - Any address in the group (root or member)
+   */
+  async getLinkedAddresses(address: string): Promise<string[]> {
+    this.assertAddress(address);
+    const registryAddress = this.requireIdentityLinkRegistryAddress();
+
+    const linked = await this.isLinked(address);
+    if (!linked) return [];
+    const root = await this.canonicalOf(address);
+
+    const members = (await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "membersOf",
+      args: [root as `0x${string}`],
+    })) as readonly string[];
+
+    return [root, ...members];
   }
 }

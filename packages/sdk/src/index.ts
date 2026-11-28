@@ -1,5 +1,12 @@
 export { KumplyClient } from "./client";
 export { meetsTierRequirement } from "./tier";
+export {
+  buildLinkRequestTypedData,
+  LINK_REQUEST_TYPES,
+  LINK_REQUEST_DOMAIN_NAME,
+  LINK_REQUEST_DOMAIN_VERSION,
+} from "./link";
+export type { LinkRequestMessage, LinkRequestTypedData } from "./link";
 export type {
   AttestationResult,
   Attestation,
@@ -10,10 +17,12 @@ export type {
   NetworkConfig,
   L1Validator,
   L1ValidatorSet,
+  LinkedIdentity,
 } from "./types";
 export {
   ATTESTATION_STORE_ABI,
   COMPLIANCE_GATE_ABI,
+  IDENTITY_LINK_REGISTRY_ABI,
 } from "./contracts";
 export {
   FUJI_CONFIG,

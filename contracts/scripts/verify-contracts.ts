@@ -133,6 +133,38 @@ async function main() {
     }
   }
 
+  // 4. Verify IdentityLinkRegistry (Fuji only for this pass — see
+  //    scripts/deploy-identity-link-registry.ts). Reads from
+  //    .deployment/identity-link-registry.json, falling back to
+  //    CONTRACT_IDENTITY_LINK_REGISTRY.
+  let registryInfo: { address?: string; admin?: string; attestationStore?: string } = {};
+  const registryDeploymentFile = path.join(__dirname, "../.deployment/identity-link-registry.json");
+  if (fs.existsSync(registryDeploymentFile)) {
+    registryInfo = JSON.parse(fs.readFileSync(registryDeploymentFile, "utf-8"));
+  }
+  const registryAddress = registryInfo.address || process.env.CONTRACT_IDENTITY_LINK_REGISTRY;
+
+  if (!isMainnet && registryAddress) {
+    const registryAdmin = registryInfo.admin || deployerAddress;
+    const registryStore = registryInfo.attestationStore || storeAddress;
+
+    console.log("4. Verifying IdentityLinkRegistry...");
+    try {
+      await run("verify:verify", {
+        address: registryAddress,
+        constructorArguments: [registryAdmin, registryStore],
+        contract: "contracts/IdentityLinkRegistry.sol:IdentityLinkRegistry",
+      });
+      console.log("   ✅ IdentityLinkRegistry verified\n");
+    } catch (error: any) {
+      if (error.message.includes("Already Verified") || error.message.includes("already verified")) {
+        console.log("   ⏭️  Already verified\n");
+      } else {
+        console.error("   ❌ Error:", error.message, "\n");
+      }
+    }
+  }
+
   const explorerBase = isMainnet ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
   console.log("═══════════════════════════════════════════");
   console.log("  Verification Complete");
@@ -140,6 +172,9 @@ async function main() {
   console.log(`  ComplianceGate:   ${explorerBase}/address/${gateAddress}`);
   if (!isMainnet && managerAddress) {
     console.log(`  ValidatorSetManager: ${explorerBase}/address/${managerAddress}`);
+  }
+  if (!isMainnet && registryAddress) {
+    console.log(`  IdentityLinkRegistry: ${explorerBase}/address/${registryAddress}`);
   }
   console.log("═══════════════════════════════════════════");
 }

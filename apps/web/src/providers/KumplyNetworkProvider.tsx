@@ -23,11 +23,13 @@ export interface NetworkCapabilities {
   feed: boolean;
   /** KUMPLY Compliance L1 + ACP-99 validator manager. */
   l1: boolean;
+  /** Link a new wallet to an already-verified identity via IdentityLinkRegistry. */
+  linking: boolean;
 }
 
 export const NETWORK_CAPABILITIES: Record<KumplyNetwork, NetworkCapabilities> = {
-  fuji: { issuance: true, reads: true, demo: true, feed: true, l1: true },
-  mainnet: { issuance: false, reads: true, demo: true, feed: true, l1: false },
+  fuji: { issuance: true, reads: true, demo: true, feed: true, l1: true, linking: true },
+  mainnet: { issuance: false, reads: true, demo: true, feed: true, l1: false, linking: false },
 };
 
 const NETWORK_STORAGE_KEY = "kumply.network";
@@ -43,6 +45,8 @@ interface KumplyNetworkContextType {
   capabilities: NetworkCapabilities;
   contractAddress: `0x${string}`;
   complianceGateAddress: `0x${string}`;
+  /** Fuji only — null until IdentityLinkRegistry is deployed there, and always null on mainnet. */
+  identityLinkRegistryAddress: `0x${string}` | null;
   rpcUrl: string;
   chainId: number;
 }
@@ -55,6 +59,10 @@ const CONTRACT_GATE_FUJI = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
 // Placeholders for mainnet. Can be overridden via env vars.
 const CONTRACT_STORE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_ATTESTATION_STORE_MAINNET || "0x0000000000000000000000000000000000000000";
 const CONTRACT_GATE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_COMPLIANCE_GATE_MAINNET || "0x0000000000000000000000000000000000000000";
+
+// Fuji only — unset (null) until scripts/deploy-identity-link-registry.ts has been run
+// against Fuji and this env var is filled in. No mainnet equivalent exists yet.
+const CONTRACT_IDENTITY_LINK_REGISTRY_FUJI = process.env.NEXT_PUBLIC_CONTRACT_IDENTITY_LINK_REGISTRY_FUJI || null;
 
 export function KumplyNetworkProvider({ children }: { children: React.ReactNode }) {
   const { chain, isConnected } = useAccount();
@@ -119,6 +127,9 @@ export function KumplyNetworkProvider({ children }: { children: React.ReactNode 
 
   const contractAddress = (network === "mainnet" ? CONTRACT_STORE_MAINNET : CONTRACT_STORE_FUJI) as `0x${string}`;
   const complianceGateAddress = (network === "mainnet" ? CONTRACT_GATE_MAINNET : CONTRACT_GATE_FUJI) as `0x${string}`;
+  const identityLinkRegistryAddress = (
+    network === "fuji" ? CONTRACT_IDENTITY_LINK_REGISTRY_FUJI : null
+  ) as `0x${string}` | null;
   const rpcUrl = network === "mainnet" 
     ? "https://api.avax.network/ext/bc/C/rpc"
     : "https://api.avax-test.network/ext/bc/C/rpc";
@@ -135,6 +146,7 @@ export function KumplyNetworkProvider({ children }: { children: React.ReactNode 
         capabilities: NETWORK_CAPABILITIES[network],
         contractAddress,
         complianceGateAddress,
+        identityLinkRegistryAddress,
         rpcUrl,
         chainId,
       }}

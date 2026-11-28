@@ -54,6 +54,14 @@ export interface KumplyClientOptions {
   network: KumplyNetwork;
   rpcUrl?: string;
   contractAddress: string;
+  /** IdentityLinkRegistry address (Fuji only). Required for link-graph methods. */
+  identityLinkRegistryAddress?: string;
+}
+
+/** A resolved link-graph group: a canonical root address and its active member count */
+export interface LinkedIdentity {
+  canonical: string;
+  groupSize: number;
 }
 
 /** Network configuration */
