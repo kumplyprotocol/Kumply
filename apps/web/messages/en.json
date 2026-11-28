@@ -48,8 +48,8 @@
     "step2KYC": "KYC · People",
     "step2KYB": "KYB · Companies",
     "step2KYA": "KYA · AI Agents",
-    "step3Title": "Done — Credential Issued",
-    "step3Desc": "The compliance credential is written directly on the blockchain. Any app on the AVALANCHE® network can check it instantly — no APIs to call, no databases to query.",
+    "step3Title": "Done: credential issued",
+    "step3Desc": "The credential is written directly on the blockchain. Any app on the AVALANCHE® network can check it instantly, with no APIs to call and no databases to query.",
     "partnersTitle": "Built on Proven Infrastructure",
     "partnersSubtitle": "Production verification runs with Sumsub, an independent identity provider. On Fuji today, credentials are demo.",
     "partner1Name": "AVALANCHE® Network",
@@ -83,7 +83,9 @@
     "buildersLinkTitle": "Several wallets, one check",
     "buildersLinkDesc": "Link a second wallet, including a smart account, without verifying again. Live on Fuji.",
     "buildersKitTitle": "Hackathon kit",
-    "buildersKitDesc": "Everything a team needs to build on KUMPLY in a weekend, on Fuji."
+    "buildersKitDesc": "Everything a team needs to build on KUMPLY in a weekend, on Fuji.",
+    "buildersErc8004Title": "ERC-8004 agents",
+    "buildersErc8004Desc": "Check whether a verified person or company owns an agent registered under ERC-8004. SDK 1.6.0."
   },
   "Tiers": {
     "title": "Verification Levels",
