@@ -1,5 +1,6 @@
 import { expect } from "chai";
 import { ethers } from "hardhat";
+import { setFee } from "./helpers/fees";
 import { AttestationStore, ComplianceGate } from "../typechain-types";
 
 
@@ -114,7 +115,7 @@ describe("ComplianceGate", function () {
     });
 
     it("getVerificationFee reflects store fee after admin sets it", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       expect(await gate.getVerificationFee()).to.equal(FEE);
     });
 
@@ -125,23 +126,31 @@ describe("ComplianceGate", function () {
     });
 
     it("protectedAction succeeds when caller sends the required fee", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
 
       await expect(gate.connect(verifiedUser).protectedAction({ value: FEE }))
         .to.emit(gate, "ProtectedActionExecuted")
         .withArgs(verifiedUser.address, 3);
     });
 
-    it("protectedAction reverts InsufficientFee when fee is set and no ETH sent", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+    it("protectedAction reverts IncorrectFee when fee is set and no ETH sent", async function () {
+      await setFee(store, admin, FEE);
 
       await expect(
         gate.connect(verifiedUser).protectedAction({ value: 0 })
-      ).to.be.revertedWithCustomError(gate, "InsufficientFee");
+      ).to.be.revertedWithCustomError(gate, "IncorrectFee").withArgs(FEE, 0n);
+    });
+
+    it("an unverified caller who pays is rejected with NotVerified, not a transfer error", async function () {
+      await setFee(store, admin, FEE);
+
+      await expect(
+        gate.connect(unverifiedUser).protectedAction({ value: FEE })
+      ).to.be.revertedWithCustomError(gate, "NotVerified");
     });
 
     it("subscribed gate passes protectedAction without ETH even when fee is set", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       const gateAddress = await (gate as any).getAddress();
       await store.connect(admin).setSubscription(gateAddress, true);
 

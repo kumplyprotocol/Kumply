@@ -1,5 +1,7 @@
 import { expect } from "chai";
 import { ethers } from "hardhat";
+import { time } from "@nomicfoundation/hardhat-toolbox/network-helpers";
+import { setFee, FEE_CHANGE_DELAY } from "./helpers/fees";
 import { AttestationStore } from "../typechain-types";
 
 
@@ -322,32 +324,35 @@ describe("AttestationStore", function () {
       ).to.not.be.reverted;
     });
 
-    it("setVerificationFee updates the fee and emits VerificationFeeUpdated", async function () {
-      await expect(store.connect(admin).setVerificationFee(FEE))
+    it("a proposed fee takes effect only after the delay, then emits VerificationFeeUpdated", async function () {
+      await store.connect(admin).proposeVerificationFee(FEE);
+      expect(await store.verificationFee()).to.equal(0n);
+      await time.increase(FEE_CHANGE_DELAY);
+      await expect(store.applyVerificationFee())
         .to.emit(store, "VerificationFeeUpdated")
         .withArgs(0n, FEE);
       expect(await store.verificationFee()).to.equal(FEE);
     });
 
-    it("setVerificationFee reverts for non-admin", async function () {
+    it("proposeVerificationFee reverts for non-admin", async function () {
       await expect(
-        store.connect(user1).setVerificationFee(FEE)
+        store.connect(user1).proposeVerificationFee(FEE)
       ).to.be.reverted;
     });
 
-    it("checkCompliance reverts InsufficientFee when fee > 0 and no ETH sent", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+    it("checkCompliance reverts IncorrectFee when fee > 0 and no ETH sent", async function () {
+      await setFee(store, admin, FEE);
       const block = await ethers.provider.getBlock("latest");
       const expiry = BigInt(block!.timestamp) + BigInt(ONE_YEAR);
       await store.connect(verifier).issueAttestation(user1.address, 2, expiry);
 
       await expect(
         store.connect(user2).checkCompliance(user1.address, { value: 0 })
-      ).to.be.revertedWithCustomError(store, "InsufficientFee");
+      ).to.be.revertedWithCustomError(store, "IncorrectFee").withArgs(FEE, 0n);
     });
 
     it("checkCompliance collects fee and emits ComplianceChecked for verified user", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       const block = await ethers.provider.getBlock("latest");
       const expiry = BigInt(block!.timestamp) + BigInt(ONE_YEAR);
       await store.connect(verifier).issueAttestation(user1.address, 2, expiry);
@@ -360,7 +365,7 @@ describe("AttestationStore", function () {
     });
 
     it("totalFeesCollected increments on each paid compliance check", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       const block = await ethers.provider.getBlock("latest");
       const expiry = BigInt(block!.timestamp) + BigInt(ONE_YEAR);
       await store.connect(verifier).issueAttestation(user1.address, 2, expiry);
@@ -373,7 +378,7 @@ describe("AttestationStore", function () {
     });
 
     it("checkCompliance does NOT collect fee for unverified user (no charge on failure)", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
 
       // unverified user — fee not collected even if ETH sent
       await store.connect(user2).checkCompliance(user2.address, { value: FEE });
@@ -394,7 +399,7 @@ describe("AttestationStore", function () {
     });
 
     it("subscribed caller bypasses fee in checkCompliance", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       await store.connect(admin).setSubscription(user2.address, true);
       const block = await ethers.provider.getBlock("latest");
       const expiry = BigInt(block!.timestamp) + BigInt(ONE_YEAR);
@@ -408,7 +413,7 @@ describe("AttestationStore", function () {
     });
 
     it("withdrawFees transfers balance to admin and emits FeesWithdrawn", async function () {
-      await store.connect(admin).setVerificationFee(FEE);
+      await setFee(store, admin, FEE);
       const block = await ethers.provider.getBlock("latest");
       const expiry = BigInt(block!.timestamp) + BigInt(ONE_YEAR);
       await store.connect(verifier).issueAttestation(user1.address, 2, expiry);
