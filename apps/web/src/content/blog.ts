@@ -32,6 +32,245 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "identity-linking-live-on-fuji",
+    date: "2026-11-28",
+    author: {
+      name: "Giovanny Amador",
+      role: { en: "Co-founder, Engineering Lead", es: "Co-founder, Líder de Ingeniería" },
+    },
+    readMinutes: 5,
+    category: "DEEP DIVE",
+    ogCard: "/images/blog/identity-linking-live-on-fuji-og.png",
+    title: {
+      en: "Multi-Address Identity Linking Is Live on Fuji: What We Fixed Before It Shipped",
+      es: "La vinculación de identidad multi-dirección ya está en Fuji: lo que arreglamos antes de lanzarla",
+    },
+    excerpt: {
+      en: "On November 1 we wrote that multi-address identity linking was built, not shipped. It is now live on Fuji: a source-verified registry, an API endpoint, a dashboard card and SDK 1.5.0. We tested it with a real smart account and fixed four bugs before launch, one of them a replay. Fuji only, demo attestations.",
+      es: "El 1 de noviembre escribimos que la vinculación de identidad multi-dirección estaba construida, pero no lanzada. Ya está en vivo en Fuji: un registro con código verificado, un endpoint en la API, una tarjeta en el dashboard y el SDK 1.5.0. La probamos con una smart account real y arreglamos cuatro bugs antes del lanzamiento, uno de ellos un replay. Solo Fuji, atestaciones de demo.",
+    },
+    bodyHtml: {
+      en: `
+<p>On November 1 we wrote that multi-address identity linking was <a href="/blog/multi-address-identity-linking">built, not shipped</a>. As of November 28, 2026 it is live on Avalanche Fuji testnet: the registry contract is deployed and source-verified, KUMPLY's API accepts link requests, the dashboard has a "Link another wallet" card, and <code>@kumply/sdk</code> 1.5.0 prepares the request for you. Mainnet C-Chain does not change. This post covers what is live, what changed from the November design, how we tested it with a real smart account, and four bugs we fixed before launch.</p>
+
+<h2>What is live</h2>
+
+<ul>
+<li><code>IdentityLinkRegistry</code> at <a href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc" target="_blank" rel="noopener noreferrer">0x5853e1582Adb38301DF87b415f481A2d37c79DAc</a> on Fuji, source-verified. It reads the same Fuji <code>AttestationStore</code> as everything else and never writes to it.</li>
+<li><code>POST /api/link-address</code> on KUMPLY's API (kumply-api.fly.dev).</li>
+<li>A "Link another wallet" card on the Fuji dashboard. It calls that same endpoint.</li>
+<li><a href="https://www.npmjs.com/package/@kumply/sdk/v/1.5.0" target="_blank" rel="noopener noreferrer">@kumply/sdk 1.5.0</a>, with <code>prepareLinkRequest()</code>, which builds the exact message both wallets sign, and <code>getLinkedAddresses()</code>, which lists a group.</li>
+</ul>
+
+<p>Every attestation on Fuji is demo data with no identity verification behind it, and that includes the ones in this post.</p>
+
+<h2>How it works</h2>
+
+<p>Both wallets sign the same EIP-712 request: the wallet that already holds an attestation, and the new one. The request names both addresses, a nonce for each, and a deadline. KUMPLY's API runs its checks, sends <code>linkAddress</code> to the registry, and then mirrors the existing tier onto the new address with the same <code>issueAttestation()</code> call every attestation already uses. The registry checks both signatures again on-chain with OpenZeppelin's <code>SignatureChecker</code>, so a plain wallet (an EOA) and a deployed smart account (<a href="https://eips.ethereum.org/EIPS/eip-1271" target="_blank" rel="noopener noreferrer">ERC-1271</a>) both work.</p>
+
+<figure class="blog-diagram">
+<svg viewBox="0 0 700 420" width="100%" role="img" aria-label="Diagram: wallet A, which already holds an attestation, and wallet B, the new one, both sign the same EIP-712 request. KUMPLY's API checks the deadline, both signatures, that a smart account is already deployed, and simulates the call. Then IdentityLinkRegistry records the link, and AttestationStore's existing issueAttestation mirrors A's tier onto B.">
+<rect x="20" y="15" width="240" height="72" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="38" y="45" font-size="15" font-weight="800" fill="var(--text-primary)">Wallet A (verified)</text>
+<text x="38" y="67" font-size="11" fill="var(--text-tertiary)">signs the link request</text>
+<rect x="440" y="15" width="240" height="72" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="458" y="45" font-size="15" font-weight="800" fill="var(--text-primary)">Wallet B (new)</text>
+<text x="458" y="67" font-size="11" fill="var(--text-tertiary)">EOA, or a deployed smart account</text>
+<rect x="200" y="130" width="300" height="82" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="218" y="157" font-size="14" font-weight="800" fill="var(--text-primary)">KUMPLY API checks</text>
+<text x="218" y="178" font-size="11" fill="var(--text-tertiary)">deadline, both signatures,</text>
+<text x="218" y="196" font-size="11" fill="var(--text-tertiary)">account deployed, simulation</text>
+<rect x="200" y="245" width="300" height="66" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="218" y="272" font-family="'Fira Code', Consolas, monospace" font-size="13" font-weight="700" fill="var(--accent)">IdentityLinkRegistry</text>
+<text x="218" y="293" font-size="11" fill="var(--text-tertiary)">checks both signatures again, records the link</text>
+<rect x="180" y="345" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="370" font-size="12" font-weight="800" fill="var(--text-primary)">issueAttestation() mirrors A's tier onto B</text>
+<text x="198" y="390" font-size="11" fill="var(--text-tertiary)">same call every attestation already uses</text>
+<path d="M140 87 L270 128" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow1-en)"/>
+<path d="M560 87 L430 128" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow2-en)"/>
+<path d="M350 212 L350 243" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow3-en)"/>
+<path d="M350 311 L350 343" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow4-en)"/>
+<defs>
+<marker id="idlive-arrow1-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow2-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow3-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow4-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+</defs>
+</svg>
+</figure>
+
+<h2>What changed from the November design</h2>
+
+<p>One thing changed. The registry now keeps each group's member list on-chain, readable with <code>membersOf()</code>. In November we wrote that it kept only a counter, to keep revocation cheap. Revocation is still a fixed cost: removing a member swaps it with the last entry and shortens the list. Why we changed it is bug 2 below.</p>
+
+<p>One thing did not. The November post ended on a real limit: some wallets can't sign anything by themselves, because a provider's backend holds the keys. We did not build a variant for that case. What shipped serves wallets that can sign: plain wallets, and smart accounts that are already deployed. When a provider signs on behalf of its users, the signature proves the provider's authorization, not the user's, and the link depends on that provider.</p>
+
+<h2>Testing it with a real smart account</h2>
+
+<p>A mock wallet in a unit test mostly proves the code agrees with itself. So on Fuji we created a smart account through the same <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a> account factory and ownership module that created the smart account in our <a href="https://testnet.snowtrace.io/tx/0x4a4490f570fdab1d94f539cc839e85222be608525fd61cfd2a43f08c35a1d9b1" target="_blank" rel="noopener noreferrer">0xGasless paymaster pilot transaction</a>. Its owner is a test wallet holding a demo Tier 2 attestation. We ran the smart-account case against the new API code before deploying it, and the plain-wallet case against the deployed API:</p>
+
+<ul>
+<li>Before the account existed on-chain, a request carrying an <a href="https://eips.ethereum.org/EIPS/eip-6492" target="_blank" rel="noopener noreferrer">ERC-6492</a> signature, the format meant for accounts that are not deployed yet, was refused with a clear error, and nothing was sent.</li>
+<li>After <a href="https://testnet.snowtrace.io/tx/0xadf327292e88acd2fa9624411ccb90cc7241f81cd6dab92c619fca57578e65fa" target="_blank" rel="noopener noreferrer">deploying the account</a>, its ERC-1271 check accepted the signature and the <a href="https://testnet.snowtrace.io/tx/0x1de941522e221cfdf45dd20669314042c554345c949dd025f1c0a45b3e32c5ad" target="_blank" rel="noopener noreferrer">link went through</a>. The smart account now holds the same demo Tier 2 as the wallet that owns it, and <code>getLinkedAddresses()</code> returns both.</li>
+<li>A plain-wallet-to-plain-wallet <a href="https://testnet.snowtrace.io/tx/0x2850076d528e2dbdc0065ce42d9d9a91f81974afd8a071258e130d9dd74163f2" target="_blank" rel="noopener noreferrer">link through the deployed API</a> went through as well.</li>
+</ul>
+
+<h2>Four bugs we fixed before launch</h2>
+
+<p><strong>1. Smart accounts that don't exist yet.</strong> The API checked signatures with viem, which also accepts ERC-6492. The registry only accepts ERC-1271 from an account that is already on-chain. So a brand-new smart account passed the API and then failed on-chain, after a transaction had been sent. Now the API refuses it first, with the error code <code>SMART_ACCOUNT_NOT_DEPLOYED</code> and a hint to deploy the account. It also simulates every link before sending it.</p>
+
+<p><strong>2. Listing a group broke on a public RPC.</strong> The SDK rebuilt a group by reading every link and unlink event since block 0. Fuji's public RPC endpoint refused that query: when we tested, it allowed 100 blocks per log request. Hence the on-chain member list: one read, no log scan.</p>
+
+<p><strong>3. The dashboard called a route that didn't exist.</strong> The card sent its request to the website instead of to KUMPLY's API, so it would have failed for every user. It now calls the API, and shows the API's reason when a request is refused.</p>
+
+<p><strong>4. An old signed request could be replayed.</strong> If the new address was already linked, the API skipped the on-chain link call and went straight to issuing the attestation, which also skipped the contract's deadline and nonce checks. Signed requests become public once a link lands, because they are part of the transaction. So an old request could have issued an attestation again after KUMPLY revoked it, as long as the address was still linked. Now the API refuses any request past its deadline, and only retries when the new address is in the requesting identity's own group. We tested both refusals on Fuji.</p>
+
+<p>None of the four reached users: the feature had never been deployed before these fixes.</p>
+
+<h2>Using it</h2>
+
+<p>An illustrative case: someone verified with a plain wallet such as MetaMask or Core. An app moves them to a smart account so it can sponsor their gas. Before, that smart account needed its own check from zero. Now both wallets sign one request and the smart account gets the same tier.</p>
+
+<pre><code>import { KumplyClient, DEPLOYMENTS } from "@kumply/sdk";
+
+const kumply = new KumplyClient({
+  network: "fuji",
+  contractAddress: DEPLOYMENTS.fuji.attestationStore,
+  identityLinkRegistryAddress: DEPLOYMENTS.fuji.identityLinkRegistry,
+});
+
+// both wallets sign this exact object
+const request = await kumply.prepareLinkRequest(verifiedWallet, newWallet);
+const oldSignature = await verifiedWalletClient.signTypedData(request);
+const newSignature = await smartAccount.signTypedData(request); // deployed, ERC-1271
+</code></pre>
+
+<p>The request format, the error codes and the endpoint are in the <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">SDK README</a>.</p>
+
+<h2>What this does not do yet</h2>
+
+<ul>
+<li>Mainnet. Linking is Fuji only, and Mainnet C-Chain still holds zero attestations.</li>
+<li>Wallets that can't sign on their own, and smart accounts that are not deployed yet.</li>
+<li>Unlinking by the user. Today only KUMPLY's verifier can remove a link (<code>revokeLink</code>).</li>
+<li>Mirroring without KUMPLY. The second step, copying the tier, still runs with KUMPLY's verifier key, as described in November. It only runs after both wallets have signed.</li>
+<li>A real identity check on Fuji. Every attestation there, including the ones in this post, is demo data.</li>
+</ul>
+
+<p>Sources: <a href="https://eips.ethereum.org/EIPS/eip-712" target="_blank" rel="noopener noreferrer">EIP-712</a>, <a href="https://eips.ethereum.org/EIPS/eip-1271" target="_blank" rel="noopener noreferrer">ERC-1271</a>, <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a>, <a href="https://eips.ethereum.org/EIPS/eip-6492" target="_blank" rel="noopener noreferrer">ERC-6492</a>, <a href="https://docs.openzeppelin.com/contracts/5.x/api/utils#SignatureChecker" target="_blank" rel="noopener noreferrer">OpenZeppelin SignatureChecker</a>, <a href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc" target="_blank" rel="noopener noreferrer">IdentityLinkRegistry on Fuji</a>.</p>
+`,
+      es: `
+<p>El 1 de noviembre escribimos que la vinculación de identidad multi-dirección estaba <a href="/blog/multi-address-identity-linking">construida, pero no lanzada</a>. Desde el 28 de noviembre de 2026 está en vivo en la testnet Fuji de Avalanche: el contrato del registro está desplegado y con su código verificado, la API de KUMPLY acepta solicitudes de vinculación, el dashboard tiene una tarjeta "Link another wallet" y <code>@kumply/sdk</code> 1.5.0 te arma la solicitud. Mainnet C-Chain no cambia. Este post cuenta qué está en vivo, qué cambió respecto al diseño de noviembre, cómo lo probamos con una smart account real y cuatro bugs que arreglamos antes del lanzamiento.</p>
+
+<h2>Qué está en vivo</h2>
+
+<ul>
+<li><code>IdentityLinkRegistry</code> en <a href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc" target="_blank" rel="noopener noreferrer">0x5853e1582Adb38301DF87b415f481A2d37c79DAc</a> en Fuji, con su código verificado. Lee el mismo <code>AttestationStore</code> de Fuji que todo lo demás y nunca escribe en él.</li>
+<li><code>POST /api/link-address</code> en la API de KUMPLY (kumply-api.fly.dev).</li>
+<li>Una tarjeta "Link another wallet" en el dashboard de Fuji. Llama a ese mismo endpoint.</li>
+<li><a href="https://www.npmjs.com/package/@kumply/sdk/v/1.5.0" target="_blank" rel="noopener noreferrer">@kumply/sdk 1.5.0</a>, con <code>prepareLinkRequest()</code>, que arma el mensaje exacto que firman las dos wallets, y <code>getLinkedAddresses()</code>, que lista un grupo.</li>
+</ul>
+
+<p>Todas las atestaciones en Fuji son datos de demo, sin verificación de identidad detrás, incluidas las de este post.</p>
+
+<h2>Cómo funciona</h2>
+
+<p>Las dos wallets firman la misma solicitud EIP-712: la que ya tiene una atestación y la nueva. La solicitud nombra las dos direcciones, un nonce para cada una y una fecha límite. La API de KUMPLY hace sus revisiones, manda <code>linkAddress</code> al registro y después copia el tier existente a la dirección nueva con la misma llamada <code>issueAttestation()</code> que ya usan todas las atestaciones. El registro vuelve a revisar las dos firmas on-chain con <code>SignatureChecker</code> de OpenZeppelin, así que funcionan tanto una wallet normal (una EOA) como una smart account ya desplegada (<a href="https://eips.ethereum.org/EIPS/eip-1271" target="_blank" rel="noopener noreferrer">ERC-1271</a>).</p>
+
+<figure class="blog-diagram">
+<svg viewBox="0 0 700 420" width="100%" role="img" aria-label="Diagrama: la wallet A, que ya tiene una atestación, y la wallet B, la nueva, firman la misma solicitud EIP-712. La API de KUMPLY revisa la fecha límite, las dos firmas, que una smart account ya esté desplegada, y simula la llamada. Después IdentityLinkRegistry registra el vínculo, y el issueAttestation existente de AttestationStore copia el tier de A a B.">
+<rect x="20" y="15" width="240" height="72" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="38" y="45" font-size="15" font-weight="800" fill="var(--text-primary)">Wallet A (verificada)</text>
+<text x="38" y="67" font-size="11" fill="var(--text-tertiary)">firma la solicitud</text>
+<rect x="440" y="15" width="240" height="72" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="458" y="45" font-size="15" font-weight="800" fill="var(--text-primary)">Wallet B (nueva)</text>
+<text x="458" y="67" font-size="11" fill="var(--text-tertiary)">EOA, o smart account desplegada</text>
+<rect x="200" y="130" width="300" height="82" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="218" y="157" font-size="14" font-weight="800" fill="var(--text-primary)">La API de KUMPLY revisa</text>
+<text x="218" y="178" font-size="11" fill="var(--text-tertiary)">fecha límite, las dos firmas,</text>
+<text x="218" y="196" font-size="11" fill="var(--text-tertiary)">cuenta desplegada, simulación</text>
+<rect x="200" y="245" width="300" height="66" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="218" y="272" font-family="'Fira Code', Consolas, monospace" font-size="13" font-weight="700" fill="var(--accent)">IdentityLinkRegistry</text>
+<text x="218" y="293" font-size="11" fill="var(--text-tertiary)">revisa las firmas otra vez, registra el vínculo</text>
+<rect x="180" y="345" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="370" font-size="12" font-weight="800" fill="var(--text-primary)">issueAttestation() copia el tier de A a B</text>
+<text x="198" y="390" font-size="11" fill="var(--text-tertiary)">la misma llamada de todas las atestaciones</text>
+<path d="M140 87 L270 128" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow1-es)"/>
+<path d="M560 87 L430 128" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow2-es)"/>
+<path d="M350 212 L350 243" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow3-es)"/>
+<path d="M350 311 L350 343" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#idlive-arrow4-es)"/>
+<defs>
+<marker id="idlive-arrow1-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow2-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow3-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="idlive-arrow4-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+</defs>
+</svg>
+</figure>
+
+<h2>Qué cambió respecto al diseño de noviembre</h2>
+
+<p>Cambió una cosa. El registro ahora guarda on-chain la lista de miembros de cada grupo, que se lee con <code>membersOf()</code>. En noviembre escribimos que solo guardaba un contador, para que revocar fuera barato. Revocar sigue teniendo un costo fijo: quitar un miembro lo intercambia con el último de la lista y la acorta. Por qué lo cambiamos es el bug 2, más abajo.</p>
+
+<p>Otra no cambió. El post de noviembre terminaba con un límite real: algunas wallets no pueden firmar nada por sí solas, porque el backend de un proveedor guarda las llaves. No construimos una variante para ese caso. Lo que salió sirve a las wallets que sí pueden firmar: wallets normales y smart accounts que ya están desplegadas. Cuando un proveedor firma en nombre de sus usuarios, la firma prueba la autorización del proveedor, no la del usuario, y el vínculo depende de ese proveedor.</p>
+
+<h2>Probarlo con una smart account real</h2>
+
+<p>Una wallet simulada en una prueba unitaria sobre todo prueba que el código está de acuerdo consigo mismo. Así que en Fuji creamos una smart account con la misma fábrica de cuentas <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a> y el mismo módulo de propiedad que crearon la smart account de nuestra <a href="https://testnet.snowtrace.io/tx/0x4a4490f570fdab1d94f539cc839e85222be608525fd61cfd2a43f08c35a1d9b1" target="_blank" rel="noopener noreferrer">transacción del piloto de paymaster con 0xGasless</a>. Su dueña es una wallet de prueba con una atestación demo de Tier 2. Probamos el caso de la smart account contra el código nuevo de la API antes de desplegarlo, y el caso de wallets normales contra la API ya desplegada:</p>
+
+<ul>
+<li>Antes de que la cuenta existiera on-chain, una solicitud con firma <a href="https://eips.ethereum.org/EIPS/eip-6492" target="_blank" rel="noopener noreferrer">ERC-6492</a>, el formato pensado para cuentas que todavía no están desplegadas, se rechazó con un error claro, y no se envió nada.</li>
+<li>Después de <a href="https://testnet.snowtrace.io/tx/0xadf327292e88acd2fa9624411ccb90cc7241f81cd6dab92c619fca57578e65fa" target="_blank" rel="noopener noreferrer">desplegar la cuenta</a>, su revisión ERC-1271 aceptó la firma y el <a href="https://testnet.snowtrace.io/tx/0x1de941522e221cfdf45dd20669314042c554345c949dd025f1c0a45b3e32c5ad" target="_blank" rel="noopener noreferrer">vínculo pasó</a>. La smart account ahora tiene el mismo Tier 2 demo que la wallet dueña, y <code>getLinkedAddresses()</code> regresa las dos.</li>
+<li>Un <a href="https://testnet.snowtrace.io/tx/0x2850076d528e2dbdc0065ce42d9d9a91f81974afd8a071258e130d9dd74163f2" target="_blank" rel="noopener noreferrer">vínculo entre dos wallets normales por la API desplegada</a> también pasó.</li>
+</ul>
+
+<h2>Cuatro bugs que arreglamos antes del lanzamiento</h2>
+
+<p><strong>1. Smart accounts que todavía no existen.</strong> La API revisaba las firmas con viem, que también acepta ERC-6492. El registro solo acepta ERC-1271 de una cuenta que ya está on-chain. Así que una smart account recién creada pasaba la API y luego fallaba on-chain, después de enviar una transacción. Ahora la API la rechaza primero, con el código de error <code>SMART_ACCOUNT_NOT_DEPLOYED</code> y una indicación para desplegar la cuenta. También simula cada vínculo antes de enviarlo.</p>
+
+<p><strong>2. Listar un grupo fallaba con un RPC público.</strong> El SDK reconstruía un grupo leyendo cada evento de vinculación y desvinculación desde el bloque 0. El endpoint RPC público de Fuji rechazaba esa consulta: cuando lo probamos, permitía 100 bloques por consulta de logs. De ahí la lista de miembros on-chain: una lectura, sin recorrer logs.</p>
+
+<p><strong>3. El dashboard llamaba a una ruta que no existía.</strong> La tarjeta mandaba su solicitud al sitio web en lugar de a la API de KUMPLY, así que habría fallado para cualquier usuario. Ahora llama a la API y muestra el motivo de la API cuando rechaza una solicitud.</p>
+
+<p><strong>4. Se podía reenviar una solicitud firmada vieja.</strong> Si la dirección nueva ya estaba vinculada, la API se saltaba la llamada de vinculación on-chain y pasaba directo a emitir la atestación, con lo que también se saltaba las revisiones de fecha límite y nonce del contrato. Las solicitudes firmadas quedan públicas en cuanto un vínculo se registra, porque son parte de la transacción. Así que una solicitud vieja pudo haber vuelto a emitir una atestación después de que KUMPLY la revocara, mientras la dirección siguiera vinculada. Ahora la API rechaza cualquier solicitud vencida y solo reintenta cuando la dirección nueva está en el mismo grupo de la identidad que la pide. Probamos los dos rechazos en Fuji.</p>
+
+<p>Ninguno de los cuatro llegó a usuarios: la función nunca se había desplegado antes de estos arreglos.</p>
+
+<h2>Cómo usarlo</h2>
+
+<p>Un caso ilustrativo: alguien se verificó con una wallet normal como MetaMask o Core. Una app lo pasa a una smart account para poder patrocinarle el gas. Antes, esa smart account necesitaba su propia verificación desde cero. Ahora las dos wallets firman una sola solicitud y la smart account recibe el mismo tier.</p>
+
+<pre><code>import { KumplyClient, DEPLOYMENTS } from "@kumply/sdk";
+
+const kumply = new KumplyClient({
+  network: "fuji",
+  contractAddress: DEPLOYMENTS.fuji.attestationStore,
+  identityLinkRegistryAddress: DEPLOYMENTS.fuji.identityLinkRegistry,
+});
+
+// both wallets sign this exact object
+const request = await kumply.prepareLinkRequest(verifiedWallet, newWallet);
+const oldSignature = await verifiedWalletClient.signTypedData(request);
+const newSignature = await smartAccount.signTypedData(request); // deployed, ERC-1271
+</code></pre>
+
+<p>El formato de la solicitud, los códigos de error y el endpoint están en el <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">README del SDK</a>.</p>
+
+<h2>Lo que todavía no hace</h2>
+
+<ul>
+<li>Mainnet. La vinculación es solo en Fuji, y Mainnet C-Chain sigue con cero atestaciones.</li>
+<li>Wallets que no pueden firmar por sí solas, ni smart accounts que todavía no están desplegadas.</li>
+<li>Que el usuario desvincule. Hoy solo el verifier de KUMPLY puede quitar un vínculo (<code>revokeLink</code>).</li>
+<li>Copiar el tier sin KUMPLY. El segundo paso, copiar el tier, sigue corriendo con la llave verifier de KUMPLY, como explicamos en noviembre. Solo corre después de que las dos wallets firmaron.</li>
+<li>Una verificación de identidad real en Fuji. Todas las atestaciones ahí, incluidas las de este post, son datos de demo.</li>
+</ul>
+
+<p>Fuentes: <a href="https://eips.ethereum.org/EIPS/eip-712" target="_blank" rel="noopener noreferrer">EIP-712</a>, <a href="https://eips.ethereum.org/EIPS/eip-1271" target="_blank" rel="noopener noreferrer">ERC-1271</a>, <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a>, <a href="https://eips.ethereum.org/EIPS/eip-6492" target="_blank" rel="noopener noreferrer">ERC-6492</a>, <a href="https://docs.openzeppelin.com/contracts/5.x/api/utils#SignatureChecker" target="_blank" rel="noopener noreferrer">SignatureChecker de OpenZeppelin</a>, <a href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc" target="_blank" rel="noopener noreferrer">IdentityLinkRegistry en Fuji</a>.</p>
+`,
+    },
+  },
+  {
     slug: "everyone-is-talking-about-kya",
     date: "2026-11-24",
     author: {
@@ -2139,6 +2378,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
     },
     bodyHtml: {
       en: `
+<p><em>Updated November 28, 2026: this is now live on Fuji. Two things in this post are no longer current. The registry now also keeps an on-chain list of each group's members (<code>membersOf()</code>), not only a counter, and revoking a link is still a fixed cost. We did not build the variant for wallets that can't sign; what shipped serves wallets that can. Details in <a href="/blog/identity-linking-live-on-fuji">the launch post</a>.</em></p>
 <p>Most identity checks assume one address, one identity. <code>AttestationStore</code> is built that way today: <code>attestations</code> is a <code>mapping(address => Attestation)</code>, so an address either holds a valid attestation or it doesn't, with no concept of identity above that. That assumption breaks the moment a real user shows up with more than one address attached to the same person or business - an EOA for one app, a smart account for another, sometimes several smart accounts as account abstraction (<a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a>) wallets spread across chains and apps. Today, every new address means KYC or KYB from zero, even for someone KUMPLY already verified yesterday on a different address.</p>
 
 <p>This isn't a hypothetical. It's the specific friction a candidate integrator evaluating KUMPLY flagged to us directly: their users accumulate wallets over time, and re-verifying each one from scratch is a real product problem for them, not just an abstract gap in our contracts. We're not naming them here - they haven't given explicit permission for public mention, and this post doesn't need their name to make the point. What's true either way is that we built something in response, and we're laying out exactly what it does, what it doesn't do yet, and the real limit their feedback surfaced.</p>
@@ -2201,6 +2441,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 <p>Sources: <a href="https://eips.ethereum.org/EIPS/eip-712" target="_blank" rel="noopener noreferrer">EIP-712, typed structured data signing</a>, <a href="https://eips.ethereum.org/EIPS/eip-1271" target="_blank" rel="noopener noreferrer">ERC-1271, signature validation for contract wallets</a>, <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337, account abstraction</a>, <a href="https://docs.openzeppelin.com/contracts/5.x/api/utils#SignatureChecker" target="_blank" rel="noopener noreferrer">OpenZeppelin Contracts, SignatureChecker</a>.</p>
 `,
       es: `
+<p><em>Actualizado el 28 de noviembre de 2026: esto ya está en vivo en Fuji. Dos cosas de este post ya no son actuales. El registro ahora también guarda on-chain la lista de miembros de cada grupo (<code>membersOf()</code>), no solo un contador, y revocar un vínculo sigue teniendo un costo fijo. No construimos la variante para wallets que no pueden firmar; lo que salió sirve a las wallets que sí pueden. Los detalles están en <a href="/blog/identity-linking-live-on-fuji">el post del lanzamiento</a>.</em></p>
 <p>La mayoría de las revisiones de identidad asumen una dirección, una identidad. <code>AttestationStore</code> hoy está construido así: <code>attestations</code> es un <code>mapping(address => Attestation)</code>, así que una dirección tiene una attestation válida o no la tiene, sin ningún concepto de identidad por encima de eso. Esa suposición se rompe en el momento en que aparece un usuario real con más de una dirección ligada a la misma persona o empresa - una EOA para una app, una smart account para otra, a veces varias smart accounts conforme las wallets de account abstraction (<a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener noreferrer">ERC-4337</a>) se extienden entre cadenas y apps. Hoy, cada dirección nueva significa KYC o KYB desde cero, incluso para alguien a quien KUMPLY ya verificó ayer en otra dirección.</p>
 
 <p>Esto no es hipotético. Es la friction específica que un candidato a integrador evaluando a KUMPLY nos señaló directamente: sus usuarios acumulan wallets con el tiempo, y reverificar cada una desde cero es un problema de producto real para ellos, no solo un hueco abstracto en nuestros contratos. No los nombramos aquí - no nos han dado permiso explícito para mencionarlos públicamente, y este post no necesita su nombre para hacer el punto. Lo que sí es cierto en cualquier caso es que construimos algo en respuesta, y vamos a detallar exactamente qué hace, qué todavía no hace, y el límite real que su retroalimentación reveló.</p>
