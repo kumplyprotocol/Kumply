@@ -9,9 +9,12 @@ import { ethers, network } from "hardhat";
  * Env:
  *   ISSUE_SUBJECT  — wallet to attest (defaults to the signer)
  *   ISSUE_TIER     — 1..5 (default 4 = KYB)
+ *   ISSUE_STORE    — optional AttestationStore address. Defaults to KUMPLY's official store for
+ *                    the network. Hackathon teams set it to their own instance from deploy.ts.
  *
  * Usage:
  *   ISSUE_TIER=4 npx hardhat run scripts/issue-attestation.ts --network avalanche
+ *   ISSUE_STORE=0xYourStore ISSUE_SUBJECT=0xWallet ISSUE_TIER=5 npx hardhat run scripts/issue-attestation.ts --network fuji
  */
 
 const STORE: Record<string, string> = {
@@ -20,7 +23,9 @@ const STORE: Record<string, string> = {
 };
 
 async function main() {
-  const storeAddress = STORE[network.name];
+  const override = process.env.ISSUE_STORE;
+  if (override && !ethers.isAddress(override)) throw new Error(`ISSUE_STORE "${override}" is not a valid address`);
+  const storeAddress = override || STORE[network.name];
   if (!storeAddress) throw new Error(`No AttestationStore configured for network "${network.name}"`);
 
   const [signer] = await ethers.getSigners();
