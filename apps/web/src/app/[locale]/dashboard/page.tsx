@@ -9,6 +9,9 @@ import { avalancheFuji, avalanche } from "viem/chains";
 import { KumplyClient, ATTESTATION_STORE_ABI } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 
+// KUMPLY's public API (same URL /developers links to). Override for local development only.
+const KUMPLY_API_URL = (process.env.NEXT_PUBLIC_KUMPLY_API_URL || "https://kumply-api.fly.dev").replace(/\/$/, "");
+
 // EIP-712 domain/types — must stay byte-identical to IdentityLinkRegistry.sol's
 // LINK_REQUEST_TYPEHASH and apps/api's LINK_REQUEST_DOMAIN/TYPES. Fuji only.
 const LINK_REQUEST_TYPES = {
@@ -204,7 +207,9 @@ export default function DashboardPage() {
     if (!linkRequestParams || !linkOldSig) return;
     setLinkStep("submitting");
     try {
-      const res = await fetch("/api/link-address", {
+      // The link endpoint lives on KUMPLY's API (Fly), not on this Next.js app: there is no
+      // /api/link-address route here, and the API's CORS allows kumply.xyz.
+      const res = await fetch(`${KUMPLY_API_URL}/api/link-address`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -219,7 +224,10 @@ export default function DashboardPage() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || tLink("submitError"));
+        // reason: the registry's error name when the API's simulation reverts.
+        // hint: e.g. "deploy the smart account first" for SMART_ACCOUNT_NOT_DEPLOYED.
+        const detail = [err.error, err.reason, err.hint].filter(Boolean).join(". ");
+        throw new Error(detail || tLink("submitError"));
       }
       setLinkStep("polling");
       await pollLinkConfirmation(linkRequestParams.oldAddress, linkRequestParams.newAddress);

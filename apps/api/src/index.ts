@@ -445,6 +445,13 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
       return;
     }
 
+    // The contract enforces the deadline on linkAddress, but the retry path below never calls
+    // linkAddress, so check it here for every request, before any RPC work.
+    if (deadline < BigInt(Math.floor(Date.now() / 1000))) {
+      res.status(400).json({ error: 'Link request expired', reason: 'RequestExpired' });
+      return;
+    }
+
     lockKey = oldAddress.toLowerCase();
     if (processingLinks.has(lockKey)) {
       log('INFO', 'link_duplicate_skipped', { oldAddress });
@@ -519,6 +526,23 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
       args: [newAddress],
     })) as `0x${string}`;
     const alreadyLinked = currentCanonical.toLowerCase() !== newAddress.toLowerCase();
+
+    if (alreadyLinked) {
+      // Retry only within the same group. Signed requests are public once linkAddress lands
+      // (they are in its calldata), so without this check anyone could replay an old request
+      // to mirror oldAddress's tier onto an address that sits in a different group.
+      const oldRoot = (await publicClient.readContract({
+        address: identityLinkRegistryAddress,
+        abi: IDENTITY_LINK_REGISTRY_ABI,
+        functionName: 'canonicalOf',
+        args: [oldAddress],
+      })) as `0x${string}`;
+      if (oldRoot.toLowerCase() !== currentCanonical.toLowerCase()) {
+        log('WARN', 'link_retry_other_group', { oldAddress, newAddress, newRoot: currentCanonical, oldRoot });
+        res.status(409).json({ error: 'newAddress is linked to a different identity' });
+        return;
+      }
+    }
 
     if (!alreadyLinked) {
       log('AUDIT', 'link_creating', { oldAddress, newAddress, tier: oldStatus.tier });
