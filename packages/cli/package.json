@@ -1,0 +1,55 @@
+{
+  "name": "@kumply/cli",
+  "version": "0.1.0",
+  "description": "Read-only command line tool to check KUMPLY KYC/KYB/KYA attestations on the AVALANCHE® public blockchain",
+  "bin": {
+    "kumply": "dist/cli.js"
+  },
+  "main": "dist/run.js",
+  "types": "dist/run.d.ts",
+  "license": "Apache-2.0",
+  "author": "KUMPLY Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kumplyprotocol/Kumply.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://kumply.xyz/developers",
+  "bugs": {
+    "url": "https://github.com/kumplyprotocol/Kumply/issues"
+  },
+  "keywords": [
+    "kumply",
+    "avalanche",
+    "kyc",
+    "kyb",
+    "kya",
+    "compliance",
+    "attestation",
+    "cli"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kumply/sdk": "^1.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.3"
+  }
+}
