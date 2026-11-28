@@ -25,11 +25,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "KUMPLY — On-Chain Compliance for the Avalanche® Blockchain",
+    default: "KUMPLY | Know who's behind the wallet, or the agent",
     template: "%s | KUMPLY",
   },
-  description: "The complete compliance toolkit for the Avalanche® blockchain. KYC for people, KYB for companies, KYA for AI agents — verify once, access everywhere via Interchain Messaging (ICM). Non-custodial. Software-only. No PII stored.",
-  keywords: ["KYC", "KYB", "KYA", "compliance", "Avalanche", "DeFi", "blockchain", "identity", "LatAm", "eERC", "Interchain Messaging", "ICM", "Fuji", "non-custodial", "on-chain", "Avalanche L1", "AI agent compliance"],
+  description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level. Public attestations on Avalanche® C-Chain; documents stay with the identity provider. Non-custodial.",
+  keywords: ["KYC", "KYB", "KYA", "Know Your Agent", "AI agents", "Avalanche", "C-Chain", "attestation", "verification", "Fuji", "non-custodial", "on-chain", "MCP"],
   metadataBase: new URL("https://kumply.xyz"),
   icons: {
     icon: [
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "On-Chain Compliance for the Avalanche® Blockchain",
-    description: "Verify once, access everywhere. KYC, KYB, and KYA compliance credentials via encrypted tokens and Interchain Messaging (ICM) on the Avalanche® blockchain. Non-custodial, software-only, no PII stored.",
+    title: "Know who's behind the wallet, or the agent",
+    description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level.",
     type: "website",
     locale: "en_US",
     alternateLocale: "es_MX",
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
         url: "/branding-kumply/png/social-banner-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "KUMPLY — Compliance Infrastructure for the Avalanche® Public Blockchain",
+        alt: "KUMPLY: verification for wallets and AI agents on the Avalanche® blockchain",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "On-Chain Compliance for the Avalanche® Blockchain",
-    description: "Verify once, access everywhere. KYC, KYB, and KYA compliance credentials via encrypted tokens and Interchain Messaging (ICM) on the Avalanche® blockchain. Non-custodial, software-only, no PII stored.",
+    title: "Know who's behind the wallet, or the agent",
+    description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level.",
     images: ["/branding-kumply/png/social-banner-1200x630.png"],
   },
   robots: {
@@ -95,7 +95,7 @@ export default async function RootLayout({
     name: "KUMPLY Protocol",
     applicationCategory: "BlockchainApplication",
     operatingSystem: "Web",
-    description: "The complete compliance toolkit for the Avalanche® blockchain. KYC for people, KYB for companies, KYA for AI agents — via encrypted credentials and Interchain Messaging (ICM).",
+    description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level. Public attestations on Avalanche® C-Chain.",
     offers: {
       "@type": "Offer",
       price: "0",

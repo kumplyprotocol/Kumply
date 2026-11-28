@@ -1,23 +1,22 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { HeroMark } from "@/components/HeroMark";
-import { KumplyClient } from "@kumply/sdk";
 
-async function getTotalAttestations(): Promise<number> {
-  try {
-    const contractAddress = (process.env.NEXT_PUBLIC_CONTRACT_ATTESTATION_STORE || "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD") as `0x${string}`;
-    if (!contractAddress || contractAddress === '0x0000000000000000000000000000000000000000') return 0;
-    const client = new KumplyClient({ network: 'fuji', contractAddress });
-    return await client.getTotalAttestations();
-  } catch {
-    return 0;
-  }
-}
+// The Fuji attestation counter is no longer shown here: every attestation on Fuji is demo data,
+// so a "verified credentials" number would overstate real usage. It comes back once there are
+// real third-party attestations.
+
+const BUILDER_LINKS = [
+  { key: "Sdk", href: "/developers", external: false },
+  { key: "Cli", href: "https://www.npmjs.com/package/@kumply/cli", external: true },
+  { key: "Mcp", href: "https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply", external: true },
+  { key: "Link", href: "/dashboard", external: false },
+  { key: "Kit", href: "/hackathon", external: false },
+] as const;
 
 export default async function Home() {
   const t = await getTranslations('Hero');
   const h = await getTranslations('Home');
-  const totalAttestations = await getTotalAttestations();
 
   return (
     <div>
@@ -82,10 +81,6 @@ export default async function Home() {
         <div className="container">
           <div className="stats-grid" style={{ display: 'grid', gap: '1.5rem' }}>
             <div className="stat-card">
-              <div className="stat-value">{totalAttestations > 0 ? totalAttestations.toString() : '—'}</div>
-              <div className="stat-label">{h('statsAttestation')}</div>
-            </div>
-            <div className="stat-card">
               <div className="stat-value">5</div>
               <div className="stat-label">{h('statsTiers')}</div>
             </div>
@@ -94,7 +89,7 @@ export default async function Home() {
               <div className="stat-label">{h('statsContracts')}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value" style={{ fontSize: '2rem' }}>&lt;1s</div>
+              <div className="stat-value" style={{ fontSize: '2rem' }}>&lt;1 s</div>
               <div className="stat-label">{h('statsFinality')}</div>
             </div>
           </div>
@@ -224,6 +219,29 @@ export default async function Home() {
       </section>
 
       {/* ── Infrastructure / Stack ── */}
+      {/* ── For builders and agents ── */}
+      <section id="builders" aria-labelledby="builders-title" className="container section">
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <h2 id="builders-title" className="section-title">{h('buildersTitle')}</h2>
+          <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('buildersSubtitle')}</p>
+        </div>
+        <div className="builders-grid">
+          {BUILDER_LINKS.map((b) => {
+            const body = (
+              <>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{h(`builders${b.key}Title`)}</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{h(`builders${b.key}Desc`)}</p>
+              </>
+            );
+            return b.external ? (
+              <a key={b.key} href={b.href} target="_blank" rel="noopener noreferrer" className="glass-card builder-card">{body}</a>
+            ) : (
+              <Link key={b.key} href={b.href} className="glass-card builder-card">{body}</Link>
+            );
+          })}
+        </div>
+      </section>
+
       <section id="partners" aria-labelledby="partners-title" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container section">
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
@@ -364,8 +382,11 @@ export default async function Home() {
         }
 
         /* Stats */
-        .stats-grid { grid-template-columns: repeat(4, 1fr); }
-        @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        .stats-grid { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+        .builders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+        .builder-card { padding: 1.5rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; }
+        .builder-card:hover { border-color: var(--border-accent); }
         @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
 
         /* How it works */
