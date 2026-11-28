@@ -6,6 +6,9 @@ KYC, KYB and KYA attestations on the AVALANCHE® public blockchain.
 It only reads. It never asks for a private key, never signs and never issues an attestation. Every tool is marked
 `readOnlyHint: true`. It is a thin wrapper around [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk).
 
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
+as `io.github.kumplyprotocol/kumply`.
+
 ## Setup
 
 Node.js 18 or later. The server talks over stdio.
