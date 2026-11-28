@@ -100,6 +100,32 @@ does not accept ERC-6492 signatures from counterfactual accounts. The API answer
 `400 SMART_ACCOUNT_NOT_DEPLOYED` in that case, before sending anything. With 0xGasless, any first
 UserOperation deploys the account. The new wallet must not already hold its own attestation.
 
+## ERC-8004 agents: who is behind them
+
+[ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) ("Trustless Agents") gives each AI agent an
+on-chain identity: an ERC-721 token whose owner is the agent's owner, plus an `agentWallet` the
+agent uses. Its reference registries are deployed on Avalanche C-Chain and Fuji. ERC-8004 does not
+say whether that owner passed KYC or KYB. KUMPLY attestations do. `checkErc8004Agent()` reads both
+and tells you whether a registered agent has a verified principal behind it:
+
+```typescript
+const client = new KumplyClient({ network: "fuji", contractAddress: DEPLOYMENTS.fuji.attestationStore });
+
+const check = await client.checkErc8004Agent(374n); // KUMPLY's demo agent on Fuji
+check.principalIsVerifiedBusiness; // owner holds a KYB (tier 4) attestation
+check.walletIsVerifiedAgent;       // agentWallet holds a KYA (tier 5) attestation
+check.principalVerified;           // owner is a verified person (1-3) or business (4)
+```
+
+It only reads: the ERC-8004 Identity Registry (`ownerOf`, `getAgentWallet`) and KUMPLY's
+`AttestationStore`. Agent 374 on Fuji is a demo registered by KUMPLY; its attestations are demo data
+with no identity verification behind them.
+
+**What KUMPLY does not do:** limit what an agent can do. An attestation says who is behind an
+address, not how much it may spend. Enforce limits in your own contract (for example a per-agent
+cap), or have the agent act through a smart account that enforces them. A plain wallet (EOA) can't
+limit itself.
+
 ## API reference
 
 ### `new KumplyClient(options)`

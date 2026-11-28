@@ -12,6 +12,13 @@ import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from "./contracts";
 import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER } from "./constants";
 import { meetsTierRequirement } from "./tier";
 import { buildLinkRequestTypedData, type LinkRequestTypedData } from "./link";
+import {
+  ERC8004_DEPLOYMENTS,
+  ERC8004_IDENTITY_ABI,
+  categoryOfTier,
+  type AttestedParty,
+  type Erc8004AgentCheck,
+} from "./erc8004";
 
 /**
  * Viem chain definition for the KUMPLY Compliance L1 (Deploy-Ready).
@@ -266,6 +273,79 @@ export class KumplyClient {
   async isAgent(address: string): Promise<boolean> {
     const result = await this.verify(address);
     return result.verified && meetsTierRequirement(result.tier, { kind: "agent" });
+  }
+
+  /**
+   * Check an agent registered under ERC-8004 against KUMPLY attestations: is its owner (the
+   * principal) a verified person or business, and is its agentWallet a verified agent (tier 5)?
+   * Read-only. Uses the ERC-8004 reference Identity Registry for this client's network unless
+   * `identityRegistry` is given.
+   *
+   * KUMPLY answers who is behind the agent. It does not limit what the agent can do.
+   *
+   * @example
+   * ```typescript
+   * const check = await client.checkErc8004Agent(374n);
+   * if (check.principalIsVerifiedBusiness && check.walletIsVerifiedAgent) {
+   *   // a KYA-attested agent wallet owned by a KYB-attested business
+   * }
+   * ```
+   */
+  async checkErc8004Agent(agentId: bigint | number, options: { identityRegistry?: string } = {}): Promise<Erc8004AgentCheck> {
+    const id = BigInt(agentId);
+    if (id < 0n) throw new Error(`@kumply/sdk: agentId must be a non-negative integer (got ${agentId}).`);
+    let registry = options.identityRegistry;
+    if (!registry) {
+      if (this.network === "kumply-l1") {
+        throw new Error("@kumply/sdk: no ERC-8004 deployment is known for kumply-l1. Pass options.identityRegistry.");
+      }
+      registry = ERC8004_DEPLOYMENTS[this.network].identityRegistry;
+    }
+    this.assertAddress(registry);
+
+    let ownerAddress: string;
+    try {
+      ownerAddress = (await this.publicClient.readContract({
+        address: registry,
+        abi: ERC8004_IDENTITY_ABI,
+        functionName: "ownerOf",
+        args: [id],
+      })) as string;
+    } catch {
+      throw new Error(`@kumply/sdk: ERC-8004 agent ${id} not found in ${registry}.`);
+    }
+    const walletAddress = (await this.publicClient.readContract({
+      address: registry,
+      abi: ERC8004_IDENTITY_ABI,
+      functionName: "getAgentWallet",
+      args: [id],
+    })) as string;
+    const hasWallet = walletAddress.toLowerCase() !== "0x0000000000000000000000000000000000000000";
+
+    const describe = async (address: string): Promise<AttestedParty> => {
+      const r = await this.verify(address);
+      return {
+        address,
+        verified: r.verified,
+        tier: r.tier,
+        category: r.verified ? categoryOfTier(r.tier) : "none",
+        expiry: r.expiry,
+      };
+    };
+    const [owner, agentWallet] = await Promise.all([
+      describe(ownerAddress),
+      hasWallet ? describe(walletAddress) : Promise.resolve(null),
+    ]);
+
+    return {
+      agentId: id,
+      identityRegistry: registry,
+      owner,
+      agentWallet,
+      principalVerified: owner.verified && (owner.category === "person" || owner.category === "business"),
+      principalIsVerifiedBusiness: owner.verified && owner.category === "business",
+      walletIsVerifiedAgent: !!agentWallet && agentWallet.verified && agentWallet.category === "agent",
+    };
   }
 
   /**
