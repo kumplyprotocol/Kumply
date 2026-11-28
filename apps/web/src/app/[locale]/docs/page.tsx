@@ -326,6 +326,11 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
 #        list_tiers, get_deployments`}</code>
             </div>
             <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--text-secondary)" }}>{t("tools.note")}</p>
+            <p style={{ margin: "0.75rem 0 0 0", fontSize: "0.82rem" }}>
+              <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-light)" }}>
+                {t("tools.registryLink")} ↗
+              </a>
+            </p>
           </section>
 
           {/* 05 API */}

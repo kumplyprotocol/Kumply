@@ -116,9 +116,14 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h4 style={{ color: 'var(--text-primary)', fontSize: '0.95rem', fontWeight: 600 }}>{t('mcpTitle')}</h4>
-          <a href="https://www.npmjs.com/package/@kumply/mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', color: 'var(--accent-light)' }}>
-            npmjs.com/package/@kumply/mcp ↗
-          </a>
+          <span style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <a href="https://www.npmjs.com/package/@kumply/mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', color: 'var(--accent-light)' }}>
+              npmjs.com/package/@kumply/mcp ↗
+            </a>
+            <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', color: 'var(--accent-light)' }}>
+              MCP Registry ↗
+            </a>
+          </span>
         </div>
         <div className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
 {`claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp`}

@@ -95,6 +95,8 @@ We are building an Avalanche L1 where validators must hold a KUMPLY attestation 
 - **Web3 Interaction**: Wagmi v3, Viem v2, MetaMask / Core Wallet
 - **API**: Express + TypeScript, Zod validation, HMAC-SHA256 webhooks
 - **SDK**: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (TypeScript package for DApps)
+- **CLI**: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli) (read-only checks from the terminal or CI)
+- **MCP server**: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp) (read-only tools for AI assistants), listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply) as `io.github.kumplyprotocol/kumply`
 
 ## 📦 Monorepo Layout
 
@@ -106,6 +108,8 @@ kumply/
 │   ├── contracts/      #   AttestationStore · ComplianceGate · KumplyValidatorSetManager
 │   └── l1/             #   KUMPLY Compliance L1: genesis, ACP-77 config, validator node
 ├── packages/sdk/       # @kumply/sdk — TypeScript SDK (viem-based), published to npm
+├── packages/cli/       # @kumply/cli - read-only command line tool, published to npm
+├── packages/mcp/       # @kumply/mcp - read-only MCP server, published to npm and the MCP Registry
 ├── apps/
 │   ├── api/            # @kumply/api — Express API (Sumsub token proxy + webhook)
 │   └── web/            # Next.js 16 frontend — kumply.xyz (EN/ES via next-intl)
@@ -160,7 +164,8 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 ### Links
 
 - Website: [kumply.xyz](https://kumply.xyz). Docs: [kumply.xyz/docs](https://kumply.xyz/docs). Developers: [kumply.xyz/developers](https://kumply.xyz/developers). Tiers: [kumply.xyz/tiers](https://kumply.xyz/tiers)
-- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (latest 1.4.1: `isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
+- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (latest 1.5.0: `isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
+- CLI on npm: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli). MCP server on npm: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
 - X: [@kumplyavax](https://x.com/kumplyavax)
 
 ## 🚀 Getting Started
