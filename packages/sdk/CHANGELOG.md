@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `checkErc8004Agent(agentId, { identityRegistry? })`: reads an ERC-8004 agent's owner and `agentWallet` from the Identity Registry and checks both against KUMPLY attestations. Returns `principalVerified`, `principalIsVerifiedBusiness`, `walletIsVerifiedAgent` and the details of each party. Read-only.
+- `ERC8004_DEPLOYMENTS`: ERC-8004 reference Identity and Reputation registries on Avalanche mainnet and Fuji.
+- `ERC8004_IDENTITY_ABI`, `categoryOfTier()`.
+
 ## 1.5.0
 
 ### Added

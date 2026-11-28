@@ -7,6 +7,8 @@ export {
   LINK_REQUEST_DOMAIN_VERSION,
 } from "./link";
 export type { LinkRequestMessage, LinkRequestTypedData } from "./link";
+export { ERC8004_DEPLOYMENTS, ERC8004_IDENTITY_ABI, categoryOfTier } from "./erc8004";
+export type { AttestedParty, Erc8004AgentCheck, KumplyCategory } from "./erc8004";
 export type {
   AttestationResult,
   Attestation,
