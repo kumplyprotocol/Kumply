@@ -97,6 +97,35 @@ export default function DevelopersPage() {
         </div>
       </div>
 
+      {/* CLI + MCP server (read-only wrappers over the SDK) */}
+      <div className="glass-card" style={{ padding: '2.5rem', marginBottom: '1.5rem' }}>
+        <h3 style={{ marginBottom: '0.5rem', color: 'var(--text-primary)', fontSize: '1.05rem' }}>{t('toolsTitle')}</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>{t('toolsSubtitle')}</p>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.95rem', fontWeight: 600 }}>{t('cliTitle')}</h4>
+          <a href="https://www.npmjs.com/package/@kumply/cli" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', color: 'var(--accent-light)' }}>
+            npmjs.com/package/@kumply/cli ↗
+          </a>
+        </div>
+        <div className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
+{`npx @kumply/cli verify 0x1F98431c8aD98523631AE4a59f267346ea31F984 --network fuji
+npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
+        </div>
+        <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6, marginBottom: '2rem' }}>{t('cliNote')}</p>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.95rem', fontWeight: 600 }}>{t('mcpTitle')}</h4>
+          <a href="https://www.npmjs.com/package/@kumply/mcp" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.78rem', color: 'var(--accent-light)' }}>
+            npmjs.com/package/@kumply/mcp ↗
+          </a>
+        </div>
+        <div className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
+{`claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp`}
+        </div>
+        <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6 }}>{t('mcpNote')}</p>
+      </div>
+
       {/* Live Contract Addresses */}
       <div className="glass-card" style={{ padding: '2.5rem', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>

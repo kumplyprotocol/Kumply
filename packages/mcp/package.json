@@ -1,6 +1,7 @@
 {
   "name": "@kumply/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.kumplyprotocol/kumply",
   "description": "Read-only MCP server that lets AI agents check KUMPLY KYC/KYB/KYA attestations on the AVALANCHE® public blockchain",
   "type": "module",
   "bin": {
