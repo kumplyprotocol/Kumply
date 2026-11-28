@@ -10,7 +10,10 @@ const BUILDER_LINKS = [
   { key: "Sdk", href: "/developers", external: false },
   { key: "Cli", href: "https://www.npmjs.com/package/@kumply/cli", external: true },
   { key: "Mcp", href: "https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply", external: true },
-  { key: "Link", href: "/dashboard", external: false },
+  // The blog post explains linking without a wallet; the dashboard card only shows when a
+  // verified wallet is connected on Fuji.
+  { key: "Link", href: "/blog/identity-linking-live-on-fuji", external: false },
+  { key: "Erc8004", href: "https://www.npmjs.com/package/@kumply/sdk", external: true },
   { key: "Kit", href: "/hackathon", external: false },
 ] as const;
 
