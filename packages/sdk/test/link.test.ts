@@ -54,6 +54,23 @@ describe("link request typed data", () => {
     await expect(client.prepareLinkRequest(OLD, NEW, 0)).rejects.toThrow(/validForSeconds/);
   });
 
+  it("getLinkedAddresses reads membersOf in one call, root first, no log scan", async () => {
+    const client = new KumplyClient({ network: "fuji", contractAddress: OLD, identityLinkRegistryAddress: REGISTRY });
+    const c = client as unknown as Record<string, unknown>;
+    c.isLinked = async () => true;
+    c.canonicalOf = async () => OLD;
+    const calls: { functionName: string; args: unknown[] }[] = [];
+    (client.publicClient as unknown as Record<string, unknown>).readContract = async (p: { functionName: string; args: unknown[] }) => {
+      calls.push(p);
+      return [NEW];
+    };
+    (client.publicClient as unknown as Record<string, unknown>).getContractEvents = async () => {
+      throw new Error("must not scan logs");
+    };
+    expect(await client.getLinkedAddresses(NEW)).toEqual([OLD, NEW]);
+    expect(calls).toEqual([expect.objectContaining({ functionName: "membersOf", args: [OLD] })]);
+  });
+
   it("prepareLinkRequest reads both nonces and sets the deadline", async () => {
     const client = new KumplyClient({ network: "fuji", contractAddress: OLD, identityLinkRegistryAddress: REGISTRY });
     const nonces: Record<string, bigint> = { [OLD.toLowerCase()]: 4n, [NEW.toLowerCase()]: 0n };

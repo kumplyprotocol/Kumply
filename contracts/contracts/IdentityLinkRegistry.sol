@@ -85,6 +85,13 @@ contract IdentityLinkRegistry is AccessControl, Pausable, EIP712 {
     ///         address participates in (as oldAddress or newAddress), or via bumpNonce()
     mapping(address => uint256) public nonces;
 
+    /// @dev Active members of each root's group (the root itself is not listed). Kept in sync
+    ///      with groupSize by linkAddress and revokeLink; read through membersOf().
+    mapping(address => address[]) private _members;
+
+    /// @dev 1-based position of a member inside _members[root]; 0 when not a member.
+    mapping(address => uint256) private _memberPos;
+
     // ──────────────────────────────────────────────────────────────────
     //  Events
     // ──────────────────────────────────────────────────────────────────
@@ -187,6 +194,8 @@ contract IdentityLinkRegistry is AccessControl, Pausable, EIP712 {
         canonical[canonicalRoot] = canonicalRoot;
         canonical[newAddress] = canonicalRoot;
         groupSize[canonicalRoot] += 1;
+        _members[canonicalRoot].push(newAddress);
+        _memberPos[newAddress] = _members[canonicalRoot].length;
 
         nonces[oldAddress] += 1;
         nonces[newAddress] += 1;
@@ -256,7 +265,22 @@ contract IdentityLinkRegistry is AccessControl, Pausable, EIP712 {
 
         delete canonical[addr];
         groupSize[root] -= 1;
+        _removeMember(root, addr);
         emit LinkRevoked(addr, root);
+    }
+
+    /// @dev Swap-and-pop removal from root's member list. O(1); member order is not preserved.
+    function _removeMember(address root, address addr) internal {
+        address[] storage list = _members[root];
+        uint256 pos = _memberPos[addr]; // 1-based; always > 0 for a linked non-root address
+        uint256 lastPos = list.length;
+        if (pos != lastPos) {
+            address moved = list[lastPos - 1];
+            list[pos - 1] = moved;
+            _memberPos[moved] = pos;
+        }
+        list.pop();
+        delete _memberPos[addr];
     }
 
     /// @notice Lets any address invalidate its own outstanding signed-but-unsubmitted requests
@@ -287,6 +311,15 @@ contract IdentityLinkRegistry is AccessControl, Pausable, EIP712 {
     function groupSizeOf(address addr) external view returns (uint256) {
         address root = canonical[addr] == address(0) ? addr : canonical[addr];
         return groupSize[root];
+    }
+
+    /// @notice Returns the active linked members of addr's group, not including the root itself.
+    ///         Lets clients list a group without scanning event logs, which public RPCs cap to
+    ///         small block ranges. Order is not stable across revocations.
+    /// @param addr Any address in the group (root or member)
+    function membersOf(address addr) external view returns (address[] memory) {
+        address root = canonical[addr] == address(0) ? addr : canonical[addr];
+        return _members[root];
     }
 
     /// @notice Returns the EIP-712 digest for a LinkRequest — for off-chain signature construction

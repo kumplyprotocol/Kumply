@@ -462,11 +462,10 @@ export class KumplyClient {
   }
 
   /**
-   * Enumerate every address currently linked in an address's group (including the root).
-   * Returns an empty array if the address isn't part of any link group. Reconstructed from
-   * on-chain `LinkCreated`/`LinkRevoked` events replayed in chronological order — there's no
-   * on-chain enumeration array (kept out deliberately so `revokeLink` stays O(1) regardless of
-   * group size).
+   * Enumerate every address currently linked in an address's group, root first.
+   * Returns an empty array if the address isn't part of any link group. Reads the registry's
+   * on-chain `membersOf()` list in one call: no event-log scan, which public RPCs cap to small
+   * block ranges (Fuji's public endpoint allows 100 blocks per eth_getLogs).
    * @param address - Any address in the group (root or member)
    */
   async getLinkedAddresses(address: string): Promise<string[]> {
@@ -477,47 +476,13 @@ export class KumplyClient {
     if (!linked) return [];
     const root = await this.canonicalOf(address);
 
-    const [createdLogs, revokedLogs] = await Promise.all([
-      this.publicClient.getContractEvents({
-        address: registryAddress,
-        abi: IDENTITY_LINK_REGISTRY_ABI,
-        eventName: "LinkCreated",
-        args: { canonicalRoot: root as `0x${string}` },
-        fromBlock: 0n,
-        toBlock: "latest",
-      }),
-      this.publicClient.getContractEvents({
-        address: registryAddress,
-        abi: IDENTITY_LINK_REGISTRY_ABI,
-        eventName: "LinkRevoked",
-        args: { canonicalRoot: root as `0x${string}` },
-        fromBlock: 0n,
-        toBlock: "latest",
-      }),
-    ]);
+    const members = (await this.publicClient.readContract({
+      address: registryAddress,
+      abi: IDENTITY_LINK_REGISTRY_ABI,
+      functionName: "membersOf",
+      args: [root as `0x${string}`],
+    })) as readonly string[];
 
-    type ReplayEntry = { block: bigint; index: number; kind: "created" | "revoked"; addr: string };
-    const entries: ReplayEntry[] = [
-      ...createdLogs.map((log) => ({
-        block: log.blockNumber ?? 0n,
-        index: log.logIndex ?? 0,
-        kind: "created" as const,
-        addr: (log.args as { newAddress: string }).newAddress,
-      })),
-      ...revokedLogs.map((log) => ({
-        block: log.blockNumber ?? 0n,
-        index: log.logIndex ?? 0,
-        kind: "revoked" as const,
-        addr: (log.args as { addr: string }).addr,
-      })),
-    ].sort((a, b) => (a.block === b.block ? a.index - b.index : a.block < b.block ? -1 : 1));
-
-    const members = new Set<string>();
-    for (const entry of entries) {
-      if (entry.kind === "created") members.add(entry.addr.toLowerCase());
-      else members.delete(entry.addr.toLowerCase());
-    }
-
-    return [root, ...Array.from(members)];
+    return [root, ...members];
   }
 }

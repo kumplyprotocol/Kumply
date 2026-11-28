@@ -242,6 +242,13 @@ export const IDENTITY_LINK_REGISTRY_ABI = [
     type: "function",
   },
   {
+    inputs: [{ name: "addr", type: "address" }],
+    name: "membersOf",
+    outputs: [{ name: "", type: "address[]" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
     inputs: [{ name: "", type: "address" }],
     name: "nonces",
     outputs: [{ name: "", type: "uint256" }],

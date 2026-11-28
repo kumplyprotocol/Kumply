@@ -340,6 +340,62 @@ describe("IdentityLinkRegistry", function () {
   });
 
   // ────────────────────────────────────────────────────────────────────
+  describe("membersOf", function () {
+    // Links `member` under oldAddr (the root). Nonces are read live so calls can be chained.
+    async function linkUnderRoot(member: any) {
+      const deadline = await futureDeadline();
+      const oldNonce = await registry.nonces(oldAddr.address);
+      const newNonce = await registry.nonces(member.address);
+      const oldSig = await signRequest(oldAddr, oldAddr.address, member.address, oldNonce, newNonce, deadline);
+      const newSig = await signRequest(member, oldAddr.address, member.address, oldNonce, newNonce, deadline);
+      await registry
+        .connect(verifier)
+        .linkAddress(oldAddr.address, member.address, oldNonce, newNonce, deadline, oldSig, newSig);
+    }
+    const sorted = (xs: string[]) => [...xs].map((x) => x.toLowerCase()).sort();
+
+    it("is empty for an address that was never linked", async function () {
+      expect(await registry.membersOf(stranger.address)).to.deep.equal([]);
+    });
+
+    it("lists every member, readable from the root or from any member", async function () {
+      await linkUnderRoot(newAddr);
+      await linkUnderRoot(thirdAddr);
+      await linkUnderRoot(stranger);
+      const expected = sorted([newAddr.address, thirdAddr.address, stranger.address]);
+      expect(sorted(await registry.membersOf(oldAddr.address))).to.deep.equal(expected);
+      expect(sorted(await registry.membersOf(thirdAddr.address))).to.deep.equal(expected);
+      expect(await registry.groupSizeOf(oldAddr.address)).to.equal(3n);
+    });
+
+    it("stays in sync with groupSize through revocations (swap-and-pop) and re-links", async function () {
+      await linkUnderRoot(newAddr);
+      await linkUnderRoot(thirdAddr);
+      await linkUnderRoot(stranger);
+
+      await registry.connect(verifier).revokeLink(newAddr.address); // first slot, forces a swap
+      expect(sorted(await registry.membersOf(oldAddr.address))).to.deep.equal(
+        sorted([thirdAddr.address, stranger.address])
+      );
+      expect(await registry.groupSizeOf(oldAddr.address)).to.equal(2n);
+
+      await registry.connect(verifier).revokeLink(stranger.address);
+      expect(await registry.membersOf(oldAddr.address)).to.deep.equal([thirdAddr.address]);
+
+      await linkUnderRoot(newAddr); // re-link a previously revoked address
+      expect(sorted(await registry.membersOf(oldAddr.address))).to.deep.equal(
+        sorted([thirdAddr.address, newAddr.address])
+      );
+
+      await registry.connect(verifier).revokeLink(thirdAddr.address);
+      await registry.connect(verifier).revokeLink(newAddr.address);
+      expect(await registry.membersOf(oldAddr.address)).to.deep.equal([]);
+      expect(await registry.groupSizeOf(oldAddr.address)).to.equal(0n);
+      await expect(registry.connect(verifier).revokeLink(oldAddr.address)).to.not.be.reverted;
+    });
+  });
+
+  // ────────────────────────────────────────────────────────────────────
   describe("bumpNonce", function () {
     it("increments the caller's own nonce and emits NonceBumped", async function () {
       await expect(registry.connect(oldAddr).bumpNonce())
