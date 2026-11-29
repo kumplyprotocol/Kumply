@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { HeroMark } from "@/components/HeroMark";
+import { CopyAddress } from "@/components/CopyAddress";
 
 // The Fuji attestation counter is no longer shown here: every attestation on Fuji is demo data,
 // so a "verified credentials" number would overstate real usage. It comes back once there are
@@ -105,9 +106,10 @@ export default async function Home() {
           <h2 id="contracts-title" className="section-title">{h('contractsSectionTitle')}</h2>
           <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('contractsSectionSubtitle')}</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
           {[
             {
+              testnet: false,
               label: h('contractsMainnet'),
               badge: 'chainId 43114',
               note: h('contractsBeta'),
@@ -117,10 +119,12 @@ export default async function Home() {
               gate: '0x01BEEA13A485c7bAD58f926E345325e9e3773bEe',
             },
             {
+              testnet: true,
               label: h('contractsFuji'),
               badge: 'chainId 43113',
               note: 'Full KYC/KYB/KYA demo flow',
-              accent: 'var(--accent)',
+              // Amber, not red: red reads as "down", and Fuji is a working testnet.
+              accent: 'var(--warning)',
               base: 'https://testnet.snowtrace.io/address',
               store: '0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD',
               gate: '0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF',
@@ -130,6 +134,7 @@ export default async function Home() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
                 <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: net.accent, boxShadow: `0 0 10px ${net.accent}`, flexShrink: 0 }}></span>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{net.label}</h3>
+                {net.testnet && <span className="badge badge-warning" style={{ fontSize: '0.68rem' }}>{h('contractsTestnet')}</span>}
                 <span className="badge badge-success" style={{ marginLeft: 'auto', fontSize: '0.68rem' }}>✓ {h('contractsVerified')}</span>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
@@ -145,7 +150,7 @@ export default async function Home() {
                     <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{c.name}</span>
                     <a href={`${net.base}/${c.addr}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.72rem', color: 'var(--accent-light)', flexShrink: 0 }}>{h('contractsViewSnowtrace')}</a>
                   </div>
-                  <code style={{ display: 'block', fontFamily: 'monospace', fontSize: '0.76rem', color: 'var(--text-primary)', wordBreak: 'break-all', background: 'var(--bg-secondary)', padding: '0.45rem 0.65rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{c.addr}</code>
+                  <CopyAddress address={c.addr} copyLabel={h('contractsCopy')} copiedLabel={h('contractsCopied')} />
                 </div>
               ))}
             </div>
