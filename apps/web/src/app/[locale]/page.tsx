@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { HeroScanner } from "@/components/HeroScanner";
+import { CountUp } from "@/components/CountUp";
 import { CopyAddress } from "@/components/CopyAddress";
 
 // The Fuji attestation counter is no longer shown here: every attestation on Fuji is demo data,
@@ -58,20 +59,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── Stats Bar ── */}
-      <section id="stats" aria-label="Key metrics" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '2.5rem 0' }}>
+      {/* ── Stats ── equal cards, numbers on one baseline, short count when they first scroll in */}
+      <section id="stats" aria-label="Key metrics" className="stats-band">
         <div className="container">
-          <div className="stats-grid" style={{ display: 'grid', gap: '1.5rem' }}>
+          <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-value">5</div>
+              <div className="stat-value"><CountUp to={5} /></div>
               <div className="stat-label">{h('statsTiers')}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value">2</div>
+              <div className="stat-value"><CountUp to={2} /></div>
               <div className="stat-label">{h('statsContracts')}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value" style={{ fontSize: '2rem' }}>&lt;1 s</div>
+              <div className="stat-value">&lt;1 s</div>
               <div className="stat-label">{h('statsFinality')}</div>
             </div>
           </div>
@@ -80,9 +81,9 @@ export default async function Home() {
 
       {/* ── Live Contracts ── */}
       <section id="contracts" aria-labelledby="contracts-title" className="container section">
-        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <div className="section-head" data-reveal>
           <h2 id="contracts-title" className="section-title">{h('contractsSectionTitle')}</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('contractsSectionSubtitle')}</p>
+          <p className="section-subtitle">{h('contractsSectionSubtitle')}</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
           {[
@@ -136,87 +137,61 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── How It Works ── */}
+      {/* ── How It Works ── three steps joined by a line (horizontal on desktop, vertical on phones);
+          each step number lights up as the row scrolls in. Line icons, no red glow. */}
       <section id="how-it-works" aria-labelledby="how-title" className="container section">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div className="section-head" data-reveal>
           <h2 id="how-title" className="section-title">{h('howItWorksTitle')}</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('howItWorksSubtitle')}</p>
+          <p className="section-subtitle">{h('howItWorksSubtitle')}</p>
         </div>
 
-        <div className="how-it-works-grid" style={{ display: 'grid', alignItems: 'center', gap: '0' }}>
-          {/* Step 1 */}
-          <div className="glass-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent), var(--accent-dark))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: 'var(--shadow-glow)' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+        <ol className="steps" data-reveal>
+          <li className="step">
+            <div className="step__icon ink" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /><path d="M21 12h-7M17 9l3 3-3 3" /></svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-light)', marginBottom: '1rem' }}>1</div>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{h('step1Title')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>{h('step1Desc')}</p>
-          </div>
-
-          {/* Arrow 1 */}
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }} className="step-arrow">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12H19M13 6l6 6-6 6" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-
-          {/* Step 2 */}
-          <div className="glass-card animate-glow" style={{ textAlign: 'center', padding: '2rem 1.5rem', borderColor: 'var(--accent)' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent), var(--accent-dark))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: 'var(--shadow-glow)' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+            <span className="step__num">1</span>
+            <h3 className="step__title">{h('step1Title')}</h3>
+            <p className="step__desc">{h('step1Desc')}</p>
+          </li>
+          <li className="step">
+            <div className="step__icon ink" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-light)', marginBottom: '1rem' }}>2</div>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>{h('step2Title')}</h3>
-            <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1rem' }}>
+            <span className="step__num">2</span>
+            <h3 className="step__title">{h('step2Title')}</h3>
+            <div className="step__tags">
               <span className="badge badge-accent">{h('step2KYC')}</span>
               <span className="badge badge-info">{h('step2KYB')}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-full)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.02em', background: 'rgba(168,85,247,0.1)', color: 'var(--kya)', border: '1px solid rgba(168,85,247,0.2)' }}>{h('step2KYA')}</span>
+              <span className="badge badge-kya">{h('step2KYA')}</span>
             </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.6 }}>{h('step2Desc')}</p>
-          </div>
-
-          {/* Arrow 2 */}
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }} className="step-arrow">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12H19M13 6l6 6-6 6" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-
-          {/* Step 3 */}
-          <div className="glass-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--success), var(--success-text))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: '0 0 20px rgba(34,197,94,0.3)' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="2"/>
-              </svg>
+            <p className="step__desc">{h('step2Desc')}</p>
+          </li>
+          <li className="step">
+            <div className="step__icon ink" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" /></svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--success-bg)', border: '1px solid var(--success)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--success-text)', marginBottom: '1rem' }}>3</div>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{h('step3Title')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>{h('step3Desc')}</p>
-          </div>
-        </div>
-
-
+            <span className="step__num">3</span>
+            <h3 className="step__title">{h('step3Title')}</h3>
+            <p className="step__desc">{h('step3Desc')}</p>
+          </li>
+        </ol>
       </section>
 
       {/* ── Infrastructure / Stack ── */}
       {/* ── For builders and agents ── */}
       <section id="builders" aria-labelledby="builders-title" className="container section">
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+        <div className="section-head" data-reveal>
           <h2 id="builders-title" className="section-title">{h('buildersTitle')}</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('buildersSubtitle')}</p>
+          <p className="section-subtitle">{h('buildersSubtitle')}</p>
         </div>
-        <div className="builders-grid">
+        <div className="builders-grid" data-reveal>
           {BUILDER_LINKS.map((b) => {
             const body = (
               <>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{h(`builders${b.key}Title`)}</h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{h(`builders${b.key}Desc`)}</p>
+                <svg className="builder-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </>
             );
             return b.external ? (
@@ -228,48 +203,39 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="partners" aria-labelledby="partners-title" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
+      <section id="partners" aria-labelledby="partners-title" className="partners-band">
         <div className="container section">
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+          <div className="section-head" data-reveal>
             <h2 id="partners-title" className="section-title">{h('partnersTitle')}</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('partnersSubtitle')}</p>
+            <p className="section-subtitle">{h('partnersSubtitle')}</p>
           </div>
 
-          <div className="partners-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
-            {/* AVALANCHE® Network */}
-            <div className="glass-card" style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-md)', background: 'linear-gradient(135deg, var(--accent-dark), var(--accent))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', fontSize: '1.5rem' }}>
-                🔺
+          {/* Neutral line icons, not third-party logos. Status badges use the palette:
+              green = live, gray = a role or something planned. */}
+          <div className="partners-grid" data-reveal>
+            <div className="glass-card partner-card">
+              <div className="partner-card__icon ink" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4 3 20h18L12 4z" /><path d="m8.5 13.5 3.5 6" /></svg>
               </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner1Name')}</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner1Desc')}</p>
-              <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-info">{h('partner1Badge')}</span>
-              </div>
+              <h3>{h('partner1Name')}</h3>
+              <p>{h('partner1Desc')}</p>
+              <span className="badge badge-success">{h('partner1Badge')}</span>
             </div>
-
-            {/* Sumsub */}
-            <div className="glass-card" style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-md)', background: 'linear-gradient(135deg, #1e40af, #1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', fontSize: '1.5rem' }}>
-                🪪
+            <div className="glass-card partner-card">
+              <div className="partner-card__icon ink" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 13h3" /></svg>
               </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner2Name')}</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner2Desc')}</p>
-              <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-info">{h('partner2Badge')}</span>
-              </div>
+              <h3>{h('partner2Name')}</h3>
+              <p>{h('partner2Desc')}</p>
+              <span className="badge badge-neutral">{h('partner2Badge')}</span>
             </div>
-
-            {/* KUMPLY Compliance L1 */}
-            <div className="glass-card" style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-md)', background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', fontSize: '1.5rem' }}>
-                ⛓️
+            <div className="glass-card partner-card">
+              <div className="partner-card__icon ink" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg>
               </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner3Name')}</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner3Desc')}</p>
-              <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-accent">{h('partner3Badge')}</span>
-              </div>
+              <h3>{h('partner3Name')}</h3>
+              <p>{h('partner3Desc')}</p>
+              <span className="badge badge-neutral">{h('partner3Badge')}</span>
             </div>
           </div>
         </div>
@@ -277,12 +243,12 @@ export default async function Home() {
 
       {/* ── Why Avalanche ── */}
       <section id="why-avalanche" aria-labelledby="why-avax-title" className="container section">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div className="section-head" data-reveal>
           <h2 id="why-avax-title" className="section-title">{h('whyAvaxTitle')}</h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>{h('whyAvaxSubtitle')}</p>
+          <p className="section-subtitle">{h('whyAvaxSubtitle')}</p>
         </div>
 
-        <div className="why-avax-grid" style={{ display: 'grid', gap: '1.5rem' }}>
+        <div className="why-avax-grid" data-reveal>
           <div className="glass-card" style={{ display: 'flex', gap: '1.25rem', padding: '1.75rem' }}>
             <div style={{ width: '48px', height: '48px', borderRadius: 'var(--radius-md)', background: 'var(--accent-glow)', border: '1px solid var(--border-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -325,31 +291,18 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── Final CTA ── */}
-      <section id="cta" aria-labelledby="cta-title" className="container" style={{ paddingBottom: '6rem' }}>
-        <div style={{
-          position: 'relative',
-          background: 'linear-gradient(135deg, rgba(232,65,66,0.1) 0%, rgba(10,11,15,0) 60%)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: 'var(--radius-xl)',
-          padding: '4rem 2rem',
-          textAlign: 'center',
-          overflow: 'hidden'
-        }}>
-          <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '100%', maxWidth: '500px', height: '300px', background: 'radial-gradient(ellipse, rgba(232,65,66,0.12) 0%, transparent 70%)', pointerEvents: 'none' }}></div>
-
-          <div style={{ position: 'relative' }}>
-            <h2 id="cta-title" className="section-title cta-title" style={{ marginBottom: '1rem' }}>{h('ctaTitle')}</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto 2.5rem', maxWidth: '520px' }}>{h('ctaSubtitle')}</p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/verify" className="btn btn-primary" style={{ padding: '0.9rem 2rem', fontSize: '1rem' }}>
-                {h('ctaBtn')}
-              </Link>
-              <Link href="/tiers" className="btn btn-secondary" style={{ padding: '0.9rem 2rem', fontSize: '1rem' }}>
-                {h('ctaBtnSecondary')}
-              </Link>
+      {/* ── Final CTA ── full-width navy band in both themes, one red button, the logo's diamond large and faint */}
+      <section id="cta" aria-labelledby="cta-title" className="cta-band">
+        <div className="container cta-band__inner" data-reveal>
+          <div className="cta-band__text">
+            <h2 id="cta-title" className="cta-band__title">{h('ctaTitle')}</h2>
+            <p className="cta-band__sub">{h('ctaSubtitle')}</p>
+            <div className="cta-band__actions">
+              <Link href="/verify" className="btn btn-primary cta-band__btn">{h('ctaBtn')}</Link>
+              <Link href="/tiers" className="btn cta-band__ghost">{h('ctaBtnSecondary')}</Link>
             </div>
           </div>
+          <svg className="cta-band__mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 96,50 50,96 4,50" /></svg>
         </div>
       </section>
 
@@ -388,31 +341,93 @@ export default async function Home() {
           .hero__btn { width: 100%; padding: 0.8rem 1.2rem; }
         }
 
+        /* Shared section header */
+        .section-head { text-align: center; margin: 0 auto 3rem; max-width: 760px; }
+        .section-head .section-subtitle { margin: 0 auto; }
+        .ink { color: var(--text-primary); }
+        [data-theme="light"] .ink { color: var(--navy); }
+
         /* Stats */
-        .stats-grid { grid-template-columns: repeat(3, 1fr); }
-        @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+        .stats-band { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2.5rem 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .stats-band .stat-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
+        .stats-band .stat-value { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.75rem); line-height: 1; margin-bottom: 0.6rem; min-height: 1em; }
+        .stats-band .stat-label { font-size: 0.78rem; }
+        @media (max-width: 480px) {
+          .stats-band { padding: 1.75rem 0; }
+          .stats-grid { gap: 0.5rem; }
+          .stats-band .stat-label { font-size: 0.68rem; letter-spacing: 0.02em; }
+        }
+
+        /* Builders */
         .builders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
         @media (max-width: 900px) { .builders-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .builders-grid { grid-template-columns: 1fr; } }
         .builder-card { padding: 1.5rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; }
-        .builder-card:hover { border-color: var(--border-accent); }
-        @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+        .builder-card:hover { border-color: var(--border-accent); text-decoration: none; }
+        .builder-card__arrow { margin-top: auto; color: var(--text-tertiary); transition: transform var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease); }
+        .builder-card:hover .builder-card__arrow { transform: translateX(3px); color: var(--accent-light); }
 
         /* How it works */
-        .how-it-works-grid { grid-template-columns: 1fr 48px 1fr 48px 1fr; }
+        .steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+        .steps::before { content: ""; position: absolute; top: 28px; left: 16.66%; right: 16.66%; height: 2px; background: var(--border-hover); }
+        .step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .step__icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          background: var(--bg-primary); border: 2px solid var(--border-hover); margin-bottom: 1rem; position: relative; }
+        .step__num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+          font-size: 0.78rem; font-weight: 800; margin-bottom: 0.75rem; color: #fff; background: var(--accent);
+          transition: background-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease); }
+        .reveal-on .steps:not(.is-in) .step__num { background: var(--bg-card); color: var(--text-tertiary); }
+        .steps .step:nth-child(2) .step__num { transition-delay: 200ms; }
+        .steps .step:nth-child(3) .step__num { transition-delay: 400ms; }
+        .step__title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.6rem; }
+        .step__desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0; max-width: 34ch; }
+        .step__tags { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .badge-kya { background: color-mix(in srgb, var(--kya) 10%, transparent); color: var(--kya); border: 1px solid color-mix(in srgb, var(--kya) 25%, transparent); }
         @media (max-width: 768px) {
-          .how-it-works-grid { grid-template-columns: 1fr; }
-          .step-arrow { transform: rotate(90deg); margin: 0.5rem auto; }
+          .steps { grid-template-columns: 1fr; gap: 2rem; }
+          .steps::before { top: 0; bottom: 0; left: 27px; right: auto; width: 2px; height: auto; }
+          .step { display: grid; grid-template-columns: 56px 1fr; column-gap: 1rem; text-align: left; align-items: start; }
+          .step__icon { grid-row: 1 / span 4; margin: 0; }
+          .step__num, .step__title, .step__tags, .step__desc { grid-column: 2; }
+          .step__tags { justify-content: flex-start; }
+          .step__desc { max-width: none; }
         }
 
+        /* Partners */
+        .partners-band { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1.5rem; }
+        .partner-card { text-align: center; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .partner-card__icon { width: 56px; height: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+          background: var(--bg-card); border: 1px solid var(--border-hover); margin-bottom: 0.75rem; color: var(--text-tertiary);
+          transition: color var(--dur-hover) var(--ease); }
+        .partner-card:hover .partner-card__icon { color: var(--text-primary); }
+        [data-theme="light"] .partner-card:hover .partner-card__icon { color: var(--navy); }
+        .partner-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+        .partner-card p { color: var(--text-secondary); font-size: 0.85rem; margin: 0 0 0.5rem; }
+
         /* Why Avalanche */
-        .why-avax-grid { grid-template-columns: repeat(2, 1fr); }
+        .why-avax-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
         @media (max-width: 768px) { .why-avax-grid { grid-template-columns: 1fr; } }
 
-        /* CTA */
-        .cta-title { font-size: 2.5rem; }
-        @media (max-width: 768px) { .cta-title { font-size: 2rem; } }
-        @media (max-width: 480px) { .cta-title { font-size: 1.75rem; } }
+        /* CTA band */
+        .cta-band { background: var(--navy); color: #fff; padding-block: clamp(4rem, 8vw, 7rem); margin-top: clamp(2rem, 5vw, 4rem); overflow: hidden; }
+        .cta-band__inner { position: relative; display: flex; align-items: center; }
+        .cta-band__text { position: relative; z-index: 1; max-width: 720px; }
+        .cta-band__title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: var(--tracking-title); line-height: 1.12; color: #fff; margin: 0 0 1rem; }
+        .cta-band__sub { color: rgba(255, 255, 255, 0.8); font-size: 1.05rem; line-height: 1.6; margin: 0 0 2rem; max-width: 56ch; }
+        .cta-band__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .cta-band__btn { padding: 0.9rem 1.8rem; font-size: 1rem; }
+        .cta-band__ghost { padding: 0.9rem 1.8rem; font-size: 1rem; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.45); }
+        .cta-band__ghost:hover { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: #fff; text-decoration: none; }
+        .cta-band__ghost:focus-visible, .cta-band__btn:focus-visible { outline-color: #fff; }
+        .cta-band__mark { position: absolute; right: -2rem; top: 50%; width: clamp(180px, 28vw, 380px); height: auto; transform: translateY(-50%);
+          fill: var(--accent); opacity: 0.12; pointer-events: none; }
+        @media (max-width: 768px) {
+          .cta-band__mark { right: -4rem; opacity: 0.08; }
+          .cta-band__actions { flex-direction: column; }
+          .cta-band__btn, .cta-band__ghost { width: 100%; }
+        }
       ` }} />
     </div>
   );
