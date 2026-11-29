@@ -12,7 +12,7 @@ type VerifyStep = "connect" | "tierSelect" | "kyc" | "pending" | "done" | "error
 
 const TIER_OPTIONS = [
   { levelName: "basic-kyc",    tier: 1, recommended: false, icon: "🔵" },
-  { levelName: "standard-kyc", tier: 2, recommended: true,  icon: "⭐" },
+  { levelName: "standard-kyc", tier: 2, recommended: false, icon: "⭐" },
   { levelName: "enhanced-kyc", tier: 3, recommended: false, icon: "🛡️" },
   { levelName: "business-kyb", tier: 4, recommended: false, icon: "🏢" },
   { levelName: "agent-kya",    tier: 5, recommended: false, icon: "🤖" },
@@ -219,11 +219,6 @@ export default function VerifyPage() {
                     color: "var(--text-primary)",
                   }}
                 >
-                  {recommended && (
-                    <span style={{ position: "absolute", top: "-10px", right: "12px", background: "var(--accent)", color: "white", fontSize: "0.65rem", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                      {t("recommended")}
-                    </span>
-                  )}
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.5rem" }}>
                     <span style={{ fontSize: "1.4rem" }}>{icon}</span>
                     {selected && (

@@ -404,7 +404,7 @@ export default function DashboardPage() {
           <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent)", marginBottom: "0.25rem" }}>
             {loading ? "—" : (totalAttestations ?? "—")}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{t("statTotal")}</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{t(network === "fuji" ? "statTotalFuji" : "statTotal")}</div>
         </div>
         {[2, 3, 4].map((tier) => (
           <div key={tier} className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
@@ -429,7 +429,7 @@ export default function DashboardPage() {
               {loading ? "—" : formatAvax(verificationFee)}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", marginTop: "0.2rem" }}>
-              Verify Once Fee
+              {t("statReadFee")}
             </div>
           </div>
         </div>
@@ -442,7 +442,7 @@ export default function DashboardPage() {
               {loading ? "—" : formatAvax(totalFeesCollected)}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", marginTop: "0.2rem" }}>
-              Protocol Revenue
+              {t("statFeesCollected")}
             </div>
           </div>
         </div>
