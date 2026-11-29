@@ -511,6 +511,9 @@ contract MyProtocol {
 }`}
         </pre>
         <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+          <Link href="/check" className="btn btn-secondary" style={{ fontSize: "0.85rem", padding: "0.5rem 1rem" }}>
+            {t("checkLink")} →
+          </Link>
           <Link href="/developers" className="btn btn-secondary" style={{ fontSize: "0.85rem", padding: "0.5rem 1rem" }}>
             {c.sdkDocs} →
           </Link>

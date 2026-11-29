@@ -463,7 +463,8 @@
       "f2Title": "Consent before verifying",
       "f2Desc": "You see what is processed and give your consent before the verification starts.",
       "f3Title": "Revocation, not erasure",
-      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible."
+      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible.",
+      "p3": "Anyone can look up an address or an ERC-8004 agent at /check. The lookup runs in the visitor's browser against Avalanche's public RPC, so KUMPLY's servers do not receive or store it. It shows only what is already public on-chain (whether there is a valid credential, its kind, level and dates) and never the other wallets linked to the same person."
     },
     "terms": {
       "title": "Terms of Service",
@@ -538,7 +539,8 @@
     "statTotalFuji": "Demo attestations (issued by KUMPLY)",
     "statReadFee": "Read fee",
     "statFeesCollected": "Read fees collected",
-    "demoTag": "Demo"
+    "demoTag": "Demo",
+    "lookupFullCheck": "Open the full checker, with ERC-8004 agents"
   },
   "LinkWallet": {
     "title": "Link Another Wallet",
@@ -621,7 +623,8 @@
     "customDesc": "Enter any wallet address and select the required tier. The check reads directly from the KUMPLY contract on the selected network.",
     "checkBtn": "Check",
     "solidityTitle": "Require a verification in your Solidity contract",
-    "solidityDesc": "Copy this pattern into your contract. Replace the constructor arguments with the live KUMPLY addresses."
+    "solidityDesc": "Copy this pattern into your contract. Replace the constructor arguments with the live KUMPLY addresses.",
+    "checkLink": "Check any wallet or agent"
   },
   "Docs": {
     "title": "Documentation",
@@ -883,5 +886,43 @@
   "Code": {
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "Check": {
+    "metaTitle": "Check a wallet or an agent",
+    "metaDescription": "Paste an address or an ERC-8004 agent number and see whether it holds a valid KUMPLY credential. Read-only, straight from the chain.",
+    "title": "Check a wallet or an agent",
+    "subtitle": "Paste an address or an ERC-8004 agent number. You'll see whether it holds a valid KUMPLY credential.",
+    "inputLabel": "Address or agent number",
+    "placeholder": "0x... or agent #374",
+    "submit": "Check",
+    "checking": "Checking...",
+    "invalid": "Enter a 0x address (40 hex characters) or an agent number.",
+    "network": "Network: {network}",
+    "networkFuji": "Fuji testnet",
+    "networkMainnet": "Mainnet C-Chain",
+    "networkHint": "Change it with the Fuji / Mainnet selector in the menu.",
+    "example": "Try agent #374 on Fuji",
+    "demoTag": "Demo",
+    "demoNote": "Fuji testnet: credentials here are demo data, not a real identity check.",
+    "verifiedPerson": "Verified person, level {level}",
+    "verifiedBusiness": "Verified business (KYB)",
+    "verifiedAgent": "Verified agent (KYA)",
+    "notVerified": "No valid KUMPLY credential",
+    "notVerifiedNote": "Never issued, expired or revoked. The contract does not tell these apart.",
+    "mainnetEmpty": "No credentials have been issued on Mainnet yet. Issuance there starts once Sumsub production is active.",
+    "issued": "Issued {date}",
+    "expires": "Expires {date}",
+    "addressLabel": "Address",
+    "agentTitle": "Agent #{id}",
+    "registryLabel": "ERC-8004 registry",
+    "ownerLabel": "Owner",
+    "walletLabel": "Agent wallet",
+    "noWallet": "No agent wallet set in ERC-8004",
+    "ownerOk": "The owner holds a valid KUMPLY credential.",
+    "ownerNo": "The owner does not hold a valid KUMPLY credential.",
+    "agentNotFound": "Agent #{id} is not registered in ERC-8004 on {network}.",
+    "readError": "Could not read the chain. Check your connection and try again.",
+    "viewSnowtrace": "Snowtrace",
+    "privacy": "The lookup runs in your browser against Avalanche's public RPC. KUMPLY's servers don't receive or store what you check. Opening a shared /check link is a normal page visit for our host."
   }
 }
