@@ -463,7 +463,8 @@
       "f2Title": "Consent before verifying",
       "f2Desc": "You see what is processed and give your consent before the verification starts.",
       "f3Title": "Revocation, not erasure",
-      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible."
+      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible.",
+      "p3": "Anyone can look up an address or an ERC-8004 agent at /check. The lookup runs in the visitor's browser against Avalanche's public RPC, so KUMPLY's servers do not receive or store it. It shows only what is already public on-chain (whether there is a valid credential, its kind, level and dates) and never the other wallets linked to the same person."
     },
     "terms": {
       "title": "Terms of Service",

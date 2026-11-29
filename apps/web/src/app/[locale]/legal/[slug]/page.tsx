@@ -24,6 +24,11 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.8 }}>
           {t(`${slug}.p2`)}
         </p>
+        {t.has(`${slug}.p3`) && (
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.8, marginTop: '1.5rem' }}>
+            {t(`${slug}.p3`)}
+          </p>
+        )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>

@@ -463,7 +463,8 @@
       "f2Title": "Consentimiento antes de verificar",
       "f2Desc": "Ves qué se trata y das tu consentimiento antes de iniciar la verificación.",
       "f3Title": "Revocación, no borrado",
-      "f3Desc": "El verificador de KUMPLY puede revocar tu atestación cuando lo pidas. La blockchain no se puede borrar: la revocación queda registrada y el historial sigue visible."
+      "f3Desc": "El verificador de KUMPLY puede revocar tu atestación cuando lo pidas. La blockchain no se puede borrar: la revocación queda registrada y el historial sigue visible.",
+      "p3": "Cualquiera puede revisar una dirección o un agente ERC-8004 en /check. La consulta corre en el navegador de quien la hace, contra el RPC público de Avalanche, así que los servidores de KUMPLY no la reciben ni la guardan. Solo muestra lo que ya es público en la cadena (si hay una credencial válida, su tipo, nivel y fechas) y nunca las otras wallets ligadas a la misma persona."
     },
     "terms": {
       "title": "Términos de servicio",
