@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
-import { HeroMark } from "@/components/HeroMark";
+import { HeroScanner } from "@/components/HeroScanner";
 import { CopyAddress } from "@/components/CopyAddress";
 
 // The Fuji attestation counter is no longer shown here: every attestation on Fuji is demo data,
@@ -24,60 +24,38 @@ export default async function Home() {
 
   return (
     <div>
-      {/* ── Testnet Banner ── */}
-      <div className="container" style={{ paddingTop: '1.5rem' }}>
-        <div role="alert" style={{
-          background: 'var(--warning-bg)',
-          border: '1px solid rgba(245,158,11,0.25)',
-          borderLeft: '3px solid var(--warning)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.65rem 1.25rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          marginBottom: '0'
-        }}>
-          <span style={{ color: 'var(--warning-text)', fontSize: '0.9rem', flexShrink: 0 }}>⚠</span>
-          <span style={{ color: 'var(--warning-text)', fontSize: '0.82rem', fontWeight: 500 }}>{h('testnetBanner')}</span>
-        </div>
-      </div>
-
-      {/* ── Hero ── */}
-      <section id="hero" aria-labelledby="hero-heading" className="container animate-fade-in-up" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'center' }} className="hero-grid">
-          <div style={{ textAlign: 'left' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--bg-card)', padding: '0.5rem 1rem', borderRadius: 'var(--radius-full)', border: '1px solid var(--border)', marginBottom: '1.5rem' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--success)', boxShadow: '0 0 10px var(--success)', flexShrink: 0 }}></span>
-              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('badge')}</span>
-            </div>
-
-            <h1 id="hero-heading" className="page-title" style={{ fontSize: '3.5rem', textAlign: 'left', lineHeight: 1.1, marginBottom: '1.5rem' }}>
-              {t('title1')}<br />
-              <span style={{ color: 'var(--accent-light)' }}>{t('title2')}</span>
-            </h1>
-
-            <p className="page-description" style={{ textAlign: 'left', marginLeft: 0, marginBottom: '2.5rem', fontSize: '1.15rem', maxWidth: '500px', lineHeight: 1.7 }}>
-              {t('description')}
-            </p>
-
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-start', flexWrap: 'wrap' }}>
-              <Link href="/verify" className="btn btn-primary" style={{ padding: '0.85rem 1.75rem', fontSize: '1rem' }}>
-                {t('btnPrimary')}
-              </Link>
-              <Link href="/developers" className="btn btn-secondary" style={{ padding: '0.85rem 1.75rem', fontSize: '1rem' }}>
-                {t('btnSecondary')}
-              </Link>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }} className="hero-visual-container">
-            <div style={{ width: '100%', maxWidth: '460px' }}>
-              <HeroMark />
-            </div>
+      {/* ── Hero ──
+          One network notice, inside the badge (the separate banner is gone). On phones the order is
+          badge, title, description, buttons, then the scanner, so the title and the main button fit
+          in the first screen. */}
+      <section id="hero" aria-labelledby="hero-heading" className="container hero">
+        <div className="hero__text">
+          <p className="hero__badge">
+            <span className="hero__badge-item"><span className="hero__dot hero__dot--main" aria-hidden="true" />{t('badge')}</span>
+            <span className="hero__badge-item"><span className="hero__dot hero__dot--test" aria-hidden="true" />{t('badgeFuji')}</span>
+          </p>
+          <h1 id="hero-heading" className="hero__title">
+            {t('title1')}<br />
+            <span className="hero__title-accent">{t('title2')}</span>
+          </h1>
+          <p className="hero__desc">{t('description')}</p>
+          <div className="hero__actions">
+            <Link href="/verify" className="btn btn-primary hero__btn">{t('btnPrimary')}</Link>
+            <a href="#how-it-works" className="btn btn-secondary hero__btn">{t('btnSecondary')}</a>
           </div>
         </div>
-
-
+        <div className="hero__visual">
+          <HeroScanner
+            labels={{
+              person: t('scanPerson'),
+              business: t('scanBusiness'),
+              agent: t('scanAgent'),
+              agentSubject: t('scanAgentSubject'),
+              illustrative: t('scanIllustrative'),
+              aria: t('scanAria'),
+            }}
+          />
+        </div>
       </section>
 
       {/* ── Stats Bar ── */}
@@ -377,16 +355,37 @@ export default async function Home() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         /* Hero */
-        @media (max-width: 900px) {
-          .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
-          .hero-grid > div:first-child { text-align: center !important; display: flex; flex-direction: column; align-items: center; }
-          .hero-grid .page-title { text-align: center !important; font-size: 2.4rem !important; }
-          .hero-grid .page-description { text-align: center !important; margin: 0 auto 2.5rem auto !important; }
-          .hero-grid > div:first-child > div:last-child { flex-direction: column; width: 100%; max-width: 320px; margin: 0 auto; }
-          .hero-visual-container { grid-row: 1; }
+        .hero { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 4vw, 4rem); align-items: center;
+          padding-top: clamp(1.5rem, 4vw, 4rem); padding-bottom: clamp(3rem, 6vw, 6rem); }
+        .hero__badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; margin: 0 0 1.25rem;
+          padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border);
+          font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+        .hero__badge-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+        .hero__dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .hero__dot--main { background: var(--success); }
+        .hero__dot--test { background: var(--warning); }
+        .hero__title { font-size: var(--fs-h1); font-weight: 800; letter-spacing: var(--tracking-title); line-height: 1.05;
+          color: var(--text-primary); margin: 0 0 1.25rem; }
+        .hero__title-accent { color: var(--accent-light); }
+        .hero__desc { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--text-secondary);
+          max-width: 52ch; margin: 0 0 2rem; }
+        .hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .hero__btn { padding: 0.85rem 1.6rem; font-size: 1rem; }
+        .hero__visual { width: 100%; max-width: 440px; justify-self: center; }
+        @media (max-width: 1279px) {
+          .hero { grid-template-columns: 3fr 2fr; }
         }
-        @media (max-width: 480px) {
-          .hero-grid .page-title { font-size: 1.9rem !important; }
+        @media (max-width: 899px) {
+          .hero { grid-template-columns: 1fr; }
+          .hero__visual { max-width: 260px; }
+        }
+        @media (max-width: 560px) {
+          .hero { padding-top: 1rem; gap: 2rem; }
+          .hero__badge { font-size: 0.75rem; padding: 0.35rem 0.75rem; margin-bottom: 0.9rem; border-radius: 14px; }
+          .hero__title { margin-bottom: 0.9rem; }
+          .hero__desc { margin-bottom: 1.25rem; }
+          .hero__actions { flex-direction: column; }
+          .hero__btn { width: 100%; padding: 0.8rem 1.2rem; }
         }
 
         /* Stats */
