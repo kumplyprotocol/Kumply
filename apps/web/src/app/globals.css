@@ -79,6 +79,11 @@
   --transition-fast: 0.15s ease;
   --transition-base: 0.2s ease;
   --transition-slow: 0.3s ease;
+  /* Motion system (rediseno 28-nov): 150ms hover, 250ms enter/leave, 600ms section reveal. */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-hover: 150ms;
+  --dur-base: 250ms;
+  --dur-reveal: 600ms;
 
   /* Theme-specific variables */
   --bg-navbar: rgba(0, 0, 0, 0.85);
@@ -228,13 +233,12 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  transition: all var(--transition-base);
+  transition: background-color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease);
 }
 
 .glass-card:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-glow);
   transform: translateY(-2px);
 }
 
@@ -252,7 +256,7 @@ a:hover {
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: background-color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease);
   border: none;
   outline: none;
   text-decoration: none;
@@ -266,20 +270,17 @@ a:hover {
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-dark));
   color: #fff;
-  box-shadow: 0 2px 8px var(--accent-glow);
 }
 
 .btn-primary:hover {
   background: linear-gradient(135deg, var(--accent), var(--accent-dark));
   color: #fff;
   text-decoration: none;
-  box-shadow: var(--shadow-glow-strong);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active {
   transform: translateY(0);
-  box-shadow: 0 1px 4px var(--accent-glow);
 }
 
 .btn-secondary {
@@ -367,6 +368,12 @@ a:hover {
   border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
+.badge-neutral {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hover);
+}
+
 .badge-accent {
   background: var(--accent-glow);
   color: var(--accent-light);
@@ -448,7 +455,8 @@ a:hover {
 }
 
 .animate-glow {
-  animation: glow 3s ease-in-out infinite;
+  /* was a pulsing red glow; the redesign keeps red rare and still */
+  box-shadow: 0 0 0 1px var(--border-accent);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -814,3 +822,12 @@ a:hover {
     to   { opacity: 1; transform: none; }
   }
 }
+
+/* ──────────────────────────────────────────────────────────────
+   Section reveal (rediseno 28-nov, motion system)
+   RevealObserver adds .reveal-on to <html> only when motion is allowed, after marking what is
+   already on screen, so nothing visible blinks and content without JS is never hidden.
+   Opacity and transform only, once per element.
+   ────────────────────────────────────────────────────────────── */
+.reveal-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(12px); }
+.reveal-on [data-reveal] { transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); }

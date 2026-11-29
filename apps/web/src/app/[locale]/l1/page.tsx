@@ -200,11 +200,11 @@ export default function L1Page() {
                   )}
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
                 <span className="badge badge-info" style={{ fontSize: '0.7rem' }}>Tier {v.tier} · KYB</span>
                 <span
-                  className="badge badge-info"
-                  style={{ fontSize: '0.7rem' }}
+                  className="badge badge-neutral"
+                  style={{ fontSize: '0.7rem', whiteSpace: 'normal', overflowWrap: 'anywhere' }}
                 >
                   {t(`status_${v.status}`)}
                 </span>
