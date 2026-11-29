@@ -33,7 +33,7 @@ export default function NetworkPage() {
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0' }}>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 0', borderBottom: '1px solid var(--border)' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Status</span>
-              <span style={{ color: 'var(--success)', fontWeight: 600, fontSize: '0.9rem' }}>{t('online')}</span>
+              <span style={{ color: 'var(--success-text)', fontWeight: 600, fontSize: '0.9rem' }}>{t('online')}</span>
             </li>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 0', borderBottom: '1px solid var(--border)' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{t('chainId')}</span>

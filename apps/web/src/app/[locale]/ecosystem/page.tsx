@@ -105,7 +105,7 @@ export default async function EcosystemPage() {
         .ecosystem-card__body { color: var(--text-secondary); line-height: 1.7; }
         .ecosystem-card__tx-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: column; gap: 0.6rem; }
         .ecosystem-card__tx-list a { color: var(--text-secondary); text-decoration: none; font-size: 0.92rem; }
-        .ecosystem-card__tx-list a:hover { color: var(--accent); }
+        .ecosystem-card__tx-list a:hover { color: var(--accent-light); }
         .ecosystem-card__tx-list code { font-family: 'Fira Code', Consolas, monospace; font-size: 0.85em; background: var(--bg-secondary); border: 1px solid var(--border); padding: 0.1em 0.4em; border-radius: 6px; color: var(--text-primary); }
 
         @media (max-width: 768px) {

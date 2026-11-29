@@ -166,12 +166,12 @@ export function Navbar() {
               <button
                 onClick={() => setNetwork("fuji")}
                 className={`navbar__lang-btn ${network === "fuji" ? "navbar__lang-btn--active" : ""}`}
-                style={network === "fuji" ? { color: "var(--accent)", fontWeight: 700 } : {}}
+                style={network === "fuji" ? { color: "var(--accent-light)", fontWeight: 700 } : {}}
               >FUJI</button>
               <button
                 onClick={() => setNetwork("mainnet")}
                 className={`navbar__lang-btn ${network === "mainnet" ? "navbar__lang-btn--active" : ""}`}
-                style={network === "mainnet" ? { color: "var(--accent)", fontWeight: 700 } : {}}
+                style={network === "mainnet" ? { color: "var(--accent-light)", fontWeight: 700 } : {}}
               >MAINNET</button>
             </div>
 
@@ -315,12 +315,12 @@ export function Navbar() {
             <button
               onClick={() => { setNetwork("fuji"); closeMenu(); }}
               className={`navbar__lang-btn navbar__lang-btn--lg ${network === "fuji" ? "navbar__lang-btn--active" : ""}`}
-              style={network === "fuji" ? { color: "var(--accent)", fontWeight: 700 } : {}}
+              style={network === "fuji" ? { color: "var(--accent-light)", fontWeight: 700 } : {}}
             >FUJI</button>
             <button
               onClick={() => { setNetwork("mainnet"); closeMenu(); }}
               className={`navbar__lang-btn navbar__lang-btn--lg ${network === "mainnet" ? "navbar__lang-btn--active" : ""}`}
-              style={network === "mainnet" ? { color: "var(--accent)", fontWeight: 700 } : {}}
+              style={network === "mainnet" ? { color: "var(--accent-light)", fontWeight: 700 } : {}}
             >MAINNET</button>
           </div>
 

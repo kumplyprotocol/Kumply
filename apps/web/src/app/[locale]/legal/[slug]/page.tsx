@@ -14,7 +14,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
     <div className="container" style={{ paddingTop: '120px', paddingBottom: '6rem', minHeight: '80vh' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center', marginBottom: '4rem' }}>
         <h1 className="section-title" style={{ fontSize: '3rem', marginBottom: '1rem' }}>{t(`${slug}.title`)}</h1>
-        <p style={{ fontSize: '1.25rem', color: 'var(--accent)', fontWeight: 500 }}>{t(`${slug}.subtitle`)}</p>
+        <p style={{ fontSize: '1.25rem', color: 'var(--accent-light)', fontWeight: 500 }}>{t(`${slug}.subtitle`)}</p>
       </div>
       
       <div className="glass-card" style={{ padding: '3rem', background: 'var(--bg-card)', marginBottom: '4rem' }}>

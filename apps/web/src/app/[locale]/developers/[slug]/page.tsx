@@ -43,7 +43,7 @@ export default async function DevelopersDocPage({ params }: { params: Promise<{ 
       <style dangerouslySetInnerHTML={{ __html: `
         .dev-slug-container { padding-top: 120px; padding-bottom: 6rem; min-height: 80vh; }
         .dev-slug-title { font-size: 3rem; margin-bottom: 1rem; }
-        .dev-slug-subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 500; }
+        .dev-slug-subtitle { font-size: 1.25rem; color: var(--accent-light); font-weight: 500; }
         .dev-slug-card { padding: 3rem; background: var(--bg-card); margin-bottom: 4rem; }
         .dev-slug-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
         
