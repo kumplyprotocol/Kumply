@@ -12,9 +12,9 @@ const TIER_COLORS: Record<number, string> = {
   0: "var(--text-tertiary)",
   1: "var(--text-secondary)",
   2: "var(--info)",
-  3: "var(--accent)",
-  4: "#a855f7",
-  5: "var(--success)",
+  3: "var(--accent-light)",
+  4: "var(--kya)",
+  5: "var(--success-text)",
 };
 
 const TIER_LABELS: Record<number, string> = {
@@ -328,7 +328,7 @@ export default function DemoPage() {
 
                   <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
                     {r.verified ? (
-                      <span style={{ fontSize: "0.8rem", fontWeight: 700, color: TIER_COLORS[r.tier], background: "var(--bg-card)", padding: "0.3rem 0.75rem", borderRadius: "var(--radius-full)", border: `1px solid ${TIER_COLORS[r.tier]}33` }}>
+                      <span style={{ fontSize: "0.8rem", fontWeight: 700, color: TIER_COLORS[r.tier], background: "var(--bg-card)", padding: "0.3rem 0.75rem", borderRadius: "var(--radius-full)", border: `1px solid color-mix(in srgb, ${TIER_COLORS[r.tier]} 20%, transparent)` }}>
                         Tier {r.tier} · {TIER_LABELS[r.tier]}
                       </span>
                     ) : (

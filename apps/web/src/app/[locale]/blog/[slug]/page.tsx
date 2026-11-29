@@ -140,7 +140,7 @@ export default async function BlogPostPage({
           display: inline-block; font-size: 0.85rem; font-weight: 600;
           color: var(--text-secondary); text-decoration: none; margin-bottom: 2rem;
         }
-        .blog-post__back:hover { color: var(--accent); }
+        .blog-post__back:hover { color: var(--accent-light); }
 
         .blog-post__head { margin-bottom: 2.5rem; }
         .blog-post__category { display: inline-flex; margin-top: 0.5rem; }

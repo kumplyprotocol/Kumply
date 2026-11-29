@@ -43,7 +43,7 @@ export function Footer() {
             </p>
             <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
               <span className="badge badge-success">Mainnet C-Chain</span>
-              <span className="badge badge-accent">Fuji Testnet</span>
+              <span className="badge badge-warning">Fuji Testnet</span>
               <span className="badge badge-info">Compliance Infra</span>
             </div>
           </div>

@@ -54,7 +54,7 @@ export function BrandAssetCard({ src, title, subtitle, downloadHref, downloadLab
           width: "100%",
           fontSize: "0.78rem",
           fontWeight: 600,
-          color: "var(--accent)",
+          color: "var(--accent-light)",
           textDecoration: "none",
           border: `1px solid ${isDark ? "#3A3F52" : "var(--border)"}`,
           borderRadius: "var(--radius-md)",

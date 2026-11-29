@@ -37,8 +37,8 @@ export default async function Home() {
           gap: '0.75rem',
           marginBottom: '0'
         }}>
-          <span style={{ color: 'var(--warning)', fontSize: '0.9rem', flexShrink: 0 }}>⚠</span>
-          <span style={{ color: 'var(--warning)', fontSize: '0.82rem', fontWeight: 500 }}>{h('testnetBanner')}</span>
+          <span style={{ color: 'var(--warning-text)', fontSize: '0.9rem', flexShrink: 0 }}>⚠</span>
+          <span style={{ color: 'var(--warning-text)', fontSize: '0.82rem', fontWeight: 500 }}>{h('testnetBanner')}</span>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export default async function Home() {
 
             <h1 id="hero-heading" className="page-title" style={{ fontSize: '3.5rem', textAlign: 'left', lineHeight: 1.1, marginBottom: '1.5rem' }}>
               {t('title1')}<br />
-              <span style={{ color: 'var(--accent)' }}>{t('title2')}</span>
+              <span style={{ color: 'var(--accent-light)' }}>{t('title2')}</span>
             </h1>
 
             <p className="page-description" style={{ textAlign: 'left', marginLeft: 0, marginBottom: '2.5rem', fontSize: '1.15rem', maxWidth: '500px', lineHeight: 1.7 }}>
@@ -173,7 +173,7 @@ export default async function Home() {
                 <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent)', marginBottom: '1rem' }}>1</div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-light)', marginBottom: '1rem' }}>1</div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{h('step1Title')}</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>{h('step1Desc')}</p>
           </div>
@@ -192,12 +192,12 @@ export default async function Home() {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent)', marginBottom: '1rem' }}>2</div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--accent-glow)', border: '1px solid var(--accent)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-light)', marginBottom: '1rem' }}>2</div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>{h('step2Title')}</h3>
             <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1rem' }}>
               <span className="badge badge-accent">{h('step2KYC')}</span>
               <span className="badge badge-info">{h('step2KYB')}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-full)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.02em', background: 'rgba(168,85,247,0.1)', color: '#a855f7', border: '1px solid rgba(168,85,247,0.2)' }}>{h('step2KYA')}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.75rem', borderRadius: 'var(--radius-full)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.02em', background: 'rgba(168,85,247,0.1)', color: 'var(--kya)', border: '1px solid rgba(168,85,247,0.2)' }}>{h('step2KYA')}</span>
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.6 }}>{h('step2Desc')}</p>
           </div>
@@ -211,13 +211,13 @@ export default async function Home() {
 
           {/* Step 3 */}
           <div className="glass-card" style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--success), #16a34a)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: '0 0 20px rgba(34,197,94,0.3)' }}>
+            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--success), var(--success-text))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', boxShadow: '0 0 20px rgba(34,197,94,0.3)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="2"/>
               </svg>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--success-bg)', border: '1px solid var(--success)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--success)', marginBottom: '1rem' }}>3</div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--success-bg)', border: '1px solid var(--success)', fontSize: '0.8rem', fontWeight: 800, color: 'var(--success-text)', marginBottom: '1rem' }}>3</div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{h('step3Title')}</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>{h('step3Desc')}</p>
           </div>
@@ -337,7 +337,7 @@ export default async function Home() {
 
           <div className="glass-card" style={{ display: 'flex', gap: '1.25rem', padding: '1.75rem' }}>
             <div style={{ width: '48px', height: '48px', borderRadius: 'var(--radius-md)', background: 'rgba(168,85,247,0.1)', border: '1px solid rgba(168,85,247,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3m8 0h3a2 2 0 002-2v-3" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3m8 0h3a2 2 0 002-2v-3" stroke="var(--kya)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </div>
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('whyF4Title')}</h3>

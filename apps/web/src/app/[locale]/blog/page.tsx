@@ -66,7 +66,7 @@ export default async function BlogIndexPage() {
         .blog-index-head { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
         .blog-eyebrow {
           font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.75rem;
-          letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+          letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-light);
           font-weight: 600; display: block; margin-bottom: 0.75rem;
         }
         .blog-index-title { font-size: 2.75rem; margin: 0 auto 1rem; }
@@ -106,7 +106,7 @@ export default async function BlogIndexPage() {
         .blog-card__author-name { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
         .blog-card__author-role { font-size: 0.78rem; color: var(--text-tertiary); }
         .blog-card__cta {
-          font-size: 0.85rem; font-weight: 700; color: var(--accent);
+          font-size: 0.85rem; font-weight: 700; color: var(--accent-light);
           margin-top: 0.25rem;
         }
 
