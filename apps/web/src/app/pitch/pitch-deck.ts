@@ -288,7 +288,7 @@ export const DECK_HTML = `
     <h2>Verify once. Composable everywhere.</h2>
     <p class="lede">
       A user, business, or AI agent verifies once through KUMPLY. The credential is written to the
-      <strong>AttestationStore</strong> contract - no personal data on-chain, just wallet, tier, and expiry.
+      <strong>AttestationStore</strong> contract - no identity data on-chain, just wallet, tier, and expiry.
       From that moment, any contract on Avalanche resolves the counterparty with one free
       <code>verify(address)</code> call.
     </p>
@@ -372,7 +372,7 @@ export const DECK_HTML = `
       <div class="flow-step">
         <span class="step-label">1 · Verify</span>
         <h3>User connects wallet</h3>
-        <p>Picks a tier, completes identity verification (Sumsub WebSDK). KUMPLY never stores personal data.</p>
+        <p>Picks a tier, completes identity verification (Sumsub WebSDK). Documents and identity data stay with Sumsub; KUMPLY keeps the wallet and the result.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">2 · Attest</span>
@@ -528,7 +528,7 @@ export const DECK_HTML = `
       <div class="cell">
         <h3>Regulatory pressure</h3>
         <p>Under LFPDPPP, every party storing identity documents carries the liability for them. Attestations put the
-        <em>proof</em> on-chain and leave the <em>documents</em> with one regulated processor - the exposure stops duplicating.</p>
+        <em>proof</em> on-chain and leave the <em>documents</em> with one independent processor - the exposure stops duplicating.</p>
       </div>
       <div class="cell">
         <h3>The institutional standard, at scale</h3>
@@ -658,8 +658,8 @@ export const DECK_HTML = `
       is the one line we genuinely cannot forecast. If the quote lands lower, the balance goes back or gets
       reallocated with your approval; if it lands higher, we re-scope rather than overrun. At our volume the Basic
       monthly floor already covers ~110 verifications, so no separate per-check line is needed.
-      We start on Basic rather than Compliance deliberately: the delta is AML screening, and KUMPLY's
-      legal posture is that it is not an AML-obligated entity - we will upgrade the month a customer requires it, not
+      We start on Basic rather than Compliance deliberately: the delta is AML screening. Whether any AML obligation
+      applies to KUMPLY itself is part of the written legal opinion in M3; until then we upgrade the month a customer requires it, not
       before. Six months of runway, not twelve, because this is a twelve-week programme and we would rather return
       unspent scope than pre-buy a subscription for a product still proving demand. Tier-4 <strong>KYB is Enterprise-only
       and quoted per customer; that quote is pending</strong>, and we will re-scope against it rather than pad now.
@@ -830,7 +830,7 @@ export const DECK_HTML_ES = `
     <h2>Verifícate una vez. Componible en todas partes.</h2>
     <p class="lede">
       Una persona, empresa o agente de IA se verifica una vez a través de KUMPLY. La credencial se escribe en el
-      contrato <strong>AttestationStore</strong> - sin datos personales on-chain, solo wallet, tier y expiración.
+      contrato <strong>AttestationStore</strong> - sin datos de identidad on-chain, solo wallet, tier y expiración.
       Desde ese momento, cualquier contrato en Avalanche resuelve la contraparte con una llamada gratuita a
       <code>verify(address)</code>.
     </p>
@@ -914,7 +914,7 @@ export const DECK_HTML_ES = `
       <div class="flow-step">
         <span class="step-label">1 · Verificar</span>
         <h3>El usuario conecta su wallet</h3>
-        <p>Elige un tier, completa la verificación de identidad (Sumsub WebSDK). KUMPLY nunca almacena datos personales.</p>
+        <p>Elige un tier, completa la verificación de identidad (Sumsub WebSDK). Los documentos y datos de identidad se quedan con Sumsub; KUMPLY guarda la wallet y el resultado.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">2 · Atestar</span>
@@ -1072,7 +1072,7 @@ export const DECK_HTML_ES = `
       <div class="cell">
         <h3>Presión regulatoria</h3>
         <p>Bajo LFPDPPP, cada parte que almacena documentos de identidad carga con la responsabilidad de conservarlos. Las attestations ponen la
-        <em>prueba</em> on-chain y dejan los <em>documentos</em> con un solo procesador regulado - la exposición deja de duplicarse.</p>
+        <em>prueba</em> on-chain y dejan los <em>documentos</em> con un solo procesador independiente - la exposición deja de duplicarse.</p>
       </div>
       <div class="cell">
         <h3>El estándar institucional, a escala</h3>
@@ -1205,8 +1205,8 @@ export const DECK_HTML_ES = `
       es la única línea que genuinamente no podemos pronosticar. Si la cotización sale más baja, el saldo se regresa o se
       reasigna con tu aprobación; si sale más alta, re-acotamos el alcance en vez de sobrepasarnos. A nuestro volumen, el piso mensual
       de Basic ya cubre ~110 verificaciones, así que no hace falta una línea aparte por consulta.
-      Empezamos en Basic y no en Compliance a propósito: la diferencia es el filtrado AML, y la postura legal de KUMPLY
-      es que no es una entidad obligada a AML - subiremos de tier el mes en que un cliente lo requiera, no antes. Seis meses de
+      Empezamos en Basic y no en Compliance a propósito: la diferencia es la revisión antilavado. Si a KUMPLY le aplica
+      alguna obligación antilavado es parte de la opinión legal por escrito de M3; mientras tanto, subimos de plan el mes en que un cliente lo pida, no antes. Seis meses de
       runway, no doce, porque este es un programa de doce semanas y preferimos devolver alcance sin usar que prepagar una
       suscripción para un producto que todavía está probando demanda. El KYB Tier-4 es <strong>solo Enterprise y se cotiza
       por cliente; esa cotización está pendiente</strong>, y re-acotaremos contra ella en vez de rellenar ahora.
