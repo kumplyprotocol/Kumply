@@ -1,4 +1,124 @@
 {
+  "Nav": {
+    "mainNav": "Main navigation",
+    "mobileNav": "Site menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "product": "Product",
+    "developers": "Developers",
+    "ecosystem": "Ecosystem",
+    "blog": "Blog",
+    "kumply": "KUMPLY",
+    "legal": "Legal",
+    "network": "Network",
+    "language": "Language",
+    "theme": "Theme",
+    "toggleTheme": "Switch light or dark theme",
+    "cta": "Get a credential",
+    "ctaMainnetNote": "On Mainnet, issuance isn't active yet. It runs on Fuji.",
+    "connect": "Connect wallet",
+    "items": {
+      "kyc": {
+        "label": "KYC: people",
+        "desc": "Verify a person, levels 1 to 3"
+      },
+      "kyb": {
+        "label": "KYB: companies",
+        "desc": "Verify a business, level 4"
+      },
+      "kya": {
+        "label": "KYA: AI agents",
+        "desc": "A credential for an agent's wallet, level 5"
+      },
+      "check": {
+        "label": "Check a wallet or agent",
+        "desc": "Read any address or ERC-8004 agent"
+      },
+      "tiers": {
+        "label": "Verification levels",
+        "desc": "What each level checks"
+      },
+      "demo": {
+        "label": "Live demo",
+        "desc": "Try gated actions on Fuji"
+      },
+      "dashboard": {
+        "label": "Verification dashboard",
+        "desc": "Numbers read live from the contracts"
+      },
+      "l1": {
+        "label": "L1 (planned)",
+        "desc": "KYB-gated validators, not activated yet"
+      },
+      "crossL1": {
+        "label": "Cross-L1 (planned)",
+        "desc": "Reading credentials from other L1s, on the roadmap"
+      },
+      "sdk": {
+        "label": "Get started (SDK)",
+        "desc": "@kumply/sdk for TypeScript"
+      },
+      "contracts": {
+        "label": "Contracts",
+        "desc": "Read verify() from Solidity"
+      },
+      "api": {
+        "label": "API",
+        "desc": "HTTP endpoints of the KUMPLY API"
+      },
+      "docs": {
+        "label": "Docs",
+        "desc": "Technical reference"
+      },
+      "tools": {
+        "label": "CLI and MCP",
+        "desc": "Check from your terminal or an AI assistant"
+      },
+      "network": {
+        "label": "Fuji (testnet and faucet)",
+        "desc": "Network settings and test AVAX"
+      },
+      "hackathon": {
+        "label": "Hackathon kit",
+        "desc": "Everything a team needs to build on Fuji"
+      },
+      "integrations": {
+        "label": "Integrations",
+        "desc": "Partners and pilots"
+      },
+      "build": {
+        "label": "What to build",
+        "desc": "Ideas you can build on KUMPLY"
+      },
+      "blog": {
+        "label": "Blog"
+      },
+      "privacy": {
+        "label": "Privacy"
+      },
+      "terms": {
+        "label": "Terms"
+      },
+      "regulatory": {
+        "label": "Regulatory position"
+      },
+      "security": {
+        "label": "Security"
+      },
+      "github": {
+        "label": "GitHub"
+      },
+      "npm": {
+        "label": "npm (@kumply/sdk)"
+      },
+      "mcp": {
+        "label": "MCP Registry"
+      },
+      "x": {
+        "label": "X (@kumplyavax)"
+      }
+    }
+  },
   "Navbar": {
     "home": "Home",
     "solutions": "Solutions",

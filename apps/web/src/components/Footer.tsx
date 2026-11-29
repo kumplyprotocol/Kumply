@@ -1,108 +1,85 @@
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { FOOTER_COLUMNS, EXTERNAL_LINKS, CONTACT_EMAIL } from "@/components/nav-config";
 
 export function Footer() {
-  const tFooter = useTranslations('Footer');
-  const tSol = useTranslations('Solutions');
-  const tDev = useTranslations('DevelopersDocs');
-  const tLegal = useTranslations('Legal');
-
-  const linkStyle = { 
-    color: 'var(--text-secondary)', 
-    fontSize: '0.9rem', 
-    textDecoration: 'none',
-    transition: 'color 0.2s ease',
-  };
+  const t = useTranslations("Nav");
+  const tFooter = useTranslations("Footer");
+  const trademark = tFooter("trademark");
 
   return (
-    <footer role="contentinfo" aria-label="Site footer" className="site-footer">
-      {/* Background Glow */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '100%',
-        maxWidth: '600px',
-        height: '200px',
-        background: 'radial-gradient(ellipse, rgba(232, 65, 66, 0.1) 0%, transparent 70%)',
-        pointerEvents: 'none'
-      }}></div>
-
+    <footer aria-label="Site footer" className="site-footer">
       <div className="container">
-        <div className="footer-grid">
-          {/* Column 1: Brand */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Link href="/" aria-label="KUMPLY home" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-              <img src="/branding-kumply/svg/kumply-icon.svg" alt="" aria-hidden="true" width={28} height={28} className="footer__logo-img footer__logo-img--light" />
-              <img src="/branding-kumply/svg/kumply-icon-on-dark.svg" alt="" aria-hidden="true" width={28} height={28} className="footer__logo-img footer__logo-img--dark" />
-              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.05em' }}>KUMPLY</span>
-            </Link>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              {tFooter('brandDesc')}
-            </p>
-            <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
-              <span className="badge badge-success">Mainnet C-Chain</span>
-              <span className="badge badge-warning">Fuji Testnet</span>
-              <span className="badge badge-info">Compliance Infra</span>
-            </div>
+        <div className="footer-brand">
+          <Link href="/" aria-label="KUMPLY" className="footer-brand__logo">
+            <img src="/branding-kumply/svg/kumply-icon.svg" alt="" aria-hidden="true" width={28} height={28} className="footer__logo-img footer__logo-img--light" />
+            <img src="/branding-kumply/svg/kumply-icon-on-dark.svg" alt="" aria-hidden="true" width={28} height={28} className="footer__logo-img footer__logo-img--dark" />
+            <span>KUMPLY</span>
+          </Link>
+          <p>{tFooter("brandDesc")}</p>
+          <div className="footer-brand__badges">
+            <span className="badge badge-success">Mainnet C-Chain</span>
+            <span className="badge badge-warning">Fuji Testnet</span>
           </div>
+        </div>
 
-          {/* Column 2: Solutions */}
-          <nav aria-label="Solutions" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <h4 style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>{tFooter('solutions')}</h4>
-            <Link href="/solutions/kyc" style={linkStyle}>{tSol('kyc.title')}</Link>
-            <Link href="/solutions/kyb" style={linkStyle}>{tSol('kyb.title')}</Link>
-            <Link href="/solutions/kya" style={linkStyle}>{tSol('kya.title')}</Link>
-            <Link href="/solutions/cross-l1" style={linkStyle}>{tSol('cross-l1.title')}</Link>
-          </nav>
-
-          {/* Column 3: Developers */}
-          <nav aria-label="Developers" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <h4 style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>{tFooter('developers')}</h4>
-            <Link href="/developers" style={linkStyle}>TypeScript SDK</Link>
-            <Link href="/developers/contracts" style={linkStyle}>{tDev('contracts.title')}</Link>
-            <Link href="/developers/api" style={linkStyle}>{tDev('api.title')}</Link>
-            <Link href="/l1" style={linkStyle}>{tFooter('l1') || 'Compliance L1'}</Link>
-            <a href="https://subnets-test.avax.network/subnets/2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST" target="_blank" rel="noopener noreferrer" style={linkStyle}>Subnet Explorer ↗</a>
-            <Link href="/docs" style={linkStyle}>{tFooter('docs') || 'Docs'}</Link>
-            <Link href="/ecosystem" style={linkStyle}>{tFooter('ecosystem')}</Link>
-            <Link href="/build" style={linkStyle}>{tFooter('build')}</Link>
-
-          </nav>
-
-          {/* Column 4: Legal & Compliance */}
-          <nav aria-label="Legal" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <h4 style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>{tFooter('legal')}</h4>
-            <Link href="/legal/privacy" style={linkStyle}>{tLegal('privacy.title')}</Link>
-            <Link href="/legal/terms" style={linkStyle}>{tLegal('terms.title')}</Link>
-            <Link href="/legal/regulatory" style={linkStyle}>{tLegal('regulatory.title')}</Link>
-            <Link href="/legal/audit" style={linkStyle}>{tLegal('audit.title')}</Link>
+        <div className="footer-grid">
+          {FOOTER_COLUMNS.map((col) => (
+            <nav key={col.key} aria-label={t(col.key)} className="footer-col">
+              <h2 className="footer-col__title">{t(col.key)}</h2>
+              <ul>
+                {col.items.map((i) => (
+                  <li key={i.key}><Link href={i.href}>{t(`items.${i.key}.label`)}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <nav aria-label={t("kumply")} className="footer-col">
+            <h2 className="footer-col__title">{t("kumply")}</h2>
+            <ul>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              {EXTERNAL_LINKS.map((l) => (
+                <li key={l.key}><a href={l.href} target="_blank" rel="noopener noreferrer">{t(`items.${l.key}.label`)} <span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ul>
           </nav>
         </div>
 
-        {/* Bottom Bar */}
         <div className="footer-bottom-bar">
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-tertiary)' }}>
-            {tFooter('rights')}
-          </p>
-          
+          <p className="footer-rights">{tFooter("rights")}</p>
           <div className="footer-disclaimer">
-            <strong>{tFooter('trademark').split(':')[0]}:</strong> {tFooter('trademark').split(':').slice(1).join(':')}
+            <strong>{trademark.split(":")[0]}:</strong> {trademark.split(":").slice(1).join(":")}
           </div>
         </div>
       </div>
       <style dangerouslySetInnerHTML={{ __html: `
-        .site-footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem 0; margin-top: 6rem; background: var(--bg-secondary); position: relative; overflow: hidden; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 4rem; }
+        .site-footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; margin-top: 6rem; background: var(--bg-secondary); }
+        .footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 2.5rem; }
+        .footer-brand__logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+        .footer-brand__logo:hover { text-decoration: none; }
+        .footer__logo-img--light { display: none; }
+        .footer__logo-img--dark { display: inline-block; }
+        [data-theme="light"] .footer__logo-img--light { display: inline-block; }
+        [data-theme="light"] .footer__logo-img--dark { display: none; }
+        .footer-brand__logo span { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
+        .footer-brand p { flex: 1 1 360px; max-width: 62ch; margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+        .footer-brand__badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .footer-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .footer-col__title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-primary); margin: 0 0 0.9rem; }
+        .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+        .footer-col a { color: var(--text-secondary); font-size: 0.9rem; text-decoration: none; overflow-wrap: anywhere; transition: color 0.15s; }
+        .footer-col a:hover { color: var(--text-primary); }
         .footer-bottom-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-        .footer-disclaimer { font-size: 0.8rem; color: var(--text-tertiary); max-width: 600px; text-align: right; line-height: 1.5; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border); }
-        
-        @media (max-width: 768px) {
-          .site-footer { padding: 3rem 0 1.5rem 0; margin-top: 4rem; }
-          .footer-grid { gap: 2rem; margin-bottom: 2rem; }
+        .footer-rights { font-size: 0.85rem; color: var(--text-tertiary); margin: 0; }
+        .footer-disclaimer { font-size: 0.8rem; color: var(--text-tertiary); max-width: 600px; line-height: 1.5; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border); }
+        @media (max-width: 1023px) {
+          .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+          .site-footer { padding: 3rem 0 1.5rem; margin-top: 4rem; }
+          .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+          .footer-col ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; }
           .footer-bottom-bar { flex-direction: column; align-items: flex-start; }
-          .footer-disclaimer { text-align: left; }
         }
       ` }} />
     </footer>
