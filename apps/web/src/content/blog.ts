@@ -2044,6 +2044,8 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 <p>Our core architecture is already live on Mainnet C-Chain (Beta), and the full suite runs on Fuji Testnet, using primitives like ACP-99 to force validators to pass KYB by consensus.</p>
 
 <p>So — do you think your protocol is ready to survive the arrival of AI agents operating real capital, or will you keep trusting centralized databases?</p>
+
+<p><em>Note, November 28, 2026: no documents or identity data go on-chain, but an address with its level is public and can be linked to a person. Who answers for an agent is decided by law and contracts; an attestation does not assign it.</em></p>
 `,
       es: `
 <p><em>Actualizado el 30 de septiembre de 2026: quitamos una afirmación de "primera capa en Avalanche" sin sustento y otra de que "el riesgo legal desaparece".</em></p>
@@ -2079,6 +2081,8 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 <p>Nuestra arquitectura base ya está viva en la Mainnet C-Chain (Beta) y la suite completa corre en Fuji Testnet, usando primitivas como ACP-99 para obligar a los validadores a pasar un KYB por consenso.</p>
 
 <p>¿Y tú, crees que tu protocolo está listo para sobrevivir a la llegada de los agentes de IA operando capital, o seguirás confiando en bases de datos centralizadas?</p>
+
+<p><em>Nota, 28 de noviembre de 2026: a la cadena no van documentos ni datos de identidad, pero la dirección con su nivel es pública y puede relacionarse con una persona. Quién responde por un agente lo deciden la ley y los contratos; una atestación no lo asigna.</em></p>
 `,
     },
   },

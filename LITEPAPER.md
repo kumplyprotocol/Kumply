@@ -57,13 +57,13 @@ A smart contract that stores cryptographically signed KYC/KYB/KYA attestations o
 DApps consume attestations through a **gateway pattern**: a `ComplianceGate` contract enforces a minimum tier before allowing protected actions, with two billing modes - `pay-per-use` (per-call fee in AVAX) and SaaS subscription (off-chain billed, on-chain exempt). Reading is free for public verification; writing only by KUMPLY's `VERIFIER_ROLE` (initially the protocol; later expanded to additional registered verifiers).
 
 ### Layer 2 - KUMPLY Compliance L1 (deploy-ready)
-A dedicated Avalanche L1 (Subnet-EVM, chainId 43210) that is **open to all 5 tiers as users**, with KYB gating only at the security layer:
+A dedicated Avalanche L1 (Subnet-EVM, chainId 43210), not activated yet. Once activated it is designed to be **open to all 5 tiers as users**, with KYB gating only at the security layer:
 
 | Role on the L1 | Tier requirement | Why |
 |---|---|---|
-| **Validators** (block producers) | Tier 4 (KYB) | Banks, enterprises, and regulated entities provide network security |
-| **Contract deployers** | Tier 4 (KYB) | Audited, accountable code in the institutional ecosystem |
-| **Transactors** (gas payers) | Any tier 0–5 | Retail KYC users, institutional accounts, and autonomous agents all transact freely |
+| **Validators** (block producers) | Tier 4 (KYB) | When the L1 is activated, verified businesses would provide network security. None are committed yet |
+| **Contract deployers** | Tier 4 (KYB) | When the L1 is activated, every deployed contract would have a verified, accountable deployer |
+| **Transactors** (gas payers) | Any tier 0-5 | Retail KYC users, institutional accounts, and autonomous agents all transact freely |
 | **Attestation readers** | Open | Public, free, permissionless |
 
 The validator set is governed by `KumplyValidatorSetManager.sol`, our ACP-99-compliant ValidatorSetManager that requires an attestation of Tier 4 (KYB) or higher on validator registration and lets anyone permissionlessly purge a validator whose attestation expired or was revoked (not automatic: someone has to call it). A fix that restricts registration to exactly Tier 4 is already in the code and ships with the manager's redeploy before the L1 is activated. The L1 is not activated yet. DApps deployed on the L1 would use tier-aware `ComplianceGate` contracts to admit Tier-1 retail users into peer-to-peer flows, Tier-3 enhanced-KYC users into lending markets, Tier-4 institutional accounts into qualified pools, and Tier-5 autonomous agents into agentic DeFi.

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import { tierLabel } from "@/lib/tier-labels";
 import { useAccount } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { Link } from "@/i18n/routing";
@@ -17,14 +18,6 @@ const TIER_COLORS: Record<number, string> = {
   5: "var(--success-text)",
 };
 
-const TIER_LABELS: Record<number, string> = {
-  0: "None",
-  1: "Basic",
-  2: "Standard",
-  3: "Enhanced",
-  4: "Business / KYB",
-  5: "Agent / KYA",
-};
 
 interface CheckResult {
   address: string;
@@ -60,60 +53,82 @@ function meetsRequirement(tier: number, requiredTier: number): boolean {
   return false;
 }
 
-function denialReason(tier: number, requiredTier: number): string {
+type Lang = "en" | "es";
+
+function denialReason(tier: number, requiredTier: number, lang: Lang): string {
+  const L = (n: number) => tierLabel(n, lang);
+  if (lang === "es") {
+    if (requiredTier <= 3) {
+      return tier >= 4
+        ? `Tiene Tier ${tier} (${L(tier)}), pero este protocolo pide una persona con Tier ${requiredTier} (${L(requiredTier)}) o superior. Empresas y agentes son otras categorías, no niveles más altos de persona.`
+        : `Tiene Tier ${tier}, pero este protocolo pide una persona con Tier ${requiredTier} (${L(requiredTier)}) o superior.`;
+    }
+    return `Tiene Tier ${tier} (${L(tier)}), pero este protocolo pide exactamente Tier ${requiredTier} (${L(requiredTier)}).`;
+  }
   if (requiredTier <= 3) {
     return tier >= 4
-      ? `Has Tier ${tier} (${TIER_LABELS[tier]}), but this protocol requires a person with Tier ${requiredTier} (${TIER_LABELS[requiredTier]}) or higher. Businesses and agents are separate categories, not higher person levels.`
-      : `Has Tier ${tier}, but this protocol requires a person with Tier ${requiredTier} (${TIER_LABELS[requiredTier]}) or higher.`;
+      ? `Has Tier ${tier} (${L(tier)}), but this protocol requires a person with Tier ${requiredTier} (${L(requiredTier)}) or higher. Businesses and agents are separate categories, not higher person levels.`
+      : `Has Tier ${tier}, but this protocol requires a person with Tier ${requiredTier} (${L(requiredTier)}) or higher.`;
   }
-  return `Has Tier ${tier} (${TIER_LABELS[tier]}), but this protocol requires exactly Tier ${requiredTier} (${TIER_LABELS[requiredTier]}).`;
+  return `Has Tier ${tier} (${L(tier)}), but this protocol requires exactly Tier ${requiredTier} (${L(requiredTier)}).`;
 }
 
 const USE_CASES = [
-  {
-    id: "defi",
-    icon: "📈",
-    title: "DeFi Protocol Access",
-    description: "A lending protocol requires a person with Tier 2 (Standard KYC) or higher to deposit funds. The first wallet is a seeded Tier 2 person; the second is a seeded Tier 4 business, which is a different category and gets rejected.",
-    requiredTier: 2,
-    walletA: DEMO_PERSON_WALLET_FUJI,
-    walletB: DEMO_VERIFIED_WALLET_FUJI,
-    walletALabel: "Person wallet (Tier 2)",
-    walletBLabel: "Business wallet (Tier 4)",
+  { id: "defi", icon: "📈", requiredTier: 2, walletA: DEMO_PERSON_WALLET_FUJI, walletB: DEMO_VERIFIED_WALLET_FUJI },
+  { id: "rwa", icon: "🏢", requiredTier: 4, walletA: DEMO_VERIFIED_WALLET_FUJI, walletB: DEAD_WALLET },
+  { id: "agent", icon: "🤖", requiredTier: 5, walletA: DEMO_VERIFIED_WALLET_FUJI, walletB: DEAD_WALLET },
+] as const;
+type UseCase = (typeof USE_CASES)[number];
+
+// Example scenarios with seeded Fuji wallets, not real deployments.
+const COPY = {
+  en: {
+    cases: {
+      defi: { title: "DeFi protocol access", description: "A lending protocol requires a person with Tier 2 (Standard KYC) or higher to deposit funds. The first wallet is a seeded Tier 2 person; the second is a seeded Tier 4 business, which is a different category and gets rejected.", a: "Person wallet (Tier 2)", b: "Business wallet (Tier 4)" },
+      rwa: { title: "Tokenized asset (RWA)", description: "A tokenized real estate fund requires exactly Tier 4 (Business / KYB). Only companies may invest.", a: "Business wallet (Tier 4)", b: "Unverified wallet" },
+      agent: { title: "AI agent marketplace", description: "An on-chain AI marketplace requires exactly Tier 5 (KYA) to list autonomous agents. The demo wallet is a business (Tier 4), not a registered agent, so it gets rejected.", a: "Business wallet (Tier 4)", b: "Unverified wallet" },
+    },
+    liveDemo: "Live demo", requiredTier: "Required tier:", checking: "Checking on-chain...",
+    checkMine: (a: string) => `Check my wallet (${a})`, connectToTest: "Connect wallet to test yours",
+    mineNote: "Runs the same on-chain read against your own address. If you completed verification, you'll see your credential here.",
+    yourWallet: "Your connected wallet", customAddress: "Custom address", walletA: "Wallet A", walletB: "Wallet B",
+    noContract: "Contract address not configured.", connectError: (n: string) => `Could not connect to Avalanche ${n}. Please check your connection.`,
+    invalid: "Invalid address (0x followed by 40 hex characters).", notVerified: "Not verified", granted: "Access granted", denied: "Access denied",
+    upgrade: "Upgrade verification", noCredential: "No active credential found for this address.", getVerified: "Get a credential",
+    validUntil: "Valid until", placeholder: "0x... wallet address", requiredOption: (n: number, l: string) => `Required: Tier ${n} (${l})`,
+    sdkDocs: "SDK docs", dateLocale: "en-US",
   },
-  {
-    id: "rwa",
-    icon: "🏢",
-    title: "RWA Tokenized Asset",
-    description: "A tokenized real estate fund requires exactly Tier 4 (Business / KYB). Only corporate entities may invest.",
-    requiredTier: 4,
-    walletA: DEMO_VERIFIED_WALLET_FUJI,
-    walletB: DEAD_WALLET,
-    walletALabel: "Business wallet (Tier 4)",
-    walletBLabel: "Unverified wallet",
+  es: {
+    cases: {
+      defi: { title: "Acceso a un protocolo DeFi", description: "Un protocolo de préstamos pide una persona con Tier 2 (KYC estándar) o superior para depositar. La primera wallet es una persona Tier 2 de prueba; la segunda es una empresa Tier 4 de prueba, que es otra categoría y se rechaza.", a: "Wallet de persona (Tier 2)", b: "Wallet de empresa (Tier 4)" },
+      rwa: { title: "Activo tokenizado (RWA)", description: "Un fondo inmobiliario tokenizado pide exactamente Tier 4 (Empresa / KYB). Solo pueden invertir empresas.", a: "Wallet de empresa (Tier 4)", b: "Wallet sin verificar" },
+      agent: { title: "Marketplace de agentes de IA", description: "Un marketplace de IA on-chain pide exactamente Tier 5 (KYA) para publicar agentes autónomos. La wallet de prueba es una empresa (Tier 4), no un agente registrado, así que se rechaza.", a: "Wallet de empresa (Tier 4)", b: "Wallet sin verificar" },
+    },
+    liveDemo: "Demo en vivo", requiredTier: "Nivel requerido:", checking: "Revisando en la cadena...",
+    checkMine: (a: string) => `Revisar mi wallet (${a})`, connectToTest: "Conecta tu wallet para probar la tuya",
+    mineNote: "Hace la misma lectura on-chain con tu propia dirección. Si completaste la verificación, aquí verás tu credencial.",
+    yourWallet: "Tu wallet conectada", customAddress: "Dirección personalizada", walletA: "Wallet A", walletB: "Wallet B",
+    noContract: "La dirección del contrato no está configurada.", connectError: (n: string) => `No se pudo conectar a Avalanche ${n}. Revisa tu conexión.`,
+    invalid: "Dirección inválida (0x seguido de 40 caracteres hexadecimales).", notVerified: "Sin verificar", granted: "Acceso permitido", denied: "Acceso denegado",
+    upgrade: "Subir de nivel", noCredential: "Esta dirección no tiene una credencial vigente.", getVerified: "Obtener credencial",
+    validUntil: "Vigente hasta el", placeholder: "0x... dirección de wallet", requiredOption: (n: number, l: string) => `Requerido: Tier ${n} (${l})`,
+    sdkDocs: "Docs del SDK", dateLocale: "es-MX",
   },
-  {
-    id: "agent",
-    icon: "🤖",
-    title: "AI Agent Marketplace",
-    description: "An on-chain AI marketplace requires exactly Tier 5 (KYA) to list autonomous agents. The demo wallet is a business (Tier 4), not a registered agent, so it gets rejected.",
-    requiredTier: 5,
-    walletA: DEMO_VERIFIED_WALLET_FUJI,
-    walletB: DEAD_WALLET,
-    walletALabel: "Business wallet (Tier 4)",
-    walletBLabel: "Unverified wallet",
-  },
-];
+};
 
 export default function DemoPage() {
   const t = useTranslations("Demo");
+  const lang: Lang = useLocale() === "es" ? "es" : "en";
+  const c = COPY[lang];
+  const TL = (n: number) => tierLabel(n, lang);
   const { address: connectedAddress, isConnected } = useAccount();
   const { open } = useAppKit();
   const { network, contractAddress, complianceGateAddress } = useKumplyNetwork();
   const explorerUrl = network === "mainnet" ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
   const verifiedExample = network === "mainnet" ? DEMO_VERIFIED_WALLET_MAINNET : DEMO_VERIFIED_WALLET_FUJI;
 
-  const [selectedUseCase, setSelectedUseCase] = useState(USE_CASES[0]);
+  const [selectedUseCase, setSelectedUseCase] = useState<UseCase>(USE_CASES[0]);
+  const ucCopy = c.cases[selectedUseCase.id];
   const [customAddress, setCustomAddress] = useState("");
   const [customRequiredTier, setCustomRequiredTier] = useState(2);
   const [results, setResults] = useState<CheckResult[]>([]);
@@ -123,7 +138,7 @@ export default function DemoPage() {
 
   async function runCheck(addresses: string[], requiredTier: number, labels: string[]) {
     if (!contractAddress) {
-      setError("Contract address not configured.");
+      setError(c.noContract);
       return;
     }
     setLoading(true);
@@ -152,7 +167,7 @@ export default function DemoPage() {
       );
       setResults(checks);
     } catch (e) {
-      setError(`Could not connect to Avalanche ${network === "mainnet" ? "Mainnet" : "Fuji testnet"}. Please check your connection.`);
+      setError(c.connectError(network === "mainnet" ? "Mainnet" : "Fuji testnet"));
     } finally {
       setLoading(false);
     }
@@ -165,7 +180,7 @@ export default function DemoPage() {
     runCheck(
       [walletA, walletB],
       selectedUseCase.requiredTier,
-      [selectedUseCase.walletALabel, selectedUseCase.walletBLabel]
+      [ucCopy.a, ucCopy.b]
     );
   }
 
@@ -174,16 +189,16 @@ export default function DemoPage() {
       open();
       return;
     }
-    runCheck([connectedAddress], selectedUseCase.requiredTier, ["Your connected wallet"]);
+    runCheck([connectedAddress], selectedUseCase.requiredTier, [c.yourWallet]);
   }
 
   function handleCustomCheck() {
     const addr = customAddress.trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) {
-      setError("Invalid Ethereum address (must be 0x + 40 hex chars)");
+      setError(c.invalid);
       return;
     }
-    runCheck([addr], customRequiredTier, ["Custom address"]);
+    runCheck([addr], customRequiredTier, [c.customAddress]);
   }
 
   return (
@@ -192,7 +207,7 @@ export default function DemoPage() {
       <div style={{ textAlign: "center", marginBottom: "3rem" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "var(--bg-card)", padding: "0.4rem 1rem", borderRadius: "var(--radius-full)", border: "1px solid var(--border)", marginBottom: "1rem" }}>
           <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--success)", boxShadow: "0 0 10px var(--success)", flexShrink: 0 }}></span>
-          <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-secondary)" }}>Live Demo · {network === "mainnet" ? "Mainnet C-Chain" : "Fuji Testnet"}</span>
+          <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-secondary)" }}>{c.liveDemo} · {network === "mainnet" ? "Mainnet C-Chain" : "Fuji Testnet"}</span>
         </div>
         <h1 className="page-title" style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
           {t("title")}
@@ -245,25 +260,25 @@ export default function DemoPage() {
                 padding: "1rem",
                 cursor: "pointer",
                 textAlign: "left",
-                transition: "all 0.2s",
+                transition: "background-color 0.15s, border-color 0.15s",
                 color: "var(--text-primary)",
               }}
             >
               <div style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>{uc.icon}</div>
-              <div style={{ fontSize: "0.85rem", fontWeight: 700, color: selectedUseCase.id === uc.id ? "var(--accent-light)" : "var(--text-primary)", marginBottom: "0.25rem" }}>{uc.title}</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-tertiary)", lineHeight: 1.4 }}>{uc.description.split(".")[0]}.</div>
+              <div style={{ fontSize: "0.85rem", fontWeight: 700, color: selectedUseCase.id === uc.id ? "var(--accent-light)" : "var(--text-primary)", marginBottom: "0.25rem" }}>{c.cases[uc.id].title}</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-tertiary)", lineHeight: 1.4 }}>{c.cases[uc.id].description.split(".")[0]}.</div>
             </button>
           ))}
         </div>
 
         <div style={{ background: "var(--bg-secondary)", borderRadius: "var(--radius-md)", padding: "1.25rem", marginBottom: "1.25rem", border: "1px solid var(--border)" }}>
           <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: "0.75rem" }}>
-            {selectedUseCase.description}
+            {ucCopy.description}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)" }}>Required tier:</span>
+            <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)" }}>{c.requiredTier}</span>
             <span style={{ fontSize: "0.85rem", fontWeight: 700, color: TIER_COLORS[selectedUseCase.requiredTier] }}>
-              Tier {selectedUseCase.requiredTier} — {TIER_LABELS[selectedUseCase.requiredTier]}
+              Tier {selectedUseCase.requiredTier}: {TL(selectedUseCase.requiredTier)}
             </span>
           </div>
         </div>
@@ -275,7 +290,7 @@ export default function DemoPage() {
             disabled={loading}
             style={{ fontSize: "0.95rem", padding: "0.75rem 1.75rem" }}
           >
-            {loading ? "Checking on-chain…" : t("runDemoBtn")}
+            {loading ? c.checking : t("runDemoBtn")}
           </button>
           <button
             className="btn btn-secondary"
@@ -284,13 +299,13 @@ export default function DemoPage() {
             style={{ fontSize: "0.95rem", padding: "0.75rem 1.5rem" }}
           >
             {isConnected && connectedAddress
-              ? `Check my wallet (${connectedAddress.slice(0, 6)}…${connectedAddress.slice(-4)})`
-              : "Connect wallet to test yours"}
+              ? c.checkMine(`${connectedAddress.slice(0, 6)}...${connectedAddress.slice(-4)}`)
+              : c.connectToTest}
           </button>
         </div>
         {isConnected && (
           <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "var(--text-tertiary)" }}>
-            Runs the same on-chain read against your own address — if you completed verification, you&apos;ll see your real credential answer here.
+            {c.mineNote}
           </p>
         )}
       </div>
@@ -319,7 +334,7 @@ export default function DemoPage() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap" }}>
                   <div>
                     <div style={{ fontSize: "0.75rem", color: "var(--text-tertiary)", marginBottom: "0.25rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                      {resultLabels[i] || (isWalletA ? "Wallet A" : "Wallet B")}
+                      {resultLabels[i] || (isWalletA ? c.walletA : c.walletB)}
                     </div>
                     <code style={{ fontSize: "0.875rem", color: "var(--text-primary)", fontFamily: "monospace" }}>
                       {r.address.slice(0, 10)}…{r.address.slice(-8)}
@@ -329,11 +344,11 @@ export default function DemoPage() {
                   <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
                     {r.verified ? (
                       <span style={{ fontSize: "0.8rem", fontWeight: 700, color: TIER_COLORS[r.tier], background: "var(--bg-card)", padding: "0.3rem 0.75rem", borderRadius: "var(--radius-full)", border: `1px solid color-mix(in srgb, ${TIER_COLORS[r.tier]} 20%, transparent)` }}>
-                        Tier {r.tier} · {TIER_LABELS[r.tier]}
+                        Tier {r.tier} · {TL(r.tier)}
                       </span>
                     ) : (
                       <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)", background: "var(--bg-card)", padding: "0.3rem 0.75rem", borderRadius: "var(--radius-full)", border: "1px solid var(--border)" }}>
-                        Not Verified
+                        {c.notVerified}
                       </span>
                     )}
 
@@ -348,7 +363,7 @@ export default function DemoPage() {
                     }}>
                       <span style={{ fontSize: "1rem" }}>{r.accessGranted ? "✓" : "✕"}</span>
                       <span style={{ fontSize: "0.875rem", fontWeight: 700, color: r.accessGranted ? "var(--success)" : "var(--error)" }}>
-                        {r.accessGranted ? "Access Granted" : "Access Denied"}
+                        {r.accessGranted ? c.granted : c.denied}
                       </span>
                     </div>
                   </div>
@@ -356,19 +371,19 @@ export default function DemoPage() {
 
                 {!r.accessGranted && r.verified && (
                   <p style={{ marginTop: "0.75rem", fontSize: "0.8rem", color: "var(--text-tertiary)" }}>
-                    {denialReason(r.tier, r.requiredTier)}{" "}
-                    <Link href="/verify" style={{ color: "var(--accent-light)" }}>Upgrade verification →</Link>
+                    {denialReason(r.tier, r.requiredTier, lang)}{" "}
+                    <Link href="/verify" style={{ color: "var(--accent-light)" }}>{c.upgrade} →</Link>
                   </p>
                 )}
                 {!r.accessGranted && !r.verified && (
                   <p style={{ marginTop: "0.75rem", fontSize: "0.8rem", color: "var(--text-tertiary)" }}>
-                    No active credential found for this address.{" "}
-                    <Link href="/verify" style={{ color: "var(--accent-light)" }}>Get verified →</Link>
+                    {c.noCredential}{" "}
+                    <Link href="/verify" style={{ color: "var(--accent-light)" }}>{c.getVerified} →</Link>
                   </p>
                 )}
                 {r.accessGranted && r.expiry > 0 && (
                   <p style={{ marginTop: "0.75rem", fontSize: "0.8rem", color: "var(--text-tertiary)" }}>
-                    Valid until {new Date(r.expiry * 1000).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}
+                    {c.validUntil} {new Date(r.expiry * 1000).toLocaleDateString(c.dateLocale, { year: "numeric", month: "long", day: "numeric" })}
                   </p>
                 )}
               </div>
@@ -389,7 +404,7 @@ export default function DemoPage() {
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginBottom: "1rem" }}>
           <input
             type="text"
-            placeholder="0x... wallet address"
+            placeholder={c.placeholder}
             value={customAddress}
             onChange={(e) => setCustomAddress(e.target.value)}
             style={{
@@ -420,7 +435,7 @@ export default function DemoPage() {
             }}
           >
             {[1, 2, 3, 4, 5].map((t) => (
-              <option key={t} value={t}>Required: Tier {t} ({TIER_LABELS[t]})</option>
+              <option key={t} value={t}>{c.requiredOption(t, TL(t))}</option>
             ))}
           </select>
           <button
@@ -429,7 +444,7 @@ export default function DemoPage() {
             disabled={loading}
             style={{ padding: "0.65rem 1.25rem", fontSize: "0.875rem" }}
           >
-            {loading ? "…" : t("checkBtn")}
+            {loading ? "..." : t("checkBtn")}
           </button>
         </div>
       </div>
@@ -497,10 +512,10 @@ contract MyProtocol {
         </pre>
         <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <Link href="/developers" className="btn btn-secondary" style={{ fontSize: "0.85rem", padding: "0.5rem 1rem" }}>
-            Full SDK Docs →
+            {c.sdkDocs} →
           </Link>
           <Link href="/verify" className="btn btn-primary" style={{ fontSize: "0.85rem", padding: "0.5rem 1rem" }}>
-            Get Verified →
+            {c.getVerified} →
           </Link>
         </div>
       </div>

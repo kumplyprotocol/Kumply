@@ -10,6 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("subtitle"),
+    // Working page for the team and partners, not something to surface in search results.
+    robots: { index: false, follow: false },
     openGraph: {
       title: t("title"),
       description: t("subtitle"),
@@ -63,6 +65,8 @@ export default async function BrandingKumplyPage() {
         <BrandAssetCard src={`${ASSET_BASE}/svg/kumply-favicon.svg`} title={t("cardFaviconSvgTitle")} subtitle={t("cardFaviconSvgSubtitle")} downloadHref={`${ASSET_BASE}/svg/kumply-favicon.svg`} downloadLabel={t("downloadSvg")} preview="light" thumbStyle={{ width: "50px" }} />
       </div>
 
+      <p className="branding-badge-note">{t("badgeNote")}</p>
+
       <h2 className="branding-section-title">{t("sectionAvatar")}</h2>
       <div className="branding-grid">
         <BrandAssetCard src={`${ASSET_BASE}/png/avatar-navy-800.png`} title={t("cardAvatar800Title")} subtitle={t("cardAvatar800Subtitle")} downloadHref={`${ASSET_BASE}/png/avatar-navy-800.png`} downloadLabel={t("downloadPng")} preview="dark" thumbStyle={{ width: "80px", borderRadius: "50%" }} />
@@ -109,6 +113,7 @@ export default async function BrandingKumplyPage() {
         }
         .branding-zip-cta__title { display: block; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 0.25rem; }
         .branding-zip-cta__desc { display: block; font-size: 0.85rem; color: var(--text-tertiary); max-width: 480px; }
+        .branding-badge-note { margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-secondary); max-width: 62ch; }
         .branding-section-title {
           font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;
           color: var(--text-tertiary); margin: 3rem 0 1rem; padding-top: 1.5rem;

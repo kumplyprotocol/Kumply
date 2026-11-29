@@ -54,7 +54,6 @@ export default function L1Page() {
   const L1_SYMBOL           = "KMP";
   const L1_VM               = "Subnet-EVM v0.7.0";
   const L1_BLOCK_TIME       = "2s";
-  const L1_RPC_URL          = "Available after validator activation (ACP-77 conversion pending)";
   const L1_EXPLORER         = "https://testnet.avascan.info/blockchain/p/tx/2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b";
   const SUBNET_ID           = process.env.NEXT_PUBLIC_KUMPLY_L1_SUBNET_ID || "2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST";
   const BLOCKCHAIN_ID       = process.env.NEXT_PUBLIC_KUMPLY_L1_BLOCKCHAIN_ID || "2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b";
@@ -112,7 +111,7 @@ export default function L1Page() {
         <div className="glass-card" style={{ padding: '2rem' }}>
           <h3 style={{ marginBottom: '1.5rem', color: 'var(--text-primary)', fontSize: '1.05rem' }}>{t('endpoints')}</h3>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            <Row label="RPC" value={L1_RPC_URL} mono={false} />
+            <Row label="RPC" value={t('rpcPending')} mono={false} />
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.85rem 0', borderBottom: '1px solid var(--border)', gap: '1rem' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flexShrink: 0 }}>{t('explorer')}</span>
               <a href={L1_EXPLORER} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>Avascan Testnet ↗</a>
@@ -139,13 +138,13 @@ export default function L1Page() {
         <div className="code-block l1-code-diagram">
           <span className="comment">┌─────────────────────────────────────────────────────────────────┐</span><br/>
           <span className="comment">│</span>  <span className="keyword">Validator Set (ACP-77 + ACP-99)</span>                              <span className="comment">│</span><br/>
-          <span className="comment">│</span>  Target: 5–21 validators · 0 active (not activated)       <span className="comment">│</span><br/>
+          <span className="comment">│</span>  Target: 5-21 validators · 0 active (not activated)       <span className="comment">│</span><br/>
           <span className="comment">└─────────────────────────────────────────────────────────────────┘</span><br/>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">│</span> initiateValidatorRegistration(nodeID, blsPublicKey, …, weight)<br/>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">▼</span><br/>
           <span className="comment">┌─────────────────────────────────────────────────────────────────┐</span><br/>
           <span className="comment">│</span>  <span className="function">KumplyValidatorSetManager.sol</span>                                 <span className="comment">│</span><br/>
-          <span className="comment">│</span>  require: attestationStore.verify(msg.sender).tier &gt;= 4         <span className="comment">│</span><br/>
+          <span className="comment">│</span>  require: valid KUMPLY KYB attestation (Tier 4)              <span className="comment">│</span><br/>
           <span className="comment">└─────────────────────────────────────────────────────────────────┘</span><br/>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">│</span> Warp Message (ACP-77 §"L1 Validator Manager")<br/>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">▼</span><br/>

@@ -101,7 +101,7 @@ export default async function Home() {
               testnet: true,
               label: h('contractsFuji'),
               badge: 'chainId 43113',
-              note: 'Full KYC/KYB/KYA demo flow',
+              note: h('contractsFujiNote'),
               // Amber, not red: red reads as "down", and Fuji is a working testnet.
               accent: 'var(--warning)',
               base: 'https://testnet.snowtrace.io/address',

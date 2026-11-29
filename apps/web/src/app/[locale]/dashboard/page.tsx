@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useAccount, useDisconnect, useSignTypedData } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
+import { tierLabel } from "@/lib/tier-labels";
 import { createPublicClient, http, parseAbiItem, isAddress } from "viem";
 import { avalancheFuji, avalanche } from "viem/chains";
 import { KumplyClient, ATTESTATION_STORE_ABI } from "@kumply/sdk";
@@ -43,13 +44,6 @@ const TIER_COLORS: Record<number, string> = {
   5: "var(--success-text)",
 };
 
-const TIER_LABELS: Record<number, string> = {
-  1: "Basic",
-  2: "Standard",
-  3: "Enhanced",
-  4: "Business / KYB",
-  5: "Agent / KYA",
-};
 
 interface AttestationEvent {
   subject: `0x${string}`;
@@ -69,6 +63,8 @@ interface AttestationStatus {
 
 export default function DashboardPage() {
   const t = useTranslations("Dashboard");
+  const locale = useLocale();
+  const TL = (n: number) => tierLabel(n, locale);
   const tLink = useTranslations("LinkWallet");
   const { address, isConnected } = useAccount();
   const { open } = useAppKit();
@@ -362,8 +358,8 @@ export default function DashboardPage() {
   }
 
   function formatAvax(wei: bigint | null): string {
-    if (wei === null) return "—";
-    if (wei === 0n) return "Free";
+    if (wei === null) return "-";
+    if (wei === 0n) return "0 AVAX";
     const avax = Number(wei) / 1e18;
     if (avax < 0.0001) return `< 0.0001 AVAX`;
     return `${avax.toFixed(4)} AVAX`;
@@ -374,7 +370,7 @@ export default function DashboardPage() {
   }
 
   function formatDate(ts: number) {
-    if (!ts) return "—";
+    if (!ts) return "-";
     return new Date(ts * 1000).toLocaleDateString(undefined, {
       year: "numeric", month: "short", day: "numeric",
     });
@@ -402,17 +398,17 @@ export default function DashboardPage() {
       <div className="dashboard-stats-grid">
         <div className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
           <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent-light)", marginBottom: "0.25rem" }}>
-            {loading ? "—" : (totalAttestations ?? "—")}
+            {loading ? "-" : (totalAttestations ?? "-")}
           </div>
           <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{t(network === "fuji" ? "statTotalFuji" : "statTotal")}</div>
         </div>
         {[2, 3, 4].map((tier) => (
           <div key={tier} className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
             <div style={{ fontSize: "2.5rem", fontWeight: 800, color: TIER_COLORS[tier], marginBottom: "0.25rem" }}>
-              {loading ? "—" : (tierStats[tier] ?? 0)}
+              {loading ? "-" : (tierStats[tier] ?? 0)}
             </div>
             <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              {TIER_LABELS[tier]}
+              {TL(tier)}
             </div>
           </div>
         ))}
@@ -426,7 +422,7 @@ export default function DashboardPage() {
           </div>
           <div>
             <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--text-primary)", lineHeight: 1.2 }}>
-              {loading ? "—" : formatAvax(verificationFee)}
+              {loading ? "-" : formatAvax(verificationFee)}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", marginTop: "0.2rem" }}>
               {t("statReadFee")}
@@ -439,7 +435,7 @@ export default function DashboardPage() {
           </div>
           <div>
             <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--text-primary)", lineHeight: 1.2 }}>
-              {loading ? "—" : formatAvax(totalFeesCollected)}
+              {loading ? "-" : formatAvax(totalFeesCollected)}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", marginTop: "0.2rem" }}>
               {t("statFeesCollected")}
@@ -510,7 +506,7 @@ export default function DashboardPage() {
                   <div style={{ display: "flex", justifyContent: "space-between", padding: "0.75rem 1rem", borderBottom: "1px solid var(--border)" }}>
                     <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)" }}>{t("tier")}</span>
                     <span style={{ fontSize: "0.875rem", fontWeight: 700, color: TIER_COLORS[lookupResult.tier] }}>
-                      {TIER_LABELS[lookupResult.tier] || `Tier ${lookupResult.tier}`}
+                      {TL(lookupResult.tier)}
                     </span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", padding: "0.75rem 1rem", borderBottom: "1px solid var(--border)" }}>
@@ -573,7 +569,7 @@ export default function DashboardPage() {
                   <div key={tier}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.3rem" }}>
                       <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
-                        <span style={{ color: TIER_COLORS[tier], fontWeight: 600 }}>Tier {tier}</span> — {TIER_LABELS[tier]}
+                        <span style={{ color: TIER_COLORS[tier], fontWeight: 600 }}>Tier {tier}</span>: {TL(tier)}
                       </span>
                       <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)" }}>{count} ({pct}%)</span>
                     </div>
@@ -785,7 +781,7 @@ export default function DashboardPage() {
                     </td>
                     <td style={{ padding: "0.75rem" }}>
                       <span style={{ fontWeight: 700, color: TIER_COLORS[ev.tier] }}>
-                        Tier {ev.tier} — {TIER_LABELS[ev.tier]}
+                        Tier {ev.tier}: {TL(ev.tier)}
                       </span>
                     </td>
                     <td style={{ padding: "0.75rem", color: "var(--text-secondary)" }}>
