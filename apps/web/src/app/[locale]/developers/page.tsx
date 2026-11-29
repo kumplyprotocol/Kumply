@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { CodeBlock } from "@/components/CodeBlock";
 import { PAYMASTER_CHECK_SOLIDITY } from "@/content/paymaster-check-snippet";
 
 const ATTESTATION_STORE_MAINNET = "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
@@ -66,17 +67,17 @@ export default function DevelopersPage() {
             </a>
           </div>
         </div>
-        <div className="code-block dev-code-block" style={{ marginBottom: '2rem' }}>
+        <CodeBlock as="div" className="code-block dev-code-block" style={{ marginBottom: '2rem' }}>
           pnpm add @kumply/sdk
-        </div>
+        </CodeBlock>
 
         <h3 style={{ marginBottom: '1rem', color: 'var(--text-primary)', fontSize: '1.05rem' }}>{t('step2')}</h3>
-        <div className="code-block dev-code-block">
+        <CodeBlock as="div" className="code-block dev-code-block">
           <span className="keyword">import</span> {'{'} <span className="function">KumplyClient</span> {'}'} <span className="keyword">from</span> <span className="string">&#39;@kumply/sdk&#39;</span>;<br/><br/>
 
           <span className="keyword">const</span> client = <span className="keyword">new</span> <span className="function">KumplyClient</span>({'{'}<br/>
-          &nbsp;&nbsp;network: <span className="string">&#39;mainnet&#39;</span>,<br/>
-          &nbsp;&nbsp;contractAddress: <span className="string">&#39;{ATTESTATION_STORE_MAINNET}&#39;</span><br/>
+          &nbsp;&nbsp;network: <span className="string">&#39;fuji&#39;</span>, <span className="comment">{"// mainnet has no attestations yet"}</span><br/>
+          &nbsp;&nbsp;contractAddress: <span className="string">&#39;{ATTESTATION_STORE}&#39;</span><br/>
           {'}'});<br/><br/>
 
           <span className="comment">{"// Verify a wallet address"}</span><br/>
@@ -88,13 +89,13 @@ export default function DevelopersPage() {
           <span className="keyword">if</span> (!result.verified) {'{'}<br/>
           &nbsp;&nbsp;<span className="comment">{"// Never issued, revoked, or expired: tier is 0"}</span><br/>
           {'}'} <span className="keyword">else if</span> (result.tier === <span className="number">5</span>) {'{'}<br/>
-          &nbsp;&nbsp;<span className="comment">{"// KYA verified agent — allow AI execution"}</span><br/>
+          &nbsp;&nbsp;<span className="comment">{"// KYA verified agent: allow AI execution"}</span><br/>
           {'}'} <span className="keyword">else if</span> (result.tier === <span className="number">4</span>) {'{'}<br/>
-          &nbsp;&nbsp;<span className="comment">{"// KYB verified institution — allow RWA access"}</span><br/>
-          {'}'} <span className="keyword">else if</span> (result.tier &gt;= <span className="number">2</span>) {'{'}<br/>
-          &nbsp;&nbsp;<span className="comment">{"// Standard KYC verified — allow trading"}</span><br/>
+          &nbsp;&nbsp;<span className="comment">{"// KYB verified business: allow RWA access"}</span><br/>
+          {'}'} <span className="keyword">else if</span> (result.tier === <span className="number">2</span> || result.tier === <span className="number">3</span>) {'{'}<br/>
+          &nbsp;&nbsp;<span className="comment">{"// person at level 2 or 3: allow trading"}</span><br/>
           {'}'}
-        </div>
+        </CodeBlock>
       </div>
 
       {/* CLI + MCP server (read-only wrappers over the SDK) */}
@@ -108,10 +109,10 @@ export default function DevelopersPage() {
             npmjs.com/package/@kumply/cli ↗
           </a>
         </div>
-        <div className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
+        <CodeBlock as="div" className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
 {`npx @kumply/cli verify 0x1F98431c8aD98523631AE4a59f267346ea31F984 --network fuji
 npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
-        </div>
+        </CodeBlock>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6, marginBottom: '2rem' }}>{t('cliNote')}</p>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -125,9 +126,9 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
             </a>
           </span>
         </div>
-        <div className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
+        <CodeBlock as="div" className="code-block dev-code-block" style={{ marginBottom: '0.75rem', whiteSpace: 'pre' }}>
 {`claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp`}
-        </div>
+        </CodeBlock>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6 }}>{t('mcpNote')}</p>
       </div>
 
@@ -159,7 +160,7 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
       <div className="glass-card" style={{ padding: '2.5rem', marginBottom: '1.5rem' }}>
         <h3 style={{ marginBottom: '0.5rem', color: 'var(--text-primary)', fontSize: '1.05rem' }}>{t('solidityTitle')}</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>{t('soliditySubtitle')}</p>
-        <div className="code-block dev-code-block">
+        <CodeBlock as="div" className="code-block dev-code-block">
           <span className="comment">{"// SPDX-License-Identifier: Apache-2.0"}</span><br/>
           <span className="keyword">pragma solidity</span> ^<span className="number">0.8</span>.<span className="number">28</span>;<br/><br/>
 
@@ -186,7 +187,7 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
           &nbsp;&nbsp;&nbsp;&nbsp;<span className="comment">{"// ... deposit logic"}</span><br/>
           &nbsp;&nbsp;{'}'}<br/>
           {'}'}
-        </div>
+        </CodeBlock>
       </div>
 
       {/* Smart accounts & paymasters (ERC-4337) */}
@@ -203,7 +204,7 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
         </div>
         <h4 style={{ color: 'var(--text-primary)', fontSize: '0.95rem', fontWeight: 600, margin: '2rem 0 0.4rem' }}>{t('pmSnippetTitle')}</h4>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', marginBottom: '1rem' }}>{t('pmSnippetNote')}</p>
-        <div className="code-block dev-code-block">{PAYMASTER_CHECK_SOLIDITY}</div>
+        <CodeBlock as="div" className="code-block dev-code-block">{PAYMASTER_CHECK_SOLIDITY}</CodeBlock>
       </div>
 
       {/* Resources */}
