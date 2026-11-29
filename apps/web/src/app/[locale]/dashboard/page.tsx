@@ -9,6 +9,7 @@ import { createPublicClient, http, parseAbiItem, isAddress } from "viem";
 import { avalancheFuji, avalanche } from "viem/chains";
 import { KumplyClient, ATTESTATION_STORE_ABI } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+import { Link } from "@/i18n/routing";
 
 // KUMPLY's public API (same URL /developers links to). Override for local development only.
 const KUMPLY_API_URL = (process.env.NEXT_PUBLIC_KUMPLY_API_URL || "https://kumply-api.fly.dev").replace(/\/$/, "");
@@ -453,7 +454,8 @@ export default function DashboardPage() {
             {t("lookupTitle")}
           </h2>
           <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginBottom: "1.25rem", lineHeight: 1.5 }}>
-            {t("lookupDesc")}
+            {t("lookupDesc")}{" "}
+            <Link href="/check" style={{ color: "var(--accent-light)" }}>{t("lookupFullCheck")} →</Link>
           </p>
 
           <div className="lookup-form">

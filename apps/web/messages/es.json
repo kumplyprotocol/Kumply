@@ -538,7 +538,8 @@
     "statTotalFuji": "Atestaciones demo (emitidas por KUMPLY)",
     "statReadFee": "Costo de lectura",
     "statFeesCollected": "Cobros de lectura recaudados",
-    "demoTag": "Demo"
+    "demoTag": "Demo",
+    "lookupFullCheck": "Abrir el revisor completo, con agentes ERC-8004"
   },
   "LinkWallet": {
     "title": "Enlazar Otra Wallet",
@@ -621,7 +622,8 @@
     "customDesc": "Ingresa cualquier dirección de wallet y selecciona el tier requerido. La verificación lee directamente del contrato KUMPLY en la red seleccionada.",
     "checkBtn": "Verificar",
     "solidityTitle": "Exige una verificación en tu contrato Solidity",
-    "solidityDesc": "Copia este patrón en tu contrato. Reemplaza los argumentos del constructor con las direcciones live de KUMPLY."
+    "solidityDesc": "Copia este patrón en tu contrato. Reemplaza los argumentos del constructor con las direcciones live de KUMPLY.",
+    "checkLink": "Revisa cualquier wallet o agente"
   },
   "Docs": {
     "title": "Documentación",
@@ -883,5 +885,43 @@
   "Code": {
     "copy": "Copiar",
     "copied": "Copiado"
+  },
+  "Check": {
+    "metaTitle": "Revisa una wallet o un agente",
+    "metaDescription": "Pega una dirección o el número de un agente ERC-8004 y ve si tiene una credencial válida de KUMPLY. Solo lectura, directo de la cadena.",
+    "title": "Revisa una wallet o un agente",
+    "subtitle": "Pega una dirección o el número de un agente ERC-8004. Verás si tiene una credencial válida de KUMPLY.",
+    "inputLabel": "Dirección o número de agente",
+    "placeholder": "0x... o agente #374",
+    "submit": "Revisar",
+    "checking": "Revisando...",
+    "invalid": "Escribe una dirección 0x (40 caracteres hexadecimales) o un número de agente.",
+    "network": "Red: {network}",
+    "networkFuji": "Fuji testnet",
+    "networkMainnet": "Mainnet C-Chain",
+    "networkHint": "Cámbiala con el selector Fuji / Mainnet del menú.",
+    "example": "Prueba el agente #374 en Fuji",
+    "demoTag": "Demo",
+    "demoNote": "Fuji testnet: las credenciales aquí son de demo, no una revisión real de identidad.",
+    "verifiedPerson": "Persona verificada, nivel {level}",
+    "verifiedBusiness": "Empresa verificada (KYB)",
+    "verifiedAgent": "Agente verificado (KYA)",
+    "notVerified": "Sin credencial válida de KUMPLY",
+    "notVerifiedNote": "Nunca emitida, vencida o revocada. El contrato no distingue entre estos casos.",
+    "mainnetEmpty": "Todavía no se ha emitido ninguna credencial en Mainnet. La emisión ahí empieza cuando Sumsub producción esté activo.",
+    "issued": "Emitida el {date}",
+    "expires": "Vence el {date}",
+    "addressLabel": "Dirección",
+    "agentTitle": "Agente #{id}",
+    "registryLabel": "Registro ERC-8004",
+    "ownerLabel": "Dueño",
+    "walletLabel": "Wallet del agente",
+    "noWallet": "El agente no tiene wallet registrada en ERC-8004",
+    "ownerOk": "El dueño tiene una credencial válida de KUMPLY.",
+    "ownerNo": "El dueño no tiene una credencial válida de KUMPLY.",
+    "agentNotFound": "El agente #{id} no está registrado en ERC-8004 en {network}.",
+    "readError": "No se pudo leer la cadena. Revisa tu conexión e intenta de nuevo.",
+    "viewSnowtrace": "Snowtrace",
+    "privacy": "La consulta corre en tu navegador contra el RPC público de Avalanche. Los servidores de KUMPLY no reciben ni guardan lo que revisas. Abrir un link /check compartido es una visita normal a la página para nuestro hosting."
   }
 }
