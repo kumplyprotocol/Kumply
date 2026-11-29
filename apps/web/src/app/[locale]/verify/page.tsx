@@ -7,6 +7,7 @@ import { useAppKit } from "@reown/appkit/react";
 import { useLocale, useTranslations } from "next-intl";
 import { KumplyClient } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+import { Link } from "@/i18n/routing";
 
 type VerifyStep = "connect" | "tierSelect" | "kyc" | "pending" | "done" | "error";
 
@@ -264,7 +265,10 @@ export default function VerifyPage() {
                   onChange={(e) => setConsentGiven(e.target.checked)}
                   style={{ marginTop: "0.2rem", flexShrink: 0 }}
                 />
-                <span>{t("consentLabel")}</span>
+                <span>
+                  {t("consentLabel")}{" "}
+                  <Link href="/legal/privacy" target="_blank" style={{ color: "var(--accent-light)", textDecoration: "underline" }}>{t("consentPrivacyLink")}</Link>
+                </span>
               </label>
               <button
                 className="btn btn-primary"
@@ -295,7 +299,7 @@ export default function VerifyPage() {
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem", padding: "0.5rem 0.85rem", background: "var(--accent-glow, rgba(220,38,38,0.08))", border: "1px solid rgba(220,38,38,0.25)", borderRadius: "var(--radius-md)" }}>
             <span style={{ fontSize: "0.75rem", color: "var(--accent-light)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.icon} Tier {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier} — {getTierName(TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier ?? 2)}
+              {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.icon} Tier {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier}: {getTierName(TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier ?? 2)}
             </span>
           </div>
 
@@ -350,7 +354,7 @@ export default function VerifyPage() {
 
           <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "1.75rem", maxWidth: "420px", margin: "0 auto 2rem", textAlign: "left" }}>
             {[
-              { label: t("tierLabel"), value: `Tier ${attestation.tier} — ${getTierName(attestation.tier)}`, accent: true },
+              { label: t("tierLabel"), value: `Tier ${attestation.tier}: ${getTierName(attestation.tier)}`, accent: true },
               { label: t("addressLabel"), value: `${address?.slice(0, 8)}…${address?.slice(-6)}`, mono: true },
               { label: t("expiresLabel"), value: new Date(attestation.expiry * 1000).toLocaleDateString() },
             ].map(({ label, value, accent, mono }, i, arr) => (

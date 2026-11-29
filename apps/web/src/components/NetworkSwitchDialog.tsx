@@ -50,7 +50,7 @@ export function NetworkSwitchDialog() {
 
   const cell = ([kind, text]: [CellKind, string]) => {
     if (kind === "yes") return <span className="nsd__yes" aria-label={t("available")}>✓</span>;
-    if (kind === "no") return <span className="nsd__no">{text || "—"}</span>;
+    if (kind === "no") return <span className="nsd__no">{text || "-"}</span>;
     return <span className="nsd__note">{text}</span>;
   };
 

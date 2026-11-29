@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 
 const ATTESTATION_STORE_MAINNET = "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
+const ATTESTATION_STORE_FUJI = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const COMPLIANCE_GATE_MAINNET = "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe";
 const ATTESTATION_STORE = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const COMPLIANCE_GATE = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
@@ -197,9 +198,10 @@ export default function DocsPage() {
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("quickstart.verifyTitle")}</h4>
               <code style={CODE_BLOCK}>{`import { KumplyClient } from "@kumply/sdk";
 
+// Mainnet has no attestations yet: try it on Fuji first.
 const client = new KumplyClient({
-  network: "mainnet",
-  contractAddress: "${ATTESTATION_STORE_MAINNET}",
+  network: "fuji",
+  contractAddress: "${ATTESTATION_STORE_FUJI}",
 });
 
 const { verified, tier, expiry } = await client.verify(
@@ -274,9 +276,10 @@ disableExpiredValidator(validationID)`}
             <SectionHead id="sdk" num="04" title={t("sdk.title")} subtitle={t("sdk.subtitle")} />
             <code style={CODE_BLOCK}>{`import { KumplyClient, ATTESTATION_STORE_ABI, TIER } from "@kumply/sdk";
 
+// Mainnet has no attestations yet: try it on Fuji first.
 const client = new KumplyClient({
-  network: "mainnet",
-  contractAddress: "${ATTESTATION_STORE_MAINNET}",
+  network: "fuji",
+  contractAddress: "${ATTESTATION_STORE_FUJI}",
 });
 
 // Read methods (free, no gas)
@@ -372,7 +375,7 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
             <AddressRow label="Subnet ID" value={L1_SUBNET_ID} href={`https://subnets-test.avax.network/subnets/${L1_SUBNET_ID}`} />
             <AddressRow label="Blockchain ID" value={L1_BLOCKCHAIN_ID} href={`https://subnets-test.avax.network/blockchain/${L1_BLOCKCHAIN_ID}`} />
             <AddressRow label="Chain ID" value="43210" />
-            <AddressRow label={t("l1.tokenLabel")} value="KMP — utility gas only · not listed · not for sale" />
+            <AddressRow label={t("l1.tokenLabel")} value="KMP: gas only, not listed, not for sale" />
             <div style={{ marginTop: "1rem" }}>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("l1.rolesTitle")}</h4>
               <ul style={{ margin: 0, paddingLeft: "1.1rem", color: "var(--text-secondary)", fontSize: "0.88rem", lineHeight: 1.7 }}>

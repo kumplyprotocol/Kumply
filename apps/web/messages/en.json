@@ -189,13 +189,13 @@
     "partner3Name": "KUMPLY Compliance L1",
     "partner3Desc": "Sovereign L1 with KYB-gated validators, not activated yet",
     "whyAvaxTitle": "Why We Build on the AVALANCHE® Network",
-    "whyAvaxSubtitle": "Sub-second finality, privacy tooling via eERC, and native cross-chain messaging, all in one ecosystem.",
+    "whyAvaxSubtitle": "Sub-second finality and native cross-chain messaging, in one ecosystem.",
     "whyF1Title": "Verification in Under 1 Second",
-    "whyF1Desc": "The AVALANCHE® network confirms transactions almost instantly via Snowman consensus. When a regulator or smart contract checks a credential, the answer comes back in less than a second.",
+    "whyF1Desc": "The AVALANCHE® network confirms transactions almost instantly via Snowman consensus. When an app or a smart contract reads a credential, the answer comes back in less than a second.",
     "whyF2Title": "Works with Any EVM App",
-    "whyF2Desc": "If your app runs on Ethereum, it runs on the AVALANCHE® network. Add KUMPLY compliance with just a few lines of code — no migration needed.",
+    "whyF2Desc": "If your app runs on Ethereum, it runs on the AVALANCHE® network. Add KUMPLY verification with a few lines of code, no migration needed.",
     "whyF3Title": "Costs Pennies, Not Dollars",
-    "whyF3Desc": "Issue thousands of compliance credentials for a fraction of what it costs on Ethereum. Perfect for companies verifying at scale.",
+    "whyF3Desc": "Issue credentials for a fraction of what it costs on Ethereum.",
     "whyF4Title": "Verify Once, Reuse It in Any App",
     "whyF4Desc": "Verify once, reuse it in any app on C-Chain. Reading it from other L1s (ICM) is on the roadmap.",
     "ctaTitle": "Require a verified person or company before your app acts.",
@@ -218,7 +218,8 @@
     "buildersErc8004Desc": "Check whether a verified person or company owns an agent registered under ERC-8004. SDK 1.6.0.",
     "partner3Badge": "Registered on Fuji, not activated",
     "partner1Badge": "Network",
-    "partner2Badge": "Identity provider"
+    "partner2Badge": "Identity provider",
+    "contractsFujiNote": "Full KYC, KYB and KYA demo flow"
   },
   "Tiers": {
     "title": "Verification Levels",
@@ -233,7 +234,7 @@
     "tier4Name": "Business",
     "tier4Desc": "Corporate verification (KYB). Validates company registration, directors, and beneficial owners for institutional use.",
     "tier5Name": "AI Agent",
-    "tier5Desc": "Verify the AI agents and autonomous software operating on behalf of your company, tied to a verified human or business owner. (KUMPLY's own term — not the DIF-governed KYA-OS standard.)",
+    "tier5Desc": "Verify the AI agents and autonomous software operating on behalf of your company, tied to a verified human or business owner. (KUMPLY's own term, not the DIF-governed KYA-OS standard.)",
     "mainnetTitle": "Mainnet C-Chain Beta",
     "mainnetSubtitle": "KUMPLY's contracts are on Avalanche Mainnet C-Chain in a read-only beta. Reading a credential is free. You pay once, when you get verified.",
     "mainnetStatus": "Verification Status",
@@ -276,7 +277,7 @@
     "connectBtn": "Connect Wallet",
     "walletLabel": "Your Wallet",
     "tierSelectTitle": "Choose Your Verification Level",
-    "tierSelectDesc": "Select the compliance level that fits your needs. Each tier unlocks different capabilities on-chain.",
+    "tierSelectDesc": "Choose the level the app asks you for. Each app decides which level it requires.",
     "tierSelectBtn": "Start Verification →",
     "tier1Name": "Basic",
     "tier1Desc": "Email & phone check. Lightweight access control for low-risk apps.",
@@ -285,14 +286,14 @@
     "tier3Name": "Enhanced",
     "tier3Desc": "Full KYC with proof of address. Meant for high-value operations.",
     "tier4Name": "Business",
-    "tier4Desc": "Corporate KYB — company registration, directors, and beneficial owners.",
+    "tier4Desc": "Corporate KYB: company registration, directors and beneficial owners.",
     "tier5Name": "AI Agent",
     "tier5Desc": "KYA for autonomous AI agents operating on behalf of a verified entity.",
     "launchBtn": "Start Verification →",
     "pendingTitle": "Creating Your Credential",
-    "pendingDesc": "Your identity has been verified. We’re now writing your credential to the AVALANCHE® blockchain. This usually takes 5–30 seconds.",
+    "pendingDesc": "Your test verification is done. We're now writing your demo credential to Fuji. This usually takes 5 to 30 seconds.",
     "doneTitle": "You’re Verified",
-    "doneDesc": "Your compliance credential is now live on the blockchain. Any app on the AVALANCHE® network can confirm it instantly.",
+    "doneDesc": "Your credential is now on-chain. Any app on the same network can read it.",
     "tierLabel": "Level",
     "addressLabel": "Wallet Address",
     "expiresLabel": "Valid Until",
@@ -302,16 +303,17 @@
     "pollError": "Your credential hasn’t appeared on-chain yet. This can take a minute or two. Refresh to check.",
     "verifyError": "Verification error",
     "launchError": "Could not start the verification process",
-    "testnetWarning": "Fuji Testnet only — not for production use",
+    "testnetWarning": "Fuji Testnet only: not for production use",
     "mainnetKycNotice": "No attestations are issued on mainnet yet. They start once production identity verification is active. Automated verification works on Fuji today.",
     "switchToFujiBtn": "Switch to Fuji Testnet",
     "consentLabel": "I agree that KUMPLY may process my identity document and biometric data (including liveness/facial data) via Sumsub, solely for verification purposes.",
     "kycExplainer": "Complete the identity verification below. Your documents and identity data are processed by Sumsub. KUMPLY keeps only your address, your level and the result, and publishes them on-chain.",
-    "connectedBadge": "Connected"
+    "connectedBadge": "Connected",
+    "consentPrivacyLink": "Read the privacy notice"
   },
   "Developers": {
     "title": "For Developers",
-    "subtitle": "Add compliance checks to your app in under 10 minutes with our TypeScript SDK.",
+    "subtitle": "Read a KUMPLY verification from your app with the TypeScript SDK.",
     "step1": "1. Install the SDK",
     "step2": "2. Check if a User is Verified",
     "toolsTitle": "No code: CLI and MCP server",
@@ -320,7 +322,7 @@
     "cliNote": "Check an address from the terminal. check sets the exit code, so it works as a gate in a script or a CI job. Default network is mainnet; use --network fuji for test attestations.",
     "mcpTitle": "@kumply/mcp",
     "mcpNote": "Lets Claude, Cursor or any MCP client look up an attestation and check it against a requirement (person level, business or agent). Same tier rules as the SDK.",
-    "step3": "3. Live Contracts — Mainnet & Fuji",
+    "step3": "3. Live Contracts: Mainnet & Fuji",
     "contractsTitle": "Contract Addresses",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
@@ -328,10 +330,10 @@
     "resourcesTitle": "Developer Resources",
     "npmTitle": "@kumply/sdk on npm",
     "npmDesc": "Install, versions and changelog",
-    "apiTitle": "REST API — kumply-api.fly.dev",
+    "apiTitle": "REST API: kumply-api.fly.dev",
     "apiDesc": "Live endpoint · attestation lookup · fee query",
     "solidityTitle": "Solidity Integration",
-    "soliditySubtitle": "Block unverified users at the smart contract level, with one line of code",
+    "soliditySubtitle": "Block unverified users at the smart contract level, with a verification in your contract",
     "paymasterTitle": "Smart Accounts and Paymasters (ERC-4337)",
     "paymasterSubtitle": "Gating gas sponsorship or smart-account actions on a KUMPLY attestation, from another contract.",
     "pmFreeTitle": "verify() is free by design",
@@ -359,7 +361,7 @@
     "rpcUrl": "RPC URL",
     "chainId": "Chain ID",
     "faucet": "Get Free Test AVAX®",
-    "faucetDesc": "You need test AVAX® tokens to interact with KUMPLY contracts on Fuji. It’s free — takes 10 seconds.",
+    "faucetDesc": "You need test AVAX® tokens to interact with KUMPLY contracts on Fuji. It’s free and takes 10 seconds.",
     "contractsTitle": "KUMPLY Contracts",
     "contractsSubtitle": "Live and ready for testing",
     "attestationStore": "AttestationStore",
@@ -423,15 +425,15 @@
   "DevelopersDocs": {
     "contracts": {
       "title": "Smart Contract Integration",
-      "subtitle": "Add compliance checks directly into your protocol — 3 lines of Solidity",
-      "p1": "Our AttestationStore contract is the central registry where all verified credentials live. It’s deployed on Avalanche Mainnet C-Chain and Fuji Testnet, ready for you to query. Think of it as a compliance database that lives on-chain.",
+      "subtitle": "Require a verification in your Solidity contract",
+      "p1": "Our AttestationStore contract is the central registry where all verified credentials live. It’s deployed on Avalanche Mainnet C-Chain and Fuji Testnet, ready for you to query. Think of it as a public registry of verifications.",
       "p2": "Want to block unverified users from depositing funds? Add a check: (bool ok, uint32 tier, , ) = kumply.verify(user); require(ok && tier >= 2 && tier <= 3);. Tiers 1-3 are a ladder for people, so this lets in Standard and Enhanced KYC; businesses (Tier 4) and agents (Tier 5) are separate categories and need their own checks.",
       "f1Title": "Copy, Paste, Done",
       "f1Desc": "Simple Solidity interfaces that drop right into your existing contracts. No architectural changes needed.",
       "f2Title": "Fast & Cheap Lookups",
-      "f2Desc": "Checking a user’s compliance status costs almost nothing in gas. It’s a simple storage read — no computation overhead.",
+      "f2Desc": "Checking whether a user is verified costs almost nothing in gas. It's a simple storage read, with no computation overhead.",
       "f3Title": "Tested & Auditable",
-      "f3Desc": "Full test coverage. Open-source contracts. Team-led security hardening now, formal third-party audit planned next."
+      "f3Desc": "Tests in CI. Open-source contracts. Team-led security hardening now, formal third-party audit planned next."
     },
     "api": {
       "title": "API",
@@ -505,15 +507,15 @@
     "ecosystem": "Ecosystem",
     "build": "Build",
     "legal": "Legal",
-    "trademark": "Trademark Notice: AVALANCHE® and AVAX® are registered trademarks of Ava Labs, Inc. KUMPLY is an independent project and is not endorsed by, sponsored by, or affiliated with Ava Labs, Inc. KUMPLY is designed to operate as software infrastructure, not as a financial institution, custodian, or money transmitter — a formal legal opinion is planned before any fee is activated on mainnet.",
+    "trademark": "Trademark Notice: AVALANCHE® and AVAX® are registered trademarks of Ava Labs, Inc. KUMPLY is an independent project and is not endorsed by, sponsored by, or affiliated with Ava Labs, Inc. KUMPLY is designed to operate as software infrastructure, not as a financial institution, custodian, or money transmitter. A formal legal opinion is planned before any fee is activated on mainnet.",
     "rights": "© 2026 KUMPLY Protocol. Open source under the Apache License 2.0."
   },
   "Dashboard": {
-    "title": "Compliance Dashboard",
-    "subtitle": "Real-time view of all attestations issued on the selected AVALANCHE® network — Mainnet C-Chain or Fuji Testnet. Query any wallet and inspect credential status.",
+    "title": "Verification dashboard",
+    "subtitle": "Real-time view of all attestations issued on the selected AVALANCHE® network, Mainnet C-Chain or Fuji Testnet. Query any wallet and inspect credential status.",
     "statTotal": "Attestations",
     "lookupTitle": "Verify Any Wallet",
-    "lookupDesc": "Enter any EVM address to check its current compliance tier, issuance date, and expiry.",
+    "lookupDesc": "Enter any EVM address to check its current tier, issuance date, and expiry.",
     "lookupBtn": "Check",
     "useMyWallet": "Use My Connected Wallet",
     "connectToLookup": "Connect Wallet to Lookup",
@@ -522,11 +524,11 @@
     "issuedAt": "Issued",
     "validUntil": "Valid Until",
     "tierDistTitle": "Tier Distribution",
-    "tierDistDesc": "Distribution of issued credentials by compliance tier (last 10,000 blocks).",
+    "tierDistDesc": "Distribution of issued credentials by tier (last 10,000 blocks).",
     "viewContract": "View Contract on Snowtrace",
     "refresh": "Refresh",
     "recentTitle": "Recent Attestations",
-    "recentDesc": "Last 50 attestations from on-chain events. Updates every 30 seconds.",
+    "recentDesc": "Last 50 attestations within the last 10,000 blocks. Updates every 30 seconds.",
     "loading": "Loading on-chain data…",
     "noEvents": "No attestation events found in the last 10,000 blocks.",
     "statTotalFuji": "Demo attestations (issued by KUMPLY)",
@@ -535,7 +537,7 @@
   },
   "LinkWallet": {
     "title": "Link Another Wallet",
-    "description": "Already verified on one wallet? Link a new address to the same identity so it can receive the same tier without redoing document KYC. Both wallets must sign to authorize the link — nobody else can link an address on your behalf.",
+    "description": "Already verified on one wallet? Link a new address to the same identity so it can receive the same tier without redoing document KYC. Both wallets must sign to authorize the link. Nobody else can link an address on your behalf.",
     "notDeployedYet": "Fuji only for now.",
     "connectFirst": "Connect Your Wallet",
     "startBtn": "Link Another Wallet",
@@ -587,7 +589,7 @@
     "whyTitle": "Why a Dedicated L1?",
     "whySubtitle": "The C-Chain works for today’s reads. Here is why we are building the Compliance L1 for institutional scale.",
     "why1Title": "Verified Validators Only",
-    "why1Desc": "Validators must hold a KUMPLY attestation (Tier 4 or higher today) to register. Compliance is designed into the validator set, not added as a policy on top.",
+    "why1Desc": "Validators must hold a KUMPLY attestation (Tier 4 or higher today) to register. Verification is designed into the validator set, not added as a policy on top.",
     "why2Title": "Low-cost reads",
     "why2Desc": "Designed for low-cost reads and predictable fees.",
     "why3Title": "Cross-L1 via Warp + ICM",
@@ -600,24 +602,25 @@
     "acpDesc": "KUMPLY L1 implements the latest Avalanche standards for sovereign L1s, dynamic validator management and Warp-based cross-chain messaging.",
     "status_planned": "Planned: no node and no KYB yet",
     "slotOpenRole": "Open slot, no partner yet",
-    "slotKumplyRole": "Treasury validator. No node yet, and KUMPLY is not incorporated yet"
+    "slotKumplyRole": "Treasury validator. No node yet, and KUMPLY is not incorporated yet",
+    "rpcPending": "Available after validator activation (ACP-77 conversion pending)"
   },
   "Demo": {
     "title": "See KUMPLY in Action",
-    "subtitle": "Select a real-world use case and run a live compliance check against the selected AVALANCHE® network — Mainnet or Fuji. No wallets required.",
+    "subtitle": "Select a use case and run a live check against the selected AVALANCHE® network, Mainnet or Fuji. No wallet required.",
     "gateTitle": "How ComplianceGate Works",
     "gateDesc": "Any protocol, RWA platform or AI marketplace can add one modifier to its Solidity contract that restricts access by verification level. The check is instant, free for reads, and read straight from the chain.",
     "useCaseTitle": "Choose a Use Case",
     "runDemoBtn": "Run Live Check →",
     "customTitle": "Check Any Address",
-    "customDesc": "Enter any wallet address and select the required compliance tier. The check reads directly from the KUMPLY contract on the selected network.",
+    "customDesc": "Enter any wallet address and select the required tier. The check reads directly from the KUMPLY contract on the selected network.",
     "checkBtn": "Check",
-    "solidityTitle": "Add Compliance in 3 Lines of Solidity",
+    "solidityTitle": "Require a verification in your Solidity contract",
     "solidityDesc": "Copy this pattern into your contract. Replace the constructor arguments with the live KUMPLY addresses."
   },
   "Docs": {
     "title": "Documentation",
-    "subtitle": "Everything you need to integrate KUMPLY — smart contracts, SDK, REST API, the Compliance L1, and the KYA Tier-5 primitive.",
+    "subtitle": "Everything you need to integrate KUMPLY: smart contracts, SDK, REST API, the Compliance L1, and the KYA Tier-5 primitive.",
     "badges": {
       "network": "Avalanche Fuji",
       "tests": "Tests passing in CI"
@@ -653,7 +656,7 @@
       },
       "cardC": {
         "label": "License",
-        "value": "Apache 2.0 — open source, patent grant included, no proprietary lock-in"
+        "value": "Apache 2.0: open source, patent grant included, no proprietary lock-in"
       }
     },
     "quickstart": {
@@ -697,13 +700,13 @@
       "subtitle": "Dedicated Avalanche L1 (Subnet-EVM), KYB-gated at the security layer, open to all 5 tiers as users.",
       "tokenLabel": "Token (KMP)",
       "rolesTitle": "Who can do what on the L1",
-      "role1": "Validators (block producers): Tier 4 (KYB) required — banks, enterprises, regulated entities.",
-      "role2": "Contract deployers: Tier 4 (KYB) required — accountable, audited code only.",
-      "role3": "Transactors (gas payers): any tier 0-5 — retail, institutional, and autonomous agents all welcome.",
-      "role4": "Attestation readers: open and free — verification is public infrastructure."
+      "role1": "Validators (block producers): once the L1 is activated, they will need Tier 4 (KYB).",
+      "role2": "Contract deployers: once the L1 is activated, they will need Tier 4 (KYB).",
+      "role3": "Transactors (gas payers): any tier 0-5. Retail, institutional and autonomous agents are all welcome.",
+      "role4": "Attestation readers: open and free. Verification is public infrastructure."
     },
     "kya": {
-      "title": "KYA — Know Your Agent (Tier 5)",
+      "title": "KYA: Know Your Agent (Tier 5)",
       "subtitle": "KUMPLY's primitive for autonomous AI agents. As agentic DeFi grows, protocols need a way to tell accountable, bounded agents from anonymous scripts. KUMPLY's approach: agent verification tied to a KYB-verified owner, inside the same attestation system as KYC and KYB. Today a Tier 5 attestation records the agent's tier and expiry; the fields below are planned.",
       "f1": {
         "label": "Model fingerprint",
@@ -723,14 +726,14 @@
       },
       "f5": {
         "label": "Liveness oracle",
-        "value": "Heartbeat from the agent’s runtime — proves it’s still operating and reachable."
+        "value": "Heartbeat from the agent’s runtime that proves it’s still operating and reachable."
       },
       "roadmapLabel": "Status",
       "roadmap": "Tier 5 already exists in AttestationStore.sol as a tier; the full AgentRegistry.sol with the 5 fields above is planned alongside the first agentic-DeFi pilot DApp, with no date committed yet.",
-      "standardNote": "Terminology note: \"KYA\" is KUMPLY's own tier name, unrelated to KYA-OS, the DIF-governed identity protocol for MCP agents (github.com/decentralized-identity/kya-os-mcp) — same acronym, different standard."
+      "standardNote": "Terminology note: \"KYA\" is KUMPLY's own tier name, unrelated to KYA-OS, the DIF-governed identity protocol for MCP agents (github.com/decentralized-identity/kya-os-mcp). Same acronym, different standard."
     },
     "tiers": {
-      "title": "5-Tier Compliance Spectrum",
+      "title": "5 verification levels",
       "subtitle": "Each tier maps to a real-world verification depth and unlocks different on-chain actions.",
       "tierOne": {
         "name": "Basic KYC",
@@ -763,19 +766,19 @@
     },
     "resources": {
       "title": "Resources",
-      "subtitle": "Everything else — repo, paper, explorers, standards, and contact.",
+      "subtitle": "Everything else: repo, paper, explorers, standards, and contact.",
       "github": "Source code, issues, CI status.",
       "litepaper": "Full product + technical brief (~3K words).",
       "snowtrace": "Verified contracts on Fuji.",
       "acp99": "Avalanche L1 ValidatorSetManager standard.",
-      "acp77": "Reinventing Subnets — continuous fee L1 validators.",
+      "acp77": "Reinventing Subnets: continuous fee L1 validators.",
       "contact": "Partnerships, integration support, press."
     }
   },
   "NetworkMode": {
     "available": "available",
     "dialogTitle": "Switch to Mainnet?",
-    "dialogDesc": "You're about to point the whole site at Avalanche Mainnet C-Chain. The non-custodial core is deployed and verified there and reads are free, but issuing new credentials isn't live yet — that depends on activating our identity provider's production tier. Fuji stays a full, no-cost sandbox you can switch back to anytime.",
+    "dialogDesc": "You're about to point the whole site at Avalanche Mainnet C-Chain. The non-custodial core is deployed and verified there and reads are free, but issuing new credentials isn't live yet: that depends on activating our identity provider's production tier. Fuji stays a full, no-cost sandbox you can switch back to anytime.",
     "colCapability": "Capability",
     "colFuji": "Fuji",
     "colMainnet": "Mainnet",
@@ -790,7 +793,7 @@
     "feeZero": "free",
     "feeBeta": "free · beta",
     "registered": "registered",
-    "sharedFeed": "The attestation explorer works on both networks — it reads whichever one is active, and every address and transaction hash resolves on that network's Snowtrace.",
+    "sharedFeed": "The attestation explorer works on both networks: it reads whichever one is active, and every address and transaction hash resolves on that network's Snowtrace.",
     "stayFuji": "Stay on Fuji",
     "goMainnet": "Switch to Mainnet"
   },
@@ -805,12 +808,12 @@
     "minRead": "{minutes} min read"
   },
   "Branding": {
-    "title": "KUMPLY — Brand Assets Pack",
+    "title": "KUMPLY: Brand Assets Pack",
     "subtitle": "Everything needed for social, the workshop, and sharing with Team1: vector (SVG) and PNG at maximum resolution. Drag the full ZIP into Drive or download individual assets.",
     "zipTitle": "Full pack (27 files)",
     "zipDesc": "SVG + PNG at every resolution, ready to upload as-is to the branding folder in Drive",
     "zipButton": "Download all (.zip)",
-    "sectionSvg": "Vector (SVG) — use whenever possible, scales without losing quality",
+    "sectionSvg": "Vector (SVG): use whenever possible, scales without losing quality",
     "sectionAvatar": "Social avatar (PNG, solid navy background)",
     "sectionTransparent": "Transparent icon (PNG)",
     "sectionFavicon": "Favicon / app icon (PNG, transparent background)",
@@ -868,6 +871,7 @@
     "cardBannerTitle": "Social banner 1200x630",
     "cardBannerSubtitle": "link preview (Twitter/LinkedIn/Slack)",
     "cardBadgePngTitle": "KYA badge 880px",
-    "cardBadgePngSubtitle": "product/dashboard use"
+    "cardBadgePngSubtitle": "product/dashboard use",
+    "badgeNote": "Do not use the KYA badge to claim that someone is verified without a current KUMPLY attestation."
   }
 }
