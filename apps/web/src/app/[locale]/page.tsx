@@ -387,7 +387,9 @@ export default async function Home() {
         /* Stats */
         .stats-grid { grid-template-columns: repeat(3, 1fr); }
         @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
-        .builders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+        .builders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        @media (max-width: 900px) { .builders-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .builders-grid { grid-template-columns: 1fr; } }
         .builder-card { padding: 1.5rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; }
         .builder-card:hover { border-color: var(--border-accent); }
         @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
