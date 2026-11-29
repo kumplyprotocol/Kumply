@@ -286,7 +286,7 @@ await client.isPersonAtLeast(address, TIER.STANDARD); // → boolean (person, ti
 await client.isBusiness(address);        // → boolean (exactly tier 4)
 await client.isAgent(address);           // → boolean (exactly tier 5)
 await client.getTotalAttestations();     // → number
-await client.getVerificationFee();       // → wei (current pay-per-use price)
+await client.getVerificationFee();       // → wei (read fee, 0: reading is free)
 
 // Network info
 client.network;                          // "fuji" | "mainnet"

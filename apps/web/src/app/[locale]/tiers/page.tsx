@@ -12,11 +12,11 @@ export default function TiersPage() {
       </div>
 
       <div className="tiers-grid">
-        <TierCard tier={1} name={t('tier1Name')} description={t('tier1Desc')} features={["Email Verification","Phone Number OTP","Basic AML Screening"]} ctaLabel={t('ctaLabel')} levelName="basic-kyc" />
-        <TierCard tier={2} name={t('tier2Name')} description={t('tier2Desc')} features={["Government ID Scan","Biometric Liveness Check","Global Sanctions Check"]} recommended ctaLabel={t('ctaLabel')} levelName="standard-kyc" />
-        <TierCard tier={3} name={t('tier3Name')} description={t('tier3Desc')} features={["Proof of Address","Source of Funds Check","Continuous Monitoring"]} ctaLabel={t('ctaLabel')} levelName="enhanced-kyc" />
-        <TierCard tier={4} name={t('tier4Name')} description={t('tier4Desc')} features={["Company Registry Check","UBO Disclosure","Director Verification"]} ctaLabel={t('ctaLabel')} levelName="business-kyb" />
-        <TierCard tier={5} name={t('tier5Name')} description={t('tier5Desc')} features={["Bot Registry Check","Developer Identity","Smart Contract Audit"]} ctaLabel={t('ctaLabel')} levelName="agent-kya" />
+        <TierCard tier={1} name={t('tier1Name')} description={t('tier1Desc')} features={t.raw('tier1Features') as string[]} ctaLabel={t('ctaLabel')} levelName="basic-kyc" />
+        <TierCard tier={2} name={t('tier2Name')} description={t('tier2Desc')} features={t.raw('tier2Features') as string[]} ctaLabel={t('ctaLabel')} levelName="standard-kyc" />
+        <TierCard tier={3} name={t('tier3Name')} description={t('tier3Desc')} features={t.raw('tier3Features') as string[]} ctaLabel={t('ctaLabel')} levelName="enhanced-kyc" />
+        <TierCard tier={4} name={t('tier4Name')} description={t('tier4Desc')} features={t.raw('tier4Features') as string[]} ctaLabel={t('ctaLabel')} levelName="business-kyb" />
+        <TierCard tier={5} name={t('tier5Name')} description={t('tier5Desc')} features={t.raw('tier5Features') as string[]} ctaLabel={t('ctaLabel')} levelName="agent-kya" />
       </div>
 
       {/* ── How tiers compare ── */}

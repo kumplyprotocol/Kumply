@@ -5,11 +5,11 @@ import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 
 // Founding validator slots (KYB-gated — each must hold a Tier 4 attestation)
 const FOUNDING_VALIDATORS = [
-  { name: "KUMPLY Protocol",       role: "Treasury validator · no node running yet",                     tier: 4, status: "committed", nodeId: "NodeID-EzGaipqomyK9UKx9DBHV6Ky3y68hoknrF" },
-  { name: "Institutional Slot 2",  role: "Digital bank · onboarding open",         tier: 4, status: "open"      },
-  { name: "Institutional Slot 3",  role: "Venture fund · onboarding open",         tier: 4, status: "open"      },
-  { name: "Institutional Slot 4",  role: "Regional consortium · onboarding open",  tier: 4, status: "open"      },
-  { name: "Institutional Slot 5",  role: "Banking partner · onboarding open",      tier: 4, status: "open"      },
+  { name: "KUMPLY Protocol",       roleKey: "slotKumplyRole", tier: 4, status: "planned", nodeId: "NodeID-EzGaipqomyK9UKx9DBHV6Ky3y68hoknrF" },
+  { name: "Institutional Slot 2",  roleKey: "slotOpenRole", tier: 4, status: "open" },
+  { name: "Institutional Slot 3",  roleKey: "slotOpenRole", tier: 4, status: "open" },
+  { name: "Institutional Slot 4",  roleKey: "slotOpenRole", tier: 4, status: "open" },
+  { name: "Institutional Slot 5",  roleKey: "slotOpenRole", tier: 4, status: "open" },
 ];
 
 const ACP_REFERENCES = [
@@ -192,7 +192,7 @@ export default function L1Page() {
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>{v.name}</div>
-                  <div style={{ color: 'var(--text-tertiary)', fontSize: '0.78rem' }}>{v.role}</div>
+                  <div style={{ color: 'var(--text-tertiary)', fontSize: '0.78rem' }}>{t(v.roleKey)}</div>
                   {v.nodeId && (
                     <div style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.75rem', marginTop: '0.2rem', wordBreak: 'break-all' }}>
                       {v.nodeId}
@@ -203,7 +203,7 @@ export default function L1Page() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
                 <span className="badge badge-info" style={{ fontSize: '0.7rem' }}>Tier {v.tier} · KYB</span>
                 <span
-                  className={`badge ${v.status === 'committed' ? 'badge-success' : 'badge-info'}`}
+                  className="badge badge-info"
                   style={{ fontSize: '0.7rem' }}
                 >
                   {t(`status_${v.status}`)}

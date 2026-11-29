@@ -14,10 +14,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   // Detect language based on kyc.title containing Spanish keywords
   const isEs = t('kyc.title').toLowerCase().includes('personas') || t('kyc.title').toLowerCase().includes('verificar');
   const labels: Record<string, string> = {
-    'kyc': isEs ? 'KYC — Personas' : 'KYC — People',
-    'kyb': isEs ? 'KYB — Empresas' : 'KYB — Businesses',
-    'kya': isEs ? 'KYA — Agentes IA' : 'KYA — AI Agents',
-    'cross-l1': isEs ? 'Cross-L1 — Multired' : 'Cross-L1 — Multi-network'
+    'kyc': isEs ? 'KYC: personas' : 'KYC: people',
+    'kyb': isEs ? 'KYB: empresas' : 'KYB: businesses',
+    'kya': isEs ? 'KYA: agentes de IA' : 'KYA: AI agents',
+    'cross-l1': isEs ? 'Cross-L1 (planeado)' : 'Cross-L1 (planned)'
   };
 
   return (

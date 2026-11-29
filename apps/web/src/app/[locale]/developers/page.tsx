@@ -181,8 +181,8 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
 
           &nbsp;&nbsp;<span className="keyword">function</span> <span className="function">deposit</span>(uint256 amount) <span className="keyword">external</span> {'{'}<br/>
           &nbsp;&nbsp;&nbsp;&nbsp;(bool verified, uint32 tier,,) = kumply.<span className="function">verify</span>(msg.sender);<br/>
-          &nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">require</span>(verified, <span className="string">&quot;KYC required&quot;</span>);<br/>
-          &nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">require</span>(tier &gt;= <span className="number">2</span>, <span className="string">&quot;Standard tier needed&quot;</span>);<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span className="comment">{"// people at level 2 or 3 only; 4 (business) and 5 (agent) are other categories"}</span><br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">require</span>(verified &amp;&amp; tier &gt;= <span className="number">2</span> &amp;&amp; tier &lt;= <span className="number">3</span>, <span className="string">&quot;person KYC required&quot;</span>);<br/>
           &nbsp;&nbsp;&nbsp;&nbsp;<span className="comment">{"// ... deposit logic"}</span><br/>
           &nbsp;&nbsp;{'}'}<br/>
           {'}'}

@@ -18,14 +18,14 @@ const content = {
       {
         category: "KYC",
         title: "Anti-Sybil filter for airdrops and rewards",
-        desc: "Limit a reward to one claim per verified person, so a single person can't split it across many wallets.",
-        helper: "isPersonAtLeast(address, TIER.BASIC)",
+        desc: "Limit a reward to one claim per verified person (ID and liveness check), counted by identity rather than by address, so a single person can't split it across many wallets.",
+        helper: "isPersonAtLeast(address, TIER.STANDARD) + membersOf",
       },
       {
         category: "KYC",
         title: "One-person-one-vote DAO voting",
-        desc: "Gate voting power on a minimum verified level, so one verified person can't split their voice into many addresses.",
-        helper: "isPersonAtLeast(address, TIER.BASIC)",
+        desc: "Gate voting on a verified person (ID and liveness check) and count votes by identity, so one person can't split their voice into many addresses.",
+        helper: "isPersonAtLeast(address, TIER.STANDARD) + membersOf",
       },
       {
         category: "ANY CATEGORY",
@@ -37,7 +37,7 @@ const content = {
       {
         category: "KYA",
         title: "Marketplace where only verified AI agents can list or bid",
-        desc: "Gate listing and bidding on isAgent(), with payments settled directly wallet to wallet.",
+        desc: "Gate listing and bidding on isAgent(), with payments settled directly wallet to wallet. If the marketplace connects buyers and sellers who pay in virtual assets, its operator may fall under the 'facilitation' rule (LFPIORPI, art. 24 Bis 4 of its rules) even without touching the funds. Check with a lawyer before launching.",
         helper: "isAgent(address)",
       },
       {
@@ -48,8 +48,8 @@ const content = {
       },
       {
         category: "KYB",
-        title: "B2B invoicing or payroll restricted to verified businesses",
-        desc: "Check isBusiness() on both sides of a transfer, so the counterparty is a verified company, not an anonymous wallet.",
+        title: "B2B payments between verified businesses",
+        desc: "Check isBusiness() on both sides of a transfer, so the counterparty is a verified company, not an anonymous wallet. A platform that builds or sends virtual-asset transfers for its clients may fall under Mexico's LFPIORPI art. 17 fr. XVI. Check with a lawyer before launching.",
         helper: "isBusiness(address)",
       },
       {
@@ -76,26 +76,26 @@ const content = {
       {
         category: "KYC",
         title: "Filtro anti-Sybil para airdrops y recompensas",
-        desc: "Limita una recompensa a un reclamo por persona verificada, para que una sola persona no pueda repartirla entre muchas wallets.",
-        helper: "isPersonAtLeast(address, TIER.BASIC)",
+        desc: "Limita una recompensa a un reclamo por persona verificada (identificación y prueba de vida), contando por identidad y no por dirección, para que una sola persona no pueda repartirla entre muchas wallets.",
+        helper: "isPersonAtLeast(address, TIER.STANDARD) + membersOf",
       },
       {
         category: "KYC",
         title: "Votación de una persona, un voto en una DAO",
-        desc: "Controla el poder de voto con un nivel mínimo verificado, para que una sola persona verificada no pueda dividir su voz en muchas direcciones.",
-        helper: "isPersonAtLeast(address, TIER.BASIC)",
+        desc: "Controla el voto con una persona verificada (identificación y prueba de vida) y cuenta los votos por identidad, para que una sola persona no pueda dividir su voz en muchas direcciones.",
+        helper: "isPersonAtLeast(address, TIER.STANDARD) + membersOf",
       },
       {
         category: "CUALQUIER CATEGORÍA",
         title: "Patrocinio de gas limitado a wallets verificadas",
-        desc: "La misma idea del piloto con 0xGasless: un paymaster solo patrocina gas para direcciones con una attestation válida, en la categoría o tier que la integración necesite.",
+        desc: "La misma idea del piloto con 0xGasless: un paymaster solo patrocina gas para direcciones con una atestación válida, en la categoría o tier que la integración necesite.",
         helper: "verify() / isPersonAtLeast / isBusiness / isAgent",
         ecosystemLink: true,
       },
       {
         category: "KYA",
         title: "Marketplace donde solo agentes de IA verificados pueden publicar u ofertar",
-        desc: "Controla publicar y ofertar con isAgent(), con pagos liquidados directamente de wallet a wallet.",
+        desc: "Controla publicar y ofertar con isAgent(), con pagos liquidados directamente de wallet a wallet. Si el marketplace conecta compradores y vendedores que pagan en activos virtuales, su operador puede caer en la 'facilitación' (LFPIORPI, art. 24 Bis 4 de sus reglas) aunque nunca toque los fondos. Revísalo con un abogado antes de lanzarlo.",
         helper: "isAgent(address)",
       },
       {
@@ -106,8 +106,8 @@ const content = {
       },
       {
         category: "KYB",
-        title: "Facturación o nómina B2B restringida a empresas verificadas",
-        desc: "Revisa isBusiness() en ambos lados de una transferencia, para que la contraparte sea una empresa verificada, no una wallet anónima.",
+        title: "Pagos B2B entre empresas verificadas",
+        desc: "Revisa isBusiness() en ambos lados de una transferencia, para que la contraparte sea una empresa verificada, no una wallet anónima. Una plataforma que arma o envía transferencias de activos virtuales por sus clientes puede caer en la fr. XVI del art. 17 de la LFPIORPI. Revísalo con un abogado antes de lanzarla.",
         helper: "isBusiness(address)",
       },
       {
@@ -119,7 +119,7 @@ const content = {
     ] as Idea[],
     ecosystemLinkText: "Revisa cómo funciona esto en la práctica en",
     statusTitle: "Dónde está esto hoy",
-    statusBody: "Todo lo anterior corre en la testnet Fuji de Avalanche. Las attestations usadas para pruebas son attestations de demo emitidas directamente por el equipo de KUMPLY, no una revisión real de KYC, KYB o KYA. Mainnet C-Chain se mantiene en cero attestations emitidas hasta que Sumsub producción esté activo.",
+    statusBody: "Todo lo anterior corre en la testnet Fuji de Avalanche. Las atestaciones usadas para pruebas son atestaciones de demo emitidas directamente por el equipo de KUMPLY, no una revisión real de KYC, KYB o KYA. Mainnet C-Chain se mantiene en cero atestaciones emitidas hasta que Sumsub producción esté activo.",
     legalNote: "Esto no es asesoría legal. Cada builder revisa las reglas de su jurisdicción.",
     linksHackathon: "Kit para hackathons",
     linksIntro: "Lee la guía completa de integración",

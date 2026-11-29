@@ -261,7 +261,7 @@ export default async function Home() {
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner1Name')}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner1Desc')}</p>
               <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-info">Network</span>
+                <span className="badge badge-info">{h('partner1Badge')}</span>
               </div>
             </div>
 
@@ -273,7 +273,7 @@ export default async function Home() {
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner2Name')}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner2Desc')}</p>
               <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-info">KYC Provider</span>
+                <span className="badge badge-info">{h('partner2Badge')}</span>
               </div>
             </div>
 
@@ -285,7 +285,7 @@ export default async function Home() {
               <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{h('partner3Name')}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{h('partner3Desc')}</p>
               <div style={{ marginTop: '1rem' }}>
-                <span className="badge badge-accent">Live on Fuji</span>
+                <span className="badge badge-accent">{h('partner3Badge')}</span>
               </div>
             </div>
           </div>

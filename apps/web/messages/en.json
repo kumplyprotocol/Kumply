@@ -37,7 +37,7 @@
     "contractsVerified": "Source Verified",
     "contractsMainnet": "Avalanche Mainnet C-Chain",
     "contractsFuji": "Avalanche Fuji Testnet",
-    "contractsBeta": "Read-only Beta · Fee $0",
+    "contractsBeta": "Read-only beta. Reading is free",
     "contractsViewSnowtrace": "View on Snowtrace ↗",
     "howItWorksTitle": "Three Steps. That’s It.",
     "howItWorksSubtitle": "From wallet to on-chain credential in three steps.",
@@ -85,35 +85,60 @@
     "buildersKitTitle": "Hackathon kit",
     "buildersKitDesc": "Everything a team needs to build on KUMPLY in a weekend, on Fuji.",
     "buildersErc8004Title": "ERC-8004 agents",
-    "buildersErc8004Desc": "Check whether a verified person or company owns an agent registered under ERC-8004. SDK 1.6.0."
+    "buildersErc8004Desc": "Check whether a verified person or company owns an agent registered under ERC-8004. SDK 1.6.0.",
+    "partner3Badge": "Registered on Fuji, not activated",
+    "partner1Badge": "Network",
+    "partner2Badge": "Identity provider"
   },
   "Tiers": {
     "title": "Verification Levels",
     "subtitle": "Choose the level of verification your app requires. People move up levels 1 to 3; businesses (KYB) and AI agents (KYA) are their own categories.",
-    "recommended": "Most Popular",
     "ctaLabel": "Get Started",
     "tier1Name": "Basic",
-    "tier1Desc": "Email and phone verification. Great for apps that need simple identity checks or automated access control.",
+    "tier1Desc": "Email and phone verification, for apps that need a simple check.",
     "tier2Name": "Standard",
-    "tier2Desc": "Government ID + liveness check. The go-to choice for trading platforms and enterprise apps.",
+    "tier2Desc": "Official ID and a liveness check.",
     "tier3Name": "Enhanced",
-    "tier3Desc": "Full KYC with proof of address and source of funds. Required for high-value transactions and regulated platforms.",
+    "tier3Desc": "Full KYC with proof of address and source of funds. Meant for high-value operations.",
     "tier4Name": "Business",
     "tier4Desc": "Corporate verification (KYB). Validates company registration, directors, and beneficial owners for institutional use.",
     "tier5Name": "AI Agent",
     "tier5Desc": "Verify the AI agents and autonomous software operating on behalf of your company, tied to a verified human or business owner. (KUMPLY's own term — not the DIF-governed KYA-OS standard.)",
     "mainnetTitle": "Mainnet C-Chain Beta",
-    "mainnetSubtitle": "KUMPLY is live on the Avalanche Mainnet C-Chain in read-only beta phase with 0 USD verification fee.",
+    "mainnetSubtitle": "KUMPLY's contracts are on Avalanche Mainnet C-Chain in a read-only beta. Reading a credential is free. You pay once, when you get verified.",
     "mainnetStatus": "Verification Status",
-    "mainnetStatusDesc": "Manual verification during the beta phase. For institutional integration or custom attestation issuance, contact our team.",
-    "mainnetFee": "Verification Fee",
-    "mainnetFeeDesc": "$0 USD (normal Avalanche C-Chain transaction fees apply)",
+    "mainnetStatusDesc": "No attestations are issued on mainnet yet. They start once production identity verification is active. Automated verification works on Fuji today.",
+    "mainnetFee": "Reading a credential",
+    "mainnetFeeDesc": "Free. You pay once, when you get verified; prices are not published yet. Normal C-Chain gas applies when a contract reads it inside a transaction.",
     "mainnetContracts": "Deployed Contracts (Mainnet)",
     "mainnetStore": "Attestation Store",
     "mainnetGate": "Compliance Gate",
     "ruleTitle": "How tiers compare",
     "ruleDesc": "Tiers 1 to 3 are a ladder for people: Standard (2) also covers Enhanced (3). Tier 4 (Business, KYB) and Tier 5 (AI Agent, KYA) are separate categories, not higher levels. A business is not a person with extra checks, and an agent is not a business. So a protocol should ask for \"a person at level 2 or higher\", \"a business\" or \"an agent\", never for \"tier 2 or higher\".",
-    "ruleGateNote": "The ComplianceGate contracts already deployed on Fuji and Mainnet C-Chain still use the old single ladder (tier >= 2). They are immutable; a category-aware gate is planned for mainnet hardening."
+    "ruleGateNote": "The ComplianceGate contracts already deployed on Fuji and Mainnet C-Chain still use the old single ladder (tier >= 2). They are immutable; a category-aware gate is planned for mainnet hardening.",
+    "tier1Features": [
+      "Email verification",
+      "Phone number (code)"
+    ],
+    "tier2Features": [
+      "Official ID",
+      "Liveness check",
+      "Sanctions screening (Sumsub, in production)"
+    ],
+    "tier3Features": [
+      "Proof of address",
+      "Source of funds"
+    ],
+    "tier4Features": [
+      "Company registry",
+      "Ultimate beneficial owners",
+      "Directors"
+    ],
+    "tier5Features": [
+      "Verified owner (KYC or KYB)",
+      "Linked agent wallet",
+      "ERC-8004 registry (optional)"
+    ]
   },
   "Verify": {
     "pageTitle": "Get Your Credential",
@@ -123,13 +148,12 @@
     "tierSelectTitle": "Choose Your Verification Level",
     "tierSelectDesc": "Select the compliance level that fits your needs. Each tier unlocks different capabilities on-chain.",
     "tierSelectBtn": "Start Verification →",
-    "recommended": "Most Popular",
     "tier1Name": "Basic",
     "tier1Desc": "Email & phone check. Lightweight access control for low-risk apps.",
     "tier2Name": "Standard",
-    "tier2Desc": "Government ID + liveness selfie. The go-to for enterprise and trading apps.",
+    "tier2Desc": "Official ID and a liveness check.",
     "tier3Name": "Enhanced",
-    "tier3Desc": "Full KYC with proof of address. Required for high-value or regulated platforms.",
+    "tier3Desc": "Full KYC with proof of address. Meant for high-value operations.",
     "tier4Name": "Business",
     "tier4Desc": "Corporate KYB — company registration, directors, and beneficial owners.",
     "tier5Name": "AI Agent",
@@ -149,10 +173,10 @@
     "verifyError": "Verification error",
     "launchError": "Could not start the verification process",
     "testnetWarning": "Fuji Testnet only — not for production use",
-    "mainnetKycNotice": "Automated KYC verification currently issues attestations on Fuji Testnet only. Mainnet attestations are issued manually during the beta. Switch to Fuji to complete an automated verification.",
+    "mainnetKycNotice": "No attestations are issued on mainnet yet. They start once production identity verification is active. Automated verification works on Fuji today.",
     "switchToFujiBtn": "Switch to Fuji Testnet",
     "consentLabel": "I agree that KUMPLY may process my identity document and biometric data (including liveness/facial data) via Sumsub, solely for verification purposes.",
-    "kycExplainer": "Complete the identity verification below. Your personal data is processed securely by Sumsub and never stored by KUMPLY.",
+    "kycExplainer": "Complete the identity verification below. Your documents and identity data are processed by Sumsub. KUMPLY keeps only your address, your level and the result, and publishes them on-chain.",
     "connectedBadge": "Connected"
   },
   "Developers": {
@@ -181,7 +205,7 @@
     "paymasterTitle": "Smart Accounts and Paymasters (ERC-4337)",
     "paymasterSubtitle": "Gating gas sponsorship or smart-account actions on a KUMPLY attestation, from another contract.",
     "pmFreeTitle": "verify() is free by design",
-    "pmFreeDesc": "verify() is a view function with no fee logic, and the deployed AttestationStore is not upgradeable, so it never charges a fee, whoever calls it and whether or not the caller is subscribed (callers only pay normal gas when calling it inside a transaction). The per-call fee (verificationFee, currently 0) and subscribedCallers only apply to checkCompliance() and to ComplianceGate.",
+    "pmFreeDesc": "verify() is a view function with no fee logic, and the deployed AttestationStore is not upgradeable, so it never charges a fee, whoever calls it (callers only pay normal gas when calling it inside a transaction). The contract also has a per-call fee for checkCompliance() and ComplianceGate (verificationFee). It is 0 and stays 0: reading is free, and you pay once, when you get verified.",
     "pmSemanticsTitle": "What verify() returns",
     "pmSemanticsDesc": "(verified, tier, timestamp, expiry). timestamp is the issuance time and expiry the expiration time, both in UNIX seconds. verified is false if the attestation expired, was revoked, or was never issued, and then every other field is 0, so you never compare expiry yourself. It keeps working while the contract is paused.",
     "pmAddressTitle": "Attest and check the smart account address",
@@ -217,53 +241,53 @@
   },
   "Solutions": {
     "kyc": {
-      "title": "KYC — Verify People",
+      "title": "KYC: verify people",
       "subtitle": "Identity verification that protects user privacy, so your app can require a verified person",
-      "p1": "Your users prove who they are without handing over sensitive documents to you. KUMPLY handles the verification through a certified provider (Sumsub), then writes an attestation on-chain: the wallet address, its tier and an expiry date. No personal data goes on-chain, and the attestation itself is public.",
+      "p1": "Your users prove who they are without handing over sensitive documents to you. In production, verification is done by Sumsub, an independent identity provider. On Fuji today, credentials are demo. KUMPLY then writes an attestation on-chain. No documents or identity data go on-chain: only the address, its level and its expiry, and that is public.",
       "p2": "The result? Your users are verified, and you never touch or store their documents. The attestation is bound to the wallet address and only KUMPLY's verifier can write or revoke it; it is not a token and cannot be transferred.",
       "f1Title": "You Never See the Data",
-      "f1Desc": "All personal documents are processed by our certified KYC partner. On-chain, KUMPLY only records the address, tier and expiry, not the documents or any personal data.",
-      "f2Title": "One Person, One Credential",
-      "f2Desc": "Each verified person gets exactly one credential. No duplicate accounts. No automated agents pretending to be people.",
-      "f3Title": "190+ Countries Supported",
-      "f3Desc": "Government IDs from virtually every country, with real-time selfie checks to prove the person is actually there."
+      "f1Desc": "Documents are processed by Sumsub, not by KUMPLY. On-chain, KUMPLY only records the address, its level and its expiry.",
+      "f2Title": "One person, one identity",
+      "f2Desc": "A verified person can link several wallets without repeating KYC. Production verification includes a liveness check.",
+      "f3Title": "Official IDs, per Sumsub",
+      "f3Desc": "With Sumsub in production: official IDs from over 190 countries, per Sumsub, with a liveness check."
     },
     "kyb": {
-      "title": "KYB — Verify Companies",
+      "title": "KYB: verify companies",
       "subtitle": "Corporate identity verification for institutional platforms and B2B onboarding",
-      "p1": "When your platform needs to onboard a company — not just a person — you need KYB. KUMPLY verifies the company’s legal registration, its directors, and its real owners (beneficial owners or UBOs). All automatically.",
-      "p2": "Once verified, the company receives an on-chain credential that works everywhere on the AVALANCHE® network. Other platforms can trust that company without making them repeat the process.",
+      "p1": "When your platform needs to onboard a company, not just a person, you need KYB. In production, Sumsub verifies the company registry, its directors and its ultimate beneficial owners. On Fuji today, credentials are demo.",
+      "p2": "Once verified, any app on C-Chain can read the credential without asking the company to repeat the process.",
       "f1Title": "Beneficial Owner Checks",
-      "f1Desc": "We go beyond the company name. We verify who actually owns and controls the business — down to the ultimate beneficial owners.",
+      "f1Desc": "In production, Sumsub verifies who owns and controls the business, down to the ultimate beneficial owners. It does not replace each platform's own obligations.",
       "f2Title": "Sanctions & Watchlist Screening",
-      "f2Desc": "Automated checks against OFAC, UN, EU sanctions lists, PEP databases, and adverse media — updated continuously.",
-      "f3Title": "Multi-Signature Wallet Support",
-      "f3Desc": "Link verified directors to corporate multi-sig wallets. Every signer is a known, verified entity."
+      "f2Desc": "In production, Sumsub screens sanctions and politically exposed person lists.",
+      "f3Title": "Multi-signature wallets",
+      "f3Desc": "On Fuji, a multi-signature wallet (ERC-1271, such as a Safe) can be linked to a verified identity. Planned: tie each signer of the wallet to a verified identity."
     },
     "kya": {
-      "title": "KYA — Verify AI Agents",
-      "subtitle": "Compliance credentials for autonomous AI agents, tied to a verified human or business owner",
-      "p1": "AI agents are already trading, lending and managing funds on-chain. Until now there was no simple way for an app to know whether a verified party stands behind an agent. KYA answers that with an on-chain Tier 5 attestation that any contract can read.",
-      "p2": "KUMPLY is designed to link every AI agent to its verified human developer or corporate owner. Protocols can then decide: do I let this agent interact with my contracts? Today a Tier 5 attestation records the agent's tier and expiry on-chain; the owner link is planned.",
-      "f1Title": "Every Agent Has an Owner",
-      "f1Desc": "Each AI agent is linked to a verified person or company. If something goes wrong, there’s always an accountable party.",
+      "title": "KYA: verify AI agents",
+      "subtitle": "Credentials for AI agents, tied to a verified owner",
+      "p1": "AI agents already pay and move funds on-chain. Until now there was no simple way for an app to know whether a verified party stands behind an agent. KYA answers that with an on-chain Tier 5 attestation that any contract can read.",
+      "p2": "Protocols can then decide whether to let an agent interact with their contracts. A Tier 5 attestation records the agent's level and expiry on-chain. SDK 1.6.0 already checks the owner via ERC-8004; KUMPLY's own owner registry is planned.",
+      "f1Title": "Behind the agent, a verified owner",
+      "f1Desc": "With ERC-8004 (SDK 1.6.0) you can check whether an agent's registered owner holds a KYC or KYB attestation on KUMPLY. Who answers for an agent is set by law and contracts, not by an attestation.",
       "f2Title": "Behavior-Based Credentials",
       "f2Desc": "Planned: agents earning reputation over time. Good track record, higher trust; suspicious activity, restricted access.",
       "f3Title": "Protect Your Protocol",
       "f3Desc": "Set rules: only allow verified agents on-chain. Block unregistered ones. Rate limits and other policies are up to your own contract.",
-      "standardNote": "Terminology note: \"KYA\" here is KUMPLY's own tier name, unrelated to KYA-OS, the DIF-governed identity protocol for MCP agents (github.com/decentralized-identity/kya-os-mcp) — same acronym, different standard."
+      "standardNote": "Terminology note: \"KYA\" here is KUMPLY's own tier name, unrelated to KYA-OS, the DIF-governed identity protocol for MCP agents (github.com/decentralized-identity/kya-os-mcp). Same acronym, different standard."
     },
     "cross-l1": {
-      "title": "Cross-Chain Verification",
-      "subtitle": "One credential, valid across every AVALANCHE® network",
+      "title": "Cross-L1 verification (planned)",
+      "subtitle": "Planned: read a C-Chain credential from another Avalanche L1",
       "p1": "Imagine your user verifies their identity on an AVALANCHE® L1. Now they want to use a different app on another AVALANCHE® L1. The plan is that they won't need to verify again: their credential would travel with them through Avalanche Interchain Messaging (ICM). Cross-L1 propagation is not shipped yet.",
-      "p2": "For developers, this means you can check compliance status on any AVALANCHE® L1 with a single function call. No third-party bridges. No external oracles. No waiting. It just works.",
+      "p2": "Planned: read a C-Chain credential from another Avalanche L1 with native ICM, without third-party bridges. Not implemented yet.",
       "f1Title": "No Third-Party Bridges",
-      "f1Desc": "Uses Avalanche Interchain Messaging (ICM) — the AVALANCHE® network’s native cross-chain protocol. No reliance on external bridges that add risk and complexity.",
-      "f2Title": "One Identity, Everywhere",
-      "f2Desc": "A single verified credential works across the entire AVALANCHE® ecosystem — C-Chain and custom AVALANCHE® L1s. No re-verification needed.",
-      "f3Title": "Instant Verification",
-      "f3Desc": "Check a user’s compliance status on another network in real-time. Sub-second response, built into the transaction flow."
+      "f1Desc": "Planned: use Avalanche Interchain Messaging (ICM), the network's native cross-chain protocol, instead of external bridges.",
+      "f2Title": "One identity, several L1s (planned)",
+      "f2Desc": "Planned: a credential verified on C-Chain readable from custom Avalanche L1s without verifying again.",
+      "f3Title": "Reading from another L1 (planned)",
+      "f3Desc": "Planned: check a verification from another network as part of a transaction. Today, reads work on C-Chain (Mainnet and Fuji)."
     }
   },
   "DevelopersDocs": {
@@ -280,16 +304,16 @@
       "f3Desc": "Full test coverage. Open-source contracts. Team-led security hardening now, formal third-party audit planned next."
     },
     "api": {
-      "title": "Cross-Chain API",
-      "subtitle": "Query compliance data across any AVALANCHE® network from your backend",
-      "p1": "Building on a custom AVALANCHE® L1? You can still check if a user is KUMPLY-verified on any other network. Our SDK handles all the cross-chain messaging for you.",
+      "title": "API",
+      "subtitle": "Query verifications from your backend",
+      "p1": "Query from your backend with the SDK, which reads Mainnet C-Chain and Fuji. Reading from other L1s is planned.",
       "p2": "Just call our SDK functions and get a clear answer: is this user verified, and at what level? When does it expire?",
       "f1Title": "TypeScript SDK",
       "f1Desc": "Works in Node.js and browser environments. Install with npm, import, and start querying in minutes.",
-      "f2Title": "Real-Time Events",
-      "f2Desc": "Subscribe to credential events — know instantly when a user gets verified, upgraded, or revoked.",
-      "f3Title": "No Trust Required",
-      "f3Desc": "Every response is cryptographically verified. You don’t need to trust our servers — you verify the proof yourself."
+      "f2Title": "Events",
+      "f2Desc": "The contracts emit events (issued, revoked) that you can listen to with viem.",
+      "f3Title": "Read straight from the chain",
+      "f3Desc": "It does not go through our servers. What you do trust is that KUMPLY's verifier issued the attestation correctly."
     }
   },
   "Legal": {
@@ -357,7 +381,7 @@
   "Dashboard": {
     "title": "Compliance Dashboard",
     "subtitle": "Real-time view of all attestations issued on the selected AVALANCHE® network — Mainnet C-Chain or Fuji Testnet. Query any wallet and inspect credential status.",
-    "statTotal": "Total Attestations",
+    "statTotal": "Attestations",
     "lookupTitle": "Verify Any Wallet",
     "lookupDesc": "Enter any EVM address to check its current compliance tier, issuance date, and expiry.",
     "lookupBtn": "Check",
@@ -374,12 +398,15 @@
     "recentTitle": "Recent Attestations",
     "recentDesc": "Last 50 attestations from on-chain events. Updates every 30 seconds.",
     "loading": "Loading on-chain data…",
-    "noEvents": "No attestation events found in the last 10,000 blocks."
+    "noEvents": "No attestation events found in the last 10,000 blocks.",
+    "statTotalFuji": "Demo attestations (issued by KUMPLY)",
+    "statReadFee": "Read fee",
+    "statFeesCollected": "Read fees collected"
   },
   "LinkWallet": {
     "title": "Link Another Wallet",
     "description": "Already verified on one wallet? Link a new address to the same identity so it can receive the same tier without redoing document KYC. Both wallets must sign to authorize the link — nobody else can link an address on your behalf.",
-    "notDeployedYet": "IdentityLinkRegistry has not been deployed yet — this feature is coming soon.",
+    "notDeployedYet": "Fuji only for now.",
     "connectFirst": "Connect Your Wallet",
     "startBtn": "Link Another Wallet",
     "oldAddressLabel": "Linking from",
@@ -418,13 +445,12 @@
     "endpoints": "Endpoints & Contracts",
     "explorer": "Block Explorer",
     "validatorSetMgr": "Validator Set Manager",
-    "enabled": "Enabled at genesis",
+    "enabled": "Enabled in genesis; the chain is not active",
     "plannedPhase2": "Planned · Phase 2",
     "architectureTitle": "Validator Architecture (ACP-77 + ACP-99)",
     "architectureDesc": "Validator registration flows through the KumplyValidatorSetManager contract, which requires a valid attestation of Tier 4 (KYB) or higher. A fix that restricts registration to exactly Tier 4 is already in the code and ships with the manager's redeploy before the L1 is activated. State changes propagate to the P-Chain via Avalanche Warp Messages.",
     "foundingValidators": "Founding Validators",
     "foundingValidatorsDesc": "Each validator must hold a valid attestation of Tier 4 or higher when registering. If it expires or is revoked, anyone can call disableExpiredValidator() to start its removal; removal is not automatic. A still-valid downgrade can only be removed by the admin until the fix ships with the redeploy.",
-    "status_committed": "Committed",
     "status_invited": "Invited",
     "status_negotiating": "In Talks",
     "status_open": "Open Slot",
@@ -432,8 +458,8 @@
     "whySubtitle": "The C-Chain works for today’s reads. Here is why we are building the Compliance L1 for institutional scale.",
     "why1Title": "Verified Validators Only",
     "why1Desc": "Validators must hold a KUMPLY attestation (Tier 4 or higher today) to register. Compliance is designed into the validator set, not added as a policy on top.",
-    "why2Title": "Sub-Cent Compliance Reads",
-    "why2Desc": "Predictable, near-zero fees for compliance lookups at institutional scale. No more gas spikes blocking enterprise integrations.",
+    "why2Title": "Low-cost reads",
+    "why2Desc": "Designed for low-cost reads and predictable fees.",
     "why3Title": "Cross-L1 via Warp + ICM",
     "why3Desc": "Planned: attestations propagated to other Avalanche L1s via Warp + ICM, with no bridges or third-party oracles. Not shipped yet.",
     "why4Title": "Permissionless Validator Purge",
@@ -441,13 +467,16 @@
     "artifactsTitle": "Deployment Artifacts",
     "artifactsDesc": "Deployment artifacts are committed and reviewed against Ava Labs' reference code (not a formal audit). Activation also needs validator nodes and the ACP-77 conversion.",
     "acpTitle": "Avalanche Community Proposals (ACPs)",
-    "acpDesc": "KUMPLY L1 implements the latest Avalanche standards for sovereign L1s, dynamic validator management and Warp-based cross-chain messaging."
+    "acpDesc": "KUMPLY L1 implements the latest Avalanche standards for sovereign L1s, dynamic validator management and Warp-based cross-chain messaging.",
+    "status_planned": "Planned: no node and no KYB yet",
+    "slotOpenRole": "Open slot, no partner yet",
+    "slotKumplyRole": "Treasury validator. No node yet, and KUMPLY is not incorporated yet"
   },
   "Demo": {
     "title": "See KUMPLY in Action",
     "subtitle": "Select a real-world use case and run a live compliance check against the selected AVALANCHE® network — Mainnet or Fuji. No wallets required.",
     "gateTitle": "How ComplianceGate Works",
-    "gateDesc": "Every DeFi protocol, RWA platform, or AI marketplace can add one modifier to their Solidity contract that gates access by KYC tier. The check is instant, gasless for reads, and fully on-chain — no APIs, no servers, no trust required.",
+    "gateDesc": "Any protocol, RWA platform or AI marketplace can add one modifier to its Solidity contract that restricts access by verification level. The check is instant, free for reads, and read straight from the chain.",
     "useCaseTitle": "Choose a Use Case",
     "runDemoBtn": "Run Live Check →",
     "customTitle": "Check Any Address",
@@ -486,7 +515,7 @@
       "subtitle": "Two-layer compliance primitive: on-chain attestations on C-Chain (live) + a dedicated KYB-gated Avalanche L1 (registered on Fuji, not yet activated). All five tiers (KYC, KYB, KYA) compose with any DApp via the ComplianceGate contract.",
       "cardA": {
         "label": "Stack",
-        "value": "Solidity 0.8.28 · viem · Next.js 16 · Subnet-EVM v0.8.0"
+        "value": "Solidity 0.8.28 · viem · Next.js 16 · Subnet-EVM v0.7.0"
       },
       "cardB": {
         "label": "Standards",
@@ -506,7 +535,7 @@
     },
     "contracts": {
       "title": "Smart Contracts",
-      "subtitle": "All KUMPLY contracts are deployed and verified on Avalanche Mainnet C-Chain and Fuji. Each is open-source, audited internally, and documented with NatSpec.",
+      "subtitle": "AttestationStore and ComplianceGate are on Mainnet C-Chain and Fuji; IdentityLinkRegistry and the ValidatorSetManager are on Fuji only. Each is open-source, internally reviewed, and documented with NatSpec.",
       "methodsLabel": "Key methods",
       "gateLadderNote": "Note: both deployed ComplianceGate contracts check tier >= requiredTier with requiredTier = 2, the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. They are immutable; a category-aware gate is planned for mainnet hardening. For new integrations, call verify() and compare by category (see the tier rule)."
     },
@@ -530,7 +559,7 @@
       "token": "Generate a Sumsub access token for the WebSDK. API-key protected.",
       "webhook": "Sumsub webhook receiver. HMAC-SHA256 verified, idempotent.",
       "attestation": "Look up the on-chain attestation for any address.",
-      "fee": "Current per-call pay-per-use fee in wei (AVAX).",
+      "fee": "Read fee of checkCompliance() in wei. It is 0: reading is free.",
       "note": "OpenAPI 3.0 spec:"
     },
     "l1": {
@@ -552,7 +581,7 @@
       },
       "f2": {
         "label": "Owner attestation",
-        "value": "EVM address of a Tier-4 (KYB) human or institution that takes legal responsibility."
+        "value": "EVM address of a Tier-4 (KYB) person or company who declares responsibility for the agent."
       },
       "f3": {
         "label": "Behavior bounds",
@@ -583,7 +612,7 @@
       },
       "tierThree": {
         "name": "Enhanced KYC",
-        "use": "Lending, derivatives, tokenized real-world assets."
+        "use": "Examples of what a protocol could require: lending, tokenized assets. A KYC level does not replace the authorizations each product needs."
       },
       "tierFour": {
         "name": "Business / KYB",
