@@ -396,14 +396,16 @@ export default function DashboardPage() {
 
       {/* ── Stats Row ── */}
       <div className="dashboard-stats-grid">
-        <div className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
-          <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent-light)", marginBottom: "0.25rem" }}>
+        <div className="glass-card" style={{ textAlign: "center", padding: "1.5rem", position: "relative" }}>
+          {network === "fuji" && <span className="badge badge-warning dash-demo-tag">{t("demoTag")}</span>}
+          <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent-light)", marginBottom: "0.25rem", fontVariantNumeric: "tabular-nums" }}>
             {loading ? "-" : (totalAttestations ?? "-")}
           </div>
           <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{t(network === "fuji" ? "statTotalFuji" : "statTotal")}</div>
         </div>
         {[2, 3, 4].map((tier) => (
-          <div key={tier} className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
+          <div key={tier} className="glass-card" style={{ textAlign: "center", padding: "1.5rem", position: "relative" }}>
+            {network === "fuji" && <span className="badge badge-warning dash-demo-tag">{t("demoTag")}</span>}
             <div style={{ fontSize: "2.5rem", fontWeight: 800, color: TIER_COLORS[tier], marginBottom: "0.25rem" }}>
               {loading ? "-" : (tierStats[tier] ?? 0)}
             </div>
@@ -820,6 +822,7 @@ export default function DashboardPage() {
           .dashboard-container { padding-top: 1.5rem; padding-bottom: 2.5rem; }
           .dashboard-title { font-size: 1.75rem; }
         }
+              .dash-demo-tag { position: absolute; top: 0.6rem; right: 0.6rem; font-size: 0.65rem; padding: 0.1rem 0.5rem; }
       ` }} />
     </div>
   );

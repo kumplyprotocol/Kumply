@@ -269,7 +269,11 @@
       "Verified owner (KYC or KYB)",
       "Linked agent wallet",
       "ERC-8004 registry (optional)"
-    ]
+    ],
+    "groupPeople": "People: a ladder from 1 to 3",
+    "groupPeopleDesc": "A higher level also meets a lower requirement: an app that asks for level 2 accepts level 3.",
+    "groupOther": "Companies and AI agents: separate categories",
+    "groupOtherDesc": "Tier 4 (business) and Tier 5 (agent) are not higher person levels. An app asks for them by name."
   },
   "Verify": {
     "pageTitle": "Get Your Credential",
@@ -533,7 +537,8 @@
     "noEvents": "No attestation events found in the last 10,000 blocks.",
     "statTotalFuji": "Demo attestations (issued by KUMPLY)",
     "statReadFee": "Read fee",
-    "statFeesCollected": "Read fees collected"
+    "statFeesCollected": "Read fees collected",
+    "demoTag": "Demo"
   },
   "LinkWallet": {
     "title": "Link Another Wallet",
@@ -773,7 +778,8 @@
       "acp99": "Avalanche L1 ValidatorSetManager standard.",
       "acp77": "Reinventing Subnets: continuous fee L1 validators.",
       "contact": "Partnerships, integration support, press."
-    }
+    },
+    "tocJump": "Jump to section"
   },
   "NetworkMode": {
     "available": "available",
@@ -873,5 +879,9 @@
     "cardBadgePngTitle": "KYA badge 880px",
     "cardBadgePngSubtitle": "product/dashboard use",
     "badgeNote": "Do not use the KYA badge to claim that someone is verified without a current KUMPLY attestation."
+  },
+  "Code": {
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

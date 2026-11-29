@@ -11,13 +11,30 @@ export default function TiersPage() {
         <p className="section-subtitle tiers-subtitle">{t('subtitle')}</p>
       </div>
 
-      <div className="tiers-grid">
-        <TierCard tier={1} name={t('tier1Name')} description={t('tier1Desc')} features={t.raw('tier1Features') as string[]} ctaLabel={t('ctaLabel')} levelName="basic-kyc" />
-        <TierCard tier={2} name={t('tier2Name')} description={t('tier2Desc')} features={t.raw('tier2Features') as string[]} ctaLabel={t('ctaLabel')} levelName="standard-kyc" />
-        <TierCard tier={3} name={t('tier3Name')} description={t('tier3Desc')} features={t.raw('tier3Features') as string[]} ctaLabel={t('ctaLabel')} levelName="enhanced-kyc" />
-        <TierCard tier={4} name={t('tier4Name')} description={t('tier4Desc')} features={t.raw('tier4Features') as string[]} ctaLabel={t('ctaLabel')} levelName="business-kyb" />
-        <TierCard tier={5} name={t('tier5Name')} description={t('tier5Desc')} features={t.raw('tier5Features') as string[]} ctaLabel={t('ctaLabel')} levelName="agent-kya" />
-      </div>
+      {/* Tiers 1-3 are a ladder for people (a higher level also meets the lower ones);
+          4 (business) and 5 (agent) are separate categories, not higher levels. */}
+      <section className="tiers-group" aria-labelledby="tiers-people">
+        <div className="tiers-group__head">
+          <h2 id="tiers-people" className="tiers-group__title">{t('groupPeople')}</h2>
+          <p className="tiers-group__desc">{t('groupPeopleDesc')}</p>
+        </div>
+        <ol className="tiers-ladder">
+          <li className="tiers-step tiers-step--1"><TierCard tier={1} name={t('tier1Name')} description={t('tier1Desc')} features={t.raw('tier1Features') as string[]} ctaLabel={t('ctaLabel')} levelName="basic-kyc" /></li>
+          <li className="tiers-step tiers-step--2"><TierCard tier={2} name={t('tier2Name')} description={t('tier2Desc')} features={t.raw('tier2Features') as string[]} ctaLabel={t('ctaLabel')} levelName="standard-kyc" /></li>
+          <li className="tiers-step tiers-step--3"><TierCard tier={3} name={t('tier3Name')} description={t('tier3Desc')} features={t.raw('tier3Features') as string[]} ctaLabel={t('ctaLabel')} levelName="enhanced-kyc" /></li>
+        </ol>
+      </section>
+
+      <section className="tiers-group" aria-labelledby="tiers-other">
+        <div className="tiers-group__head">
+          <h2 id="tiers-other" className="tiers-group__title">{t('groupOther')}</h2>
+          <p className="tiers-group__desc">{t('groupOtherDesc')}</p>
+        </div>
+        <div className="tiers-cats">
+          <TierCard tier={4} name={t('tier4Name')} description={t('tier4Desc')} features={t.raw('tier4Features') as string[]} ctaLabel={t('ctaLabel')} levelName="business-kyb" />
+          <TierCard tier={5} name={t('tier5Name')} description={t('tier5Desc')} features={t.raw('tier5Features') as string[]} ctaLabel={t('ctaLabel')} levelName="agent-kya" />
+        </div>
+      </section>
 
       {/* ── How tiers compare ── */}
       <div className="glass-card" style={{ padding: '2rem', margin: '0 0 2.5rem 0' }}>
@@ -77,9 +94,21 @@ export default function TiersPage() {
       <style dangerouslySetInnerHTML={{ __html: `
         .tiers-container { padding-top: 2rem; padding-bottom: 5rem; }
         .tiers-header { text-align: center; margin-bottom: 4rem; margin-top: 1.5rem; }
-        .tiers-title { font-size: 3rem; margin-bottom: 1rem; }
+        .tiers-title { margin-bottom: 1rem; }
         .tiers-subtitle { margin: 0 auto; max-width: 600px; }
-        .tiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .tiers-group { margin-bottom: 3.5rem; }
+        .tiers-group__head { margin-bottom: 1.5rem; max-width: 62ch; }
+        .tiers-group__title { font-size: 1.35rem; font-weight: 800; letter-spacing: var(--tracking-title); color: var(--text-primary); margin: 0 0 0.4rem; }
+        .tiers-group__desc { color: var(--text-secondary); margin: 0; line-height: 1.6; }
+        /* the people ladder: each level sits one step higher than the one before */
+        .tiers-ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; position: relative; }
+        .tiers-step { display: flex; }
+        .tiers-step > * { width: 100%; }
+        .tiers-step--1 { margin-top: 3rem; }
+        .tiers-step--2 { margin-top: 1.5rem; }
+        .tiers-ladder::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14px; height: 3px; border-radius: 3px;
+          background: linear-gradient(90deg, var(--border-hover), var(--accent)); opacity: 0.7; }
+        .tiers-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
         
         .mainnet-info { margin-top: 4rem; padding: 2.5rem; border-color: var(--border-accent); }
         .mainnet-info__header { margin-bottom: 2rem; }
@@ -98,15 +127,14 @@ export default function TiersPage() {
         @media (max-width: 768px) {
           .tiers-container { padding-top: 1rem; padding-bottom: 3rem; }
           .tiers-header { margin-bottom: 2.5rem; }
-          .tiers-title { font-size: 2.25rem; }
           
           .mainnet-info { padding: 1.5rem; margin-top: 3rem; }
+          .tiers-ladder, .tiers-cats { grid-template-columns: 1fr; }
+          .tiers-step--1, .tiers-step--2 { margin-top: 0; }
+          .tiers-ladder::after { display: none; }
           .mainnet-info__grid { grid-template-columns: 1fr; gap: 1.25rem; }
           .mainnet-info__title { font-size: 1.5rem; }
           .mainnet-info__contract-item { gap: 0.5rem; }
-        }
-        @media (max-width: 480px) {
-          .tiers-title { font-size: 1.8rem; }
         }
       ` }} />
     </div>

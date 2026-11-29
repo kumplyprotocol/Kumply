@@ -269,7 +269,11 @@
       "Dueño verificado (KYC o KYB)",
       "Wallet del agente ligada",
       "Registro ERC-8004 (opcional)"
-    ]
+    ],
+    "groupPeople": "Personas: una escalera del 1 al 3",
+    "groupPeopleDesc": "Un nivel más alto también cumple un requisito más bajo: una app que pide nivel 2 acepta nivel 3.",
+    "groupOther": "Empresas y agentes de IA: categorías aparte",
+    "groupOtherDesc": "El Tier 4 (empresa) y el Tier 5 (agente) no son niveles más altos de persona. Una app los pide por su nombre."
   },
   "Verify": {
     "pageTitle": "Obtén tu Credencial",
@@ -533,7 +537,8 @@
     "noEvents": "No se encontraron eventos de atestación en los últimos 10,000 bloques.",
     "statTotalFuji": "Atestaciones demo (emitidas por KUMPLY)",
     "statReadFee": "Costo de lectura",
-    "statFeesCollected": "Cobros de lectura recaudados"
+    "statFeesCollected": "Cobros de lectura recaudados",
+    "demoTag": "Demo"
   },
   "LinkWallet": {
     "title": "Enlazar Otra Wallet",
@@ -773,7 +778,8 @@
       "acp99": "Estándar ValidatorSetManager de Avalanche L1.",
       "acp77": "Reinventando Subnets: validadores L1 con fee continuo.",
       "contact": "Partnerships, soporte de integración, prensa."
-    }
+    },
+    "tocJump": "Ir a la sección"
   },
   "NetworkMode": {
     "available": "disponible",
@@ -873,5 +879,9 @@
     "cardBadgePngTitle": "Badge KYA 880px",
     "cardBadgePngSubtitle": "uso en producto/dashboard",
     "badgeNote": "No uses el badge de KYA para decir que alguien está verificado sin una atestación vigente en KUMPLY."
+  },
+  "Code": {
+    "copy": "Copiar",
+    "copied": "Copiado"
   }
 }

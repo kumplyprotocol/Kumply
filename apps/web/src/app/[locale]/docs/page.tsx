@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { CodeBlock } from "@/components/CodeBlock";
+import { DocsTocSelect } from "@/components/DocsTocSelect";
 
 const ATTESTATION_STORE_MAINNET = "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
 const ATTESTATION_STORE_FUJI = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
@@ -130,7 +132,8 @@ export default function DocsPage() {
             <h3 style={{ color: "var(--text-secondary)", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 0.75rem 0" }}>
               {t("toc.heading")}
             </h3>
-            <nav style={{ display: "flex", flexDirection: "column", gap: "0.1rem" }}>
+            <DocsTocSelect label={t("tocJump")} items={toc} />
+            <nav className="docs-toc-nav" style={{ display: "flex", flexDirection: "column", gap: "0.1rem" }}>
               {toc.map((it) => (
                 <a
                   key={it.id}
@@ -192,11 +195,11 @@ export default function DocsPage() {
             <SectionHead id="quickstart" num="02" title={t("quickstart.title")} subtitle={t("quickstart.subtitle")} />
             <div style={{ marginBottom: "1rem" }}>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("quickstart.installTitle")}</h4>
-              <code style={CODE_BLOCK}>pnpm add @kumply/sdk viem</code>
+              <CodeBlock style={CODE_BLOCK}>pnpm add @kumply/sdk viem</CodeBlock>
             </div>
             <div style={{ marginBottom: "1rem" }}>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("quickstart.verifyTitle")}</h4>
-              <code style={CODE_BLOCK}>{`import { KumplyClient } from "@kumply/sdk";
+              <CodeBlock style={CODE_BLOCK}>{`import { KumplyClient } from "@kumply/sdk";
 
 // Mainnet has no attestations yet: try it on Fuji first.
 const client = new KumplyClient({
@@ -211,11 +214,11 @@ const { verified, tier, expiry } = await client.verify(
 // Tiers 1-3: people (a ladder). 4: business (KYB). 5: agent (KYA).
 if (verified && tier === 4) {
   // the counterparty is a KYB-verified business: proceed
-}`}</code>
+}`}</CodeBlock>
             </div>
             <div>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("quickstart.gateTitle")}</h4>
-              <code style={CODE_BLOCK}>{`// Solidity: gate your own functions with verify()
+              <CodeBlock style={CODE_BLOCK}>{`// Solidity: gate your own functions with verify()
 interface IAttestationStore {
   function verify(address) external view
     returns (bool, uint32, uint64, uint64);
@@ -231,7 +234,7 @@ contract MyDApp {
     require(ok && tier >= 2 && tier <= 3, "person KYC required");
     // your logic
   }
-}`}</code>
+}`}</CodeBlock>
             </div>
           </section>
 
@@ -274,7 +277,7 @@ disableExpiredValidator(validationID)`}
           {/* 04 SDK */}
           <section className="glass-card" style={SECTION_PADDING}>
             <SectionHead id="sdk" num="04" title={t("sdk.title")} subtitle={t("sdk.subtitle")} />
-            <code style={CODE_BLOCK}>{`import { KumplyClient, ATTESTATION_STORE_ABI, TIER } from "@kumply/sdk";
+            <CodeBlock style={CODE_BLOCK}>{`import { KumplyClient, ATTESTATION_STORE_ABI, TIER } from "@kumply/sdk";
 
 // Mainnet has no attestations yet: try it on Fuji first.
 const client = new KumplyClient({
@@ -294,7 +297,7 @@ await client.getVerificationFee();       // → wei (read fee, 0: reading is fre
 // Network info
 client.network;                          // "fuji" | "mainnet"
 client.chainId;                          // 43113 | 43114
-client.publicClient;                     // viem PublicClient (advanced use)`}</code>
+client.publicClient;                     // viem PublicClient (advanced use)`}</CodeBlock>
             <p style={{ margin: "1rem 0 0 0", fontSize: "0.82rem", color: "var(--text-secondary)" }}>
               {t("sdk.note")}
             </p>
@@ -305,7 +308,7 @@ client.publicClient;                     // viem PublicClient (advanced use)`}</
             <SectionHead id="tools" num="05" title={t("tools.title")} subtitle={t("tools.subtitle")} />
             <div style={{ marginBottom: "1rem" }}>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("tools.cliTitle")}</h4>
-              <code style={CODE_BLOCK}>{`npm install -g @kumply/cli
+              <CodeBlock style={CODE_BLOCK}>{`npm install -g @kumply/cli
 
 kumply verify <address> --network fuji
 kumply check <address> --person 2     # person at level 2 or 3
@@ -313,11 +316,11 @@ kumply check <address> --business     # exactly tier 4
 kumply check <address> --agent        # exactly tier 5
 kumply stats | tiers | deployments
 
-# exit code: 0 meets, 1 does not, 2 error. --json for machine output.`}</code>
+# exit code: 0 meets, 1 does not, 2 error. --json for machine output.`}</CodeBlock>
             </div>
             <div style={{ marginBottom: "1rem" }}>
               <h4 style={{ fontSize: "0.92rem", margin: "0 0 0.5rem 0", color: "var(--text-primary)" }}>{t("tools.mcpTitle")}</h4>
-              <code style={CODE_BLOCK}>{`# Claude Code
+              <CodeBlock style={CODE_BLOCK}>{`# Claude Code
 claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
 
 # Claude Desktop, Cursor and other mcpServers configs
@@ -326,7 +329,7 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
     "env": { "KUMPLY_NETWORK": "mainnet" } } } }
 
 # tools: verify_address, check_requirement, network_stats,
-#        list_tiers, get_deployments`}</code>
+#        list_tiers, get_deployments`}</CodeBlock>
             </div>
             <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--text-secondary)" }}>{t("tools.note")}</p>
             <p style={{ margin: "0.75rem 0 0 0", fontSize: "0.82rem" }}>
@@ -528,17 +531,13 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
           .docs-toc {
             position: static;
           }
-          .docs-toc-inner nav {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.25rem !important;
-          }
+          .docs-toc-nav { display: none !important; }
+          .docs-toc .docs-toc-select { display: flex; }
         }
-        @media (max-width: 500px) {
-          .docs-toc-inner nav {
-            grid-template-columns: minmax(0, 1fr) !important;
-          }
-        }
+        .docs-toc-select { display: none; flex-direction: column; gap: 0.35rem; }
+        .docs-toc-select__label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
+        .docs-toc-select select { font: inherit; font-size: 0.95rem; padding: 0.65rem 0.75rem; border-radius: var(--radius-sm);
+          border: 1px solid var(--border-hover); background: var(--bg-secondary); color: var(--text-primary); width: 100%; }
       `}} />
     </div>
   );
