@@ -66,9 +66,9 @@ export default function L1Page() {
     <div className="container l1-container">
       {/* ── Header ──────────────────────────────────────────────── */}
       <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '999px', marginBottom: '1.25rem' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 10px #fbbf24' }}></span>
-          <span style={{ color: '#fbbf24', fontSize: '0.78rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('badge')}</span>
+        <div className="l1-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '999px', marginBottom: '1.25rem' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 10px #fbbf24', flexShrink: 0 }}></span>
+          <span className="l1-badge__text" style={{ color: '#fbbf24', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('badge')}</span>
         </div>
         <h1 className="section-title">{t('title')}</h1>
         <p className="section-subtitle" style={{ margin: '0 auto', maxWidth: '720px' }}>{t('subtitle')}</p>
@@ -77,7 +77,7 @@ export default function L1Page() {
       {/* ── Status banner ──────────────────────────────────────── */}
       <div className="glass-card" style={{ padding: '1.5rem 2rem', marginBottom: '2rem', borderLeft: '4px solid #fbbf24' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '280px' }}>
+          <div style={{ flex: 1, minWidth: 'min(280px, 100%)' }}>
             <p style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.3rem' }}>{t('statusTitle')}</p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5 }}>{t('statusDesc')}</p>
           </div>
@@ -281,6 +281,12 @@ export default function L1Page() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .l1-container { padding-top: 2rem; padding-bottom: 5rem; }
+        .l1-badge { max-width: 100%; }
+        .l1-badge__text { font-size: 0.78rem; min-width: 0; overflow-wrap: anywhere; }
+        @media (max-width: 400px) {
+          .l1-badge { border-radius: 14px; padding: 0.4rem 0.75rem; }
+          .l1-badge__text { font-size: 0.68rem; letter-spacing: 0.03em; }
+        }
         .l1-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
         .l1-code-diagram { font-family: monospace; line-height: 1.7; overflow-x: auto; white-space: pre; }
         .l1-grid-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useTransition } from "react";
+import { useState, useEffect, useCallback, useRef, useTransition } from "react";
 import { usePathname, useRouter, Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { useAccount, useDisconnect } from "wagmi";
@@ -90,6 +90,25 @@ export function Navbar() {
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
+  }, [mobileMenuOpen]);
+
+  // Move focus into the panel when it opens and back to the button when it closes,
+  // so keyboard and screen-reader users never land on links they can't see.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    let frame = 0;
+    if (mobileMenuOpen) {
+      // Wait one frame: the panel only becomes focusable after it stops being inert/hidden.
+      frame = requestAnimationFrame(() => {
+        panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+      });
+    } else if (wasOpen.current) {
+      hamburgerRef.current?.focus();
+    }
+    wasOpen.current = mobileMenuOpen;
+    return () => cancelAnimationFrame(frame);
   }, [mobileMenuOpen]);
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
@@ -232,8 +251,10 @@ export function Navbar() {
 
             {/* MOBILE HAMBURGER */}
             <button
+              ref={hamburgerRef}
               className="navbar__hamburger"
               onClick={toggleMenu}
+              aria-controls="navbar-mobile-panel"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               style={{ display: 'flex' }}
@@ -255,10 +276,14 @@ export function Navbar() {
 
       {/* MOBILE SLIDE-OUT MENU */}
       <div
+        id="navbar-mobile-panel"
+        ref={panelRef}
         className={`navbar__mobile ${mobileMenuOpen ? 'navbar__mobile--open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
+        aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
       >
         <div className="navbar__mobile-inner">
           <div className="navbar__mobile-links">

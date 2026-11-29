@@ -74,7 +74,7 @@ export default async function BlogIndexPage() {
 
         .blog-list {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
           gap: 1.5rem;
           max-width: 1000px;
           margin: 0 auto;
@@ -82,6 +82,7 @@ export default async function BlogIndexPage() {
         .blog-card {
           display: flex; flex-direction: column; gap: 0.85rem;
           text-decoration: none; color: inherit; padding: 1.75rem;
+          min-width: 0; overflow-wrap: anywhere;
         }
         .blog-card__meta {
           display: flex; align-items: center; gap: 0.5rem;

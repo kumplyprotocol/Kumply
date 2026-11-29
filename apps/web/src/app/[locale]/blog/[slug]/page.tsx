@@ -157,6 +157,7 @@ export default async function BlogPostPage({
 
         .blog-post__body {
           font-size: 1.08rem; line-height: 1.75; color: var(--text-secondary);
+          min-width: 0; overflow-wrap: anywhere;
         }
         .blog-post__body p { margin: 0 0 1.4rem; }
         .blog-post__body h2 {
