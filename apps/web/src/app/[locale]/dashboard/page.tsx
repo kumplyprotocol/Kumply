@@ -38,9 +38,9 @@ type LinkWalletStep =
 const TIER_COLORS: Record<number, string> = {
   1: "var(--text-secondary)",
   2: "var(--info)",
-  3: "var(--accent)",
-  4: "#a855f7",
-  5: "var(--success)",
+  3: "var(--accent-light)",
+  4: "var(--kya)",
+  5: "var(--success-text)",
 };
 
 const TIER_LABELS: Record<number, string> = {
@@ -401,7 +401,7 @@ export default function DashboardPage() {
       {/* ── Stats Row ── */}
       <div className="dashboard-stats-grid">
         <div className="glass-card" style={{ textAlign: "center", padding: "1.5rem" }}>
-          <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent)", marginBottom: "0.25rem" }}>
+          <div style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--accent-light)", marginBottom: "0.25rem" }}>
             {loading ? "—" : (totalAttestations ?? "—")}
           </div>
           <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{t(network === "fuji" ? "statTotalFuji" : "statTotal")}</div>
@@ -500,7 +500,7 @@ export default function DashboardPage() {
                 {lookupResult.verified && !isExpired(lookupResult.expiry) ? (
                   <span className="badge badge-success">✓ Verified</span>
                 ) : isExpired(lookupResult.expiry) ? (
-                  <span className="badge" style={{ background: "var(--warning-bg)", color: "var(--warning)", border: "1px solid rgba(245,158,11,0.3)" }}>Expired</span>
+                  <span className="badge" style={{ background: "var(--warning-bg)", color: "var(--warning-text)", border: "1px solid rgba(245,158,11,0.3)" }}>Expired</span>
                 ) : (
                   <span className="badge" style={{ background: "var(--bg-card)", color: "var(--text-tertiary)", border: "1px solid var(--border)" }}>Not Verified</span>
                 )}
@@ -707,7 +707,7 @@ export default function DashboardPage() {
 
               {linkStep === "done" && (
                 <div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--success)", fontWeight: 700, marginBottom: "0.75rem" }}>
+                  <p style={{ fontSize: "0.85rem", color: "var(--success-text)", fontWeight: 700, marginBottom: "0.75rem" }}>
                     ✓ {tLink("doneMessage")}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", marginBottom: "1rem" }}>

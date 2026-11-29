@@ -23,7 +23,7 @@ function StatBlock({ label, value, accent }: { label: string; value: string; acc
   return (
     <div style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
       <div style={{ color: 'var(--text-tertiary)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.4rem' }}>{label}</div>
-      <div style={{ color: accent ? 'var(--accent)' : 'var(--text-primary)', fontFamily: 'monospace', fontSize: '1rem', fontWeight: 600, wordBreak: 'break-all' }}>{value}</div>
+      <div style={{ color: accent ? 'var(--accent-light)' : 'var(--text-primary)', fontFamily: 'monospace', fontSize: '1rem', fontWeight: 600, wordBreak: 'break-all' }}>{value}</div>
     </div>
   );
 }
@@ -33,7 +33,7 @@ function Row({ label, value, mono = true, href }: { label: string; value: string
     <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.85rem 0', borderBottom: '1px solid var(--border)', gap: '1rem' }}>
       <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flexShrink: 0 }}>{label}</span>
       {href ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-word', overflowWrap: 'anywhere', textAlign: 'right', textDecoration: 'underline' }}>
+        <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-word', overflowWrap: 'anywhere', textAlign: 'right', textDecoration: 'underline' }}>
           {value} ↗
         </a>
       ) : mono ? (
@@ -66,16 +66,16 @@ export default function L1Page() {
     <div className="container l1-container">
       {/* ── Header ──────────────────────────────────────────────── */}
       <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <div className="l1-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.35)', borderRadius: '999px', marginBottom: '1.25rem' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#fbbf24', boxShadow: '0 0 10px #fbbf24', flexShrink: 0 }}></span>
-          <span className="l1-badge__text" style={{ color: '#fbbf24', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('badge')}</span>
+        <div className="l1-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', background: 'var(--warning-bg)', border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)', borderRadius: '999px', marginBottom: '1.25rem' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--warning)', boxShadow: '0 0 10px var(--warning)', flexShrink: 0 }}></span>
+          <span className="l1-badge__text" style={{ color: 'var(--warning-text)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('badge')}</span>
         </div>
         <h1 className="section-title">{t('title')}</h1>
         <p className="section-subtitle" style={{ margin: '0 auto', maxWidth: '720px' }}>{t('subtitle')}</p>
       </div>
 
       {/* ── Status banner ──────────────────────────────────────── */}
-      <div className="glass-card" style={{ padding: '1.5rem 2rem', marginBottom: '2rem', borderLeft: '4px solid #fbbf24' }}>
+      <div className="glass-card" style={{ padding: '1.5rem 2rem', marginBottom: '2rem', borderLeft: '4px solid var(--warning)' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: 'min(280px, 100%)' }}>
             <p style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.3rem' }}>{t('statusTitle')}</p>
@@ -115,15 +115,15 @@ export default function L1Page() {
             <Row label="RPC" value={L1_RPC_URL} mono={false} />
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.85rem 0', borderBottom: '1px solid var(--border)', gap: '1rem' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flexShrink: 0 }}>{t('explorer')}</span>
-              <a href={L1_EXPLORER} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>Avascan Testnet ↗</a>
+              <a href={L1_EXPLORER} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>Avascan Testnet ↗</a>
             </li>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.85rem 0', borderBottom: '1px solid var(--border)', gap: '1rem' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flexShrink: 0 }}>AttestationStore</span>
-              <a href={`${snowtraceBase}/${contractAddress}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>{contractAddress} ↗</a>
+              <a href={`${snowtraceBase}/${contractAddress}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>{contractAddress} ↗</a>
             </li>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.85rem 0', borderBottom: '1px solid var(--border)', gap: '1rem' }}>
               <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flexShrink: 0 }}>{t('validatorSetMgr')}</span>
-              <a href={`${snowtraceBase}/${VALIDATOR_SET_MANAGER}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>{VALIDATOR_SET_MANAGER} ↗</a>
+              <a href={`${snowtraceBase}/${VALIDATOR_SET_MANAGER}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'right', textDecoration: 'underline' }}>{VALIDATOR_SET_MANAGER} ↗</a>
             </li>
             <Row label="Warp / ICM" value={t('enabled')} mono={false} />
             <Row label="ICTT" value={t('plannedPhase2')} mono={false} />
@@ -186,7 +186,7 @@ export default function L1Page() {
                   width: '34px', height: '34px', borderRadius: '8px',
                   background: 'var(--accent-glow)', border: '1px solid var(--border-accent)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                  color: 'var(--accent)', fontWeight: 700, fontSize: '0.85rem'
+                  color: 'var(--accent-light)', fontWeight: 700, fontSize: '0.85rem'
                 }}>
                   {v.name.charAt(0)}
                 </div>
@@ -194,7 +194,7 @@ export default function L1Page() {
                   <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>{v.name}</div>
                   <div style={{ color: 'var(--text-tertiary)', fontSize: '0.78rem' }}>{t(v.roleKey)}</div>
                   {v.nodeId && (
-                    <div style={{ color: 'var(--accent)', fontFamily: 'monospace', fontSize: '0.75rem', marginTop: '0.2rem', wordBreak: 'break-all' }}>
+                    <div style={{ color: 'var(--accent-light)', fontFamily: 'monospace', fontSize: '0.75rem', marginTop: '0.2rem', wordBreak: 'break-all' }}>
                       {v.nodeId}
                     </div>
                   )}
@@ -222,7 +222,7 @@ export default function L1Page() {
         <div className="l1-grid-why">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} style={{ padding: '1.25rem', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border)' }}>
-              <div style={{ color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.5rem', letterSpacing: '0.05em' }}>0{i}</div>
+              <div style={{ color: 'var(--accent-light)', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.5rem', letterSpacing: '0.05em' }}>0{i}</div>
               <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.95rem', marginBottom: '0.4rem' }}>{t(`why${i}Title`)}</div>
               <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.55 }}>{t(`why${i}Desc`)}</div>
             </div>

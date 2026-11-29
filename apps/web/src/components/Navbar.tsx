@@ -3,401 +3,427 @@
 import { useState, useEffect, useCallback, useRef, useTransition } from "react";
 import { usePathname, useRouter, Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
-import { useAccount, useDisconnect } from "wagmi";
+import { useAccount } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+import { NAV_GROUPS, isCurrent } from "@/components/nav-config";
+
+type GroupKey = (typeof NAV_GROUPS)[number]["key"];
+
+function Chevron() {
+  return (
+    <svg className="kn-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
 
 export function Navbar() {
   const { network, setNetwork } = useKumplyNetwork();
-  const t = useTranslations('Navbar');
+  const t = useTranslations("Nav");
+  const tOld = useTranslations("Navbar");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
-
-  const [currentLang, setCurrentLang] = useState(locale);
-
-  useEffect(() => {
-    setCurrentLang(locale);
-  }, [locale]);
-
-  const switchLocale = (newLocale: string) => {
-    const search = window.location.search;
-    setCurrentLang(newLocale);
-    startTransition(() => {
-      router.replace(`${pathname}${search}`, { locale: newLocale });
-    });
-  };
-
   const { address, isConnected } = useAccount();
-  const { disconnect } = useDisconnect();
   const { open } = useAppKit();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [openGroup, setOpenGroup] = useState<GroupKey | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [accordion, setAccordion] = useState<GroupKey | null>(null);
 
-  useEffect(() => {
-    const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
-    setTheme(activeTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
-
-  const selectTheme = (newTheme: 'light' | 'dark') => {
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const hoverOpened = useRef<{ key: GroupKey | null; at: number }>({ key: null, at: 0 });
+  const triggerRefs = useRef<Partial<Record<GroupKey, HTMLButtonElement | null>>>({});
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const wasMobileOpen = useRef(false);
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu when navigating
+  const applyTheme = (next: "light" | "dark") => {
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  };
+
+  const switchLocale = (next: string) => {
+    if (next === locale) return;
+    const search = window.location.search;
+    startTransition(() => router.replace(`${pathname}${search}`, { locale: next }));
+  };
+
+  // Close everything on navigation.
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setOpenGroup(null);
+    setMobileOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
+  // Escape closes the open submenu (focus back on its button) or the mobile panel.
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (openGroup) {
+        triggerRefs.current[openGroup]?.focus();
+        setOpenGroup(null);
+      } else if (mobileOpen) {
+        setMobileOpen(false);
       }
     };
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [mobileMenuOpen]);
+    const onDown = (e: MouseEvent) => {
+      if (openGroup && navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [openGroup, mobileOpen]);
 
-  // Move focus into the panel when it opens and back to the button when it closes,
-  // so keyboard and screen-reader users never land on links they can't see.
-  const panelRef = useRef<HTMLDivElement>(null);
-  const hamburgerRef = useRef<HTMLButtonElement>(null);
-  const wasOpen = useRef(false);
+  // Mobile panel: body does not scroll behind it; focus moves in on open and back to the button
+  // on close. The panel is inert while closed, so keyboard and screen readers never reach it.
   useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     let frame = 0;
-    if (mobileMenuOpen) {
-      // Wait one frame: the panel only becomes focusable after it stops being inert/hidden.
-      frame = requestAnimationFrame(() => {
-        panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
-      });
-    } else if (wasOpen.current) {
+    if (mobileOpen) {
+      frame = requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("a, button")?.focus());
+    } else if (wasMobileOpen.current) {
       hamburgerRef.current?.focus();
     }
-    wasOpen.current = mobileMenuOpen;
-    return () => cancelAnimationFrame(frame);
-  }, [mobileMenuOpen]);
+    wasMobileOpen.current = mobileOpen;
+    return () => {
+      cancelAnimationFrame(frame);
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
-  const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
-  const toggleMenu = useCallback(() => setMobileMenuOpen(prev => !prev), []);
+  // Desktop submenus open on mouse hover (not on touch, where hover and tap would fight) and on click.
+  const hoverOpen = (key: GroupKey) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(closeTimer.current);
+    setOpenGroup((o) => {
+      if (o !== key) hoverOpened.current = { key, at: Date.now() };
+      return key;
+    });
+  };
+  const hoverClose = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpenGroup(null), 160);
+  };
+  const onGroupBlur = (key: GroupKey) => (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenGroup((g) => (g === key ? null : g));
+  };
+  const onTriggerKey = (key: GroupKey) => (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpenGroup(key);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(`#kn-dd-${key} a`)?.focus());
+    }
+  };
 
-  const navLinks = [
-    { href: "/" as const, label: t('home') },
-    { href: "/solutions/kyc" as const, label: t('solutions') },
-    { href: "/tiers" as const, label: t('tiers') },
-    { href: "/demo" as const, label: t('demo') },
-    { href: "/dashboard" as const, label: t('dashboard') },
-    { href: "/l1" as const, label: t('l1') },
-    { href: "/developers" as const, label: t('developers') },
-    { href: "/docs" as const, label: t('docs') },
-    { href: "/blog" as const, label: t('blog') },
-    { href: "/ecosystem" as const, label: t('ecosystem') },
-    { href: "/build" as const, label: t('build') },
-  ];
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const short = address ? `${address.slice(0, 6)}...${address.slice(-4)}` : "";
+  const ctaTitle = network === "mainnet" ? t("ctaMainnetNote") : undefined;
+
+  const networkSeg = (onPick?: () => void) => (
+    <div className="kn-seg" role="group" aria-label={t("network")}>
+      {(["fuji", "mainnet"] as const).map((n) => (
+        <button
+          key={n}
+          type="button"
+          className={`kn-seg__btn ${network === n ? "kn-seg__btn--on" : ""}`}
+          aria-pressed={network === n}
+          onClick={() => { setNetwork(n); onPick?.(); }}
+        >
+          <span className={`kn-dot ${n === "fuji" ? "kn-dot--test" : "kn-dot--main"}`} aria-hidden="true" />
+          {n === "fuji" ? "Fuji" : "Mainnet"}
+        </button>
+      ))}
+    </div>
+  );
+
+  const langSeg = () => (
+    <div className="kn-seg" role="group" aria-label={t("language")}>
+      {(["en", "es"] as const).map((l) => (
+        <button key={l} type="button" lang={l} className={`kn-seg__btn ${locale === l ? "kn-seg__btn--on" : ""}`} aria-pressed={locale === l} disabled={isPending} onClick={() => switchLocale(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+
+  const groupActive = (key: GroupKey) => NAV_GROUPS.find((g) => g.key === key)!.items.some((i) => isCurrent(pathname, i.href));
 
   return (
     <>
-      <nav
-        role="navigation"
-        aria-label="Main navigation"
-        className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-      >
-        <div className="navbar__inner">
-          {/* LOGO */}
-          <Link href="/" className="navbar__logo">
-            {theme === "dark" ? (
-              <img src="/branding-kumply/svg/kumply-icon-on-dark.svg" alt="Kumply Logo" width={32} height={32} className="navbar__logo-img" />
-            ) : (
-              <img src="/branding-kumply/svg/kumply-icon.svg" alt="Kumply Logo" width={32} height={32} className="navbar__logo-img" />
-            )}
-            <span className="navbar__brand">KUMPLY</span>
+      <nav ref={navRef} aria-label={t("mainNav")} className={`kn ${scrolled || mobileOpen ? "kn--solid" : ""}`}>
+        <div className="kn__inner">
+          <Link href="/" className="kn__logo" aria-label="KUMPLY">
+            <img src={theme === "dark" ? "/branding-kumply/svg/kumply-icon-on-dark.svg" : "/branding-kumply/svg/kumply-icon.svg"} alt="" width={30} height={30} />
+            <span className="kn__brand">KUMPLY</span>
           </Link>
 
-          {/* DESKTOP NAV */}
-          <div className="navbar__desktop">
-            <div className="navbar__links">
-              {navLinks.map(link => (
-                <Link key={link.href} href={link.href} className="navbar__link btn-ghost">
-                  {link.label}
-                </Link>
+          {/* Desktop */}
+          <div className="kn__desktop">
+            <ul className="kn__menus">
+              {NAV_GROUPS.map((g) => (
+                <li key={g.key} className="kn-group" onPointerEnter={hoverOpen(g.key)} onPointerLeave={hoverClose}>
+                  <div onBlur={onGroupBlur(g.key)}>
+                    <button
+                      ref={(el) => { triggerRefs.current[g.key] = el; }}
+                      type="button"
+                      className={`kn-trigger ${groupActive(g.key) ? "kn-trigger--active" : ""}`}
+                      aria-expanded={openGroup === g.key}
+                      aria-controls={`kn-dd-${g.key}`}
+                      onClick={() => {
+                        // A click right after hover opened this menu must not close it again.
+                        // Read from a ref: the hover update may not have re-rendered yet when the click arrives.
+                        if (hoverOpened.current.key === g.key && Date.now() - hoverOpened.current.at < 600) { setOpenGroup(g.key); return; }
+                        setOpenGroup((o) => (o === g.key ? null : g.key));
+                      }}
+                      onKeyDown={onTriggerKey(g.key)}
+                    >
+                      {t(g.key)} <Chevron />
+                    </button>
+                    <div id={`kn-dd-${g.key}`} className={`kn-dd ${openGroup === g.key ? "kn-dd--open" : ""}`}>
+                      <ul className={`kn-dd__list ${g.items.length > 6 ? "kn-dd__list--2col" : ""}`}>
+                        {g.items.map((i) => (
+                          <li key={i.key + i.href}>
+                            <Link href={i.href} className="kn-dd__item" aria-current={isCurrent(pathname, i.href) ? "page" : undefined} onClick={() => setOpenGroup(null)}>
+                              <span className="kn-dd__label">{t(`items.${i.key}.label`)}</span>
+                              <span className="kn-dd__desc">{t(`items.${i.key}.desc`)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
               ))}
-              <Link href="/verify" className="navbar__link navbar__link--verify">
-                {t('verify')}
-              </Link>
-            </div>
+              <li>
+                <Link href="/blog" className={`kn-trigger ${pathname.startsWith("/blog") ? "kn-trigger--active" : ""}`} aria-current={pathname === "/blog" ? "page" : undefined}>
+                  {t("blog")}
+                </Link>
+              </li>
+            </ul>
 
-            <div className="navbar__divider" />
-
-            {/* NETWORK SWITCHER */}
-            <div className="navbar__lang" style={{ marginRight: "0.5rem" }}>
-              <button
-                onClick={() => setNetwork("fuji")}
-                className={`navbar__lang-btn ${network === "fuji" ? "navbar__lang-btn--active" : ""}`}
-                style={network === "fuji" ? { color: "var(--accent)", fontWeight: 700 } : {}}
-              >FUJI</button>
-              <button
-                onClick={() => setNetwork("mainnet")}
-                className={`navbar__lang-btn ${network === "mainnet" ? "navbar__lang-btn--active" : ""}`}
-                style={network === "mainnet" ? { color: "var(--accent)", fontWeight: 700 } : {}}
-              >MAINNET</button>
-            </div>
-
-            {/* LANGUAGE SWITCHER */}
-            <div className="navbar__lang">
-              <button
-                onClick={() => switchLocale('en')}
-                disabled={isPending}
-                className={`navbar__lang-btn ${currentLang === 'en' ? 'navbar__lang-btn--active' : ''}`}
-              >EN</button>
-              <button
-                onClick={() => switchLocale('es')}
-                disabled={isPending}
-                className={`navbar__lang-btn ${currentLang === 'es' ? 'navbar__lang-btn--active' : ''}`}
-              >ES</button>
-            </div>
-
-            {/* THEME SWITCHER */}
-            <button
-              onClick={toggleTheme}
-              className="navbar__theme-btn"
-              aria-label="Toggle theme"
-              style={{ marginLeft: "0.5rem" }}
-            >
-              {theme === "light" ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-              )}
-            </button>
-
-            {/* WALLET */}
-            {mounted && isConnected ? (
-              <div className="navbar__wallet">
-                <span className="badge badge-success navbar__wallet-badge">
-                  <span className="navbar__wallet-dot" />
-                  {t('connected')}
-                </span>
-                <button className="btn btn-secondary navbar__wallet-btn" onClick={() => open()}>
-                  {address?.slice(0, 6)}...{address?.slice(-4)}
-                </button>
-              </div>
-            ) : (
-              <button
-                className="btn btn-primary navbar__connect-btn"
-                onClick={() => open()}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19 7V4C19 3 18 2 17 2H3C2 2 1 3 1 4V20C1 21 2 22 3 22H17C18 22 19 21 19 20V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M23 12H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M20 9L23 12L20 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                {t('connect')}
+            <div className="kn__tools">
+              {networkSeg()}
+              {langSeg()}
+              <button type="button" className="kn-icon" onClick={() => applyTheme(theme === "dark" ? "light" : "dark")} aria-label={t("toggleTheme")}>
+                {theme === "dark" ? <SunIcon /> : <MoonIcon />}
               </button>
-            )}
-          </div>
-
-          {/* MOBILE ACTIONS */}
-          <div className="navbar__mobile-actions">
-            <div className="navbar__lang navbar__mobile-toplang">
-              <button
-                onClick={() => switchLocale('en')}
-                disabled={isPending}
-                className={`navbar__lang-btn ${currentLang === 'en' ? 'navbar__lang-btn--active' : ''}`}
-              >EN</button>
-              <button
-                onClick={() => switchLocale('es')}
-                disabled={isPending}
-                className={`navbar__lang-btn ${currentLang === 'es' ? 'navbar__lang-btn--active' : ''}`}
-              >ES</button>
+              <Link href="/verify" className="btn btn-primary kn-cta" title={ctaTitle}>
+                {t("cta")}
+              </Link>
+              <button type="button" className="kn-connect" onClick={() => open()}>
+                {mounted && isConnected ? <code>{short}</code> : t("connect")}
+              </button>
             </div>
-
-            {/* MOBILE HAMBURGER */}
-            <button
-              ref={hamburgerRef}
-              className="navbar__hamburger"
-              onClick={toggleMenu}
-              aria-controls="navbar-mobile-panel"
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileMenuOpen}
-              style={{ display: 'flex' }}
-            >
-              <span className={`navbar__hamburger-line ${mobileMenuOpen ? 'navbar__hamburger-line--top' : ''}`} />
-              <span className={`navbar__hamburger-line ${mobileMenuOpen ? 'navbar__hamburger-line--mid' : ''}`} />
-              <span className={`navbar__hamburger-line ${mobileMenuOpen ? 'navbar__hamburger-line--bot' : ''}`} />
-            </button>
           </div>
+
+          {/* Mobile */}
+          <button
+            ref={hamburgerRef}
+            type="button"
+            className="kn__burger"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={mobileOpen}
+            aria-controls="kn-mobile"
+          >
+            <span className={`kn__burger-line ${mobileOpen ? "kn__burger-line--top" : ""}`} />
+            <span className={`kn__burger-line ${mobileOpen ? "kn__burger-line--mid" : ""}`} />
+            <span className={`kn__burger-line ${mobileOpen ? "kn__burger-line--bot" : ""}`} />
+          </button>
         </div>
       </nav>
 
-      {/* MOBILE OVERLAY BACKDROP */}
       <div
-        className={`navbar__backdrop ${mobileMenuOpen ? 'navbar__backdrop--visible' : ''}`}
-        onClick={closeMenu}
-        aria-hidden="true"
-      />
-
-      {/* MOBILE SLIDE-OUT MENU */}
-      <div
-        id="navbar-mobile-panel"
+        id="kn-mobile"
         ref={panelRef}
-        className={`navbar__mobile ${mobileMenuOpen ? 'navbar__mobile--open' : ''}`}
+        className={`kn-mobile ${mobileOpen ? "kn-mobile--open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile navigation"
-        aria-hidden={!mobileMenuOpen}
-        inert={!mobileMenuOpen}
+        aria-label={t("mobileNav")}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
-        <div className="navbar__mobile-inner">
-          <div className="navbar__mobile-links">
-            {navLinks.map((link, i) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="navbar__mobile-link"
-                style={{ animationDelay: mobileMenuOpen ? `${i * 0.06}s` : '0s' }}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/verify"
-              onClick={closeMenu}
-              className="navbar__mobile-link navbar__mobile-link--verify"
-              style={{ animationDelay: mobileMenuOpen ? `${navLinks.length * 0.06}s` : '0s' }}
-            >
-              {t('verify')}
-            </Link>
-          </div>
-
-          <div className="navbar__mobile-divider" />
-
-          {/* MOBILE NETWORK SWITCHER */}
-          <div className="navbar__mobile-lang" style={{ marginBottom: "1rem" }}>
-            <button
-              onClick={() => { setNetwork("fuji"); closeMenu(); }}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${network === "fuji" ? "navbar__lang-btn--active" : ""}`}
-              style={network === "fuji" ? { color: "var(--accent)", fontWeight: 700 } : {}}
-            >FUJI</button>
-            <button
-              onClick={() => { setNetwork("mainnet"); closeMenu(); }}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${network === "mainnet" ? "navbar__lang-btn--active" : ""}`}
-              style={network === "mainnet" ? { color: "var(--accent)", fontWeight: 700 } : {}}
-            >MAINNET</button>
-          </div>
-
-          {/* MOBILE LANGUAGE SWITCHER */}
-          <div className="navbar__mobile-lang">
-            <button
-              onClick={() => { switchLocale('en'); closeMenu(); }}
-              disabled={isPending}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${currentLang === 'en' ? 'navbar__lang-btn--active' : ''}`}
-            >EN</button>
-            <button
-              onClick={() => { switchLocale('es'); closeMenu(); }}
-              disabled={isPending}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${currentLang === 'es' ? 'navbar__lang-btn--active' : ''}`}
-            >ES</button>
-          </div>
-
-          {/* MOBILE THEME SWITCHER */}
-          <div className="navbar__mobile-lang" style={{ marginTop: "1rem" }}>
-            <button
-              onClick={() => selectTheme('light')}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${theme === 'light' ? 'navbar__lang-btn--active' : ''}`}
-              style={theme === 'light' ? { fontWeight: 700 } : {}}
-            >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-                {t('themeLight')}
-              </span>
-            </button>
-            <button
-              onClick={() => selectTheme('dark')}
-              className={`navbar__lang-btn navbar__lang-btn--lg ${theme === 'dark' || theme === null ? 'navbar__lang-btn--active' : ''}`}
-              style={theme === 'dark' || theme === null ? { fontWeight: 700 } : {}}
-            >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-                {t('themeDark')}
-              </span>
-            </button>
-          </div>
-
-          {/* MOBILE WALLET */}
-          <div className="navbar__mobile-wallet">
-            {mounted && isConnected ? (
-              <>
-                <button
-                  className="btn btn-secondary navbar__mobile-wallet-btn"
-                  onClick={() => { open(); closeMenu(); }}
-                >
-                  {address?.slice(0, 6)}...{address?.slice(-4)}
-                </button>
-              </>
-            ) : (
+        <div className="kn-mobile__inner">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.key} className="kn-acc">
               <button
-                className="btn btn-primary navbar__mobile-wallet-btn"
-                onClick={() => { open(); closeMenu(); }}
+                type="button"
+                className="kn-acc__btn"
+                aria-expanded={accordion === g.key}
+                aria-controls={`kn-acc-${g.key}`}
+                onClick={() => setAccordion((a) => (a === g.key ? null : g.key))}
               >
-                {t('connect')}
+                {t(g.key)} <Chevron />
               </button>
-            )}
+              <ul id={`kn-acc-${g.key}`} className="kn-acc__list" hidden={accordion !== g.key}>
+                {g.items.map((i) => (
+                  <li key={i.key + i.href}>
+                    <Link href={i.href} className="kn-acc__item" aria-current={isCurrent(pathname, i.href) ? "page" : undefined} onClick={closeMobile}>
+                      <span className="kn-dd__label">{t(`items.${i.key}.label`)}</span>
+                      <span className="kn-dd__desc">{t(`items.${i.key}.desc`)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <Link href="/blog" className="kn-acc__btn kn-acc__btn--link" onClick={closeMobile}>{t("blog")}</Link>
+
+          <div className="kn-mobile__settings">
+            <div className="kn-mobile__row"><span>{t("network")}</span>{networkSeg(closeMobile)}</div>
+            <div className="kn-mobile__row"><span>{t("language")}</span>{langSeg()}</div>
+            <div className="kn-mobile__row">
+              <span>{t("theme")}</span>
+              <div className="kn-seg" role="group" aria-label={t("theme")}>
+                {(["light", "dark"] as const).map((th) => (
+                  <button key={th} type="button" className={`kn-seg__btn ${theme === th ? "kn-seg__btn--on" : ""}`} aria-pressed={theme === th} onClick={() => applyTheme(th)}>
+                    {th === "light" ? <SunIcon /> : <MoonIcon />} {th === "light" ? tOld("themeLight") : tOld("themeDark")}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="kn-mobile__actions">
+            <Link href="/verify" className="btn btn-primary kn-mobile__cta" onClick={closeMobile}>{t("cta")}</Link>
+            {network === "mainnet" && <p className="kn-mobile__note">{t("ctaMainnetNote")}</p>}
+            <button type="button" className="kn-connect kn-connect--block" onClick={() => { open(); closeMobile(); }}>
+              {mounted && isConnected ? <code>{short}</code> : t("connect")}
+            </button>
           </div>
         </div>
       </div>
-      <style dangerouslySetInnerHTML={{ __html: `
-        .navbar__mobile-actions { display: none; align-items: center; gap: 0.75rem; }
-        @media (max-width: 1450px) {
-          .navbar__mobile-actions { display: flex; }
-        }
-        @media (max-width: 380px) {
-          .navbar__mobile-toplang { display: none !important; }
-        }
-      ` }} />
+
+      <style dangerouslySetInnerHTML={{ __html: NAV_CSS }} />
     </>
   );
 }
+
+// Breakpoint: the full bar needs about 1180px in Spanish (measured), so it shows from 1280px up
+// and the panel takes over below. Heights are 64px everywhere; .page pads by the same amount.
+const NAV_CSS = `
+.kn { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 100; display: flex; align-items: center;
+  background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color 0.25s cubic-bezier(0.2,0.8,0.2,1), border-color 0.25s, box-shadow 0.25s; }
+.kn--solid { background: var(--bg-navbar-scrolled); border-bottom-color: var(--border); box-shadow: var(--shadow-navbar);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.kn__inner { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.kn__logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; flex-shrink: 0; }
+.kn__logo:hover { text-decoration: none; }
+.kn__brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
+.kn__desktop { display: none; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; }
+.kn__menus { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0 0 0 0.75rem; padding: 0; }
+.kn-group { position: relative; }
+.kn-trigger { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); padding: 0.5rem 0.7rem; border-radius: 8px;
+  text-decoration: none; transition: color 0.15s, background-color 0.15s; }
+.kn-trigger:hover, .kn-trigger[aria-expanded="true"] { color: var(--text-primary); background: var(--bg-card); text-decoration: none; }
+.kn-trigger--active { color: var(--text-primary); }
+.kn-chevron { transition: transform 0.15s; }
+.kn-trigger[aria-expanded="true"] .kn-chevron, .kn-acc__btn[aria-expanded="true"] .kn-chevron { transform: rotate(180deg); }
+.kn-dd { display: none; position: absolute; top: calc(100% + 6px); left: -0.5rem; z-index: 101; padding: 0.5rem;
+  background: var(--bg-mobile-menu); border: 1px solid var(--border-hover); border-radius: 12px; box-shadow: var(--shadow-lg); }
+.kn-dd::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* hover bridge */
+.kn-dd--open { display: block; animation: knIn 0.15s cubic-bezier(0.2,0.8,0.2,1); }
+@keyframes knIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.kn-dd__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 290px; gap: 0.1rem; }
+.kn-dd__list--2col { grid-template-columns: 270px 270px; }
+.kn-dd__item, .kn-acc__item { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.7rem; border-radius: 8px;
+  text-decoration: none; transition: background-color 0.15s; }
+.kn-dd__item:hover, .kn-dd__item:focus-visible, .kn-acc__item:hover { background: var(--bg-card-hover); text-decoration: none; }
+.kn-dd__item[aria-current="page"] .kn-dd__label, .kn-acc__item[aria-current="page"] .kn-dd__label { color: var(--accent-light); }
+.kn-dd__label { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.kn-dd__desc { font-size: 0.78rem; line-height: 1.35; color: var(--text-tertiary); }
+.kn-dd__desc:empty { display: none; }
+.kn__tools { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.kn-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border-hover); border-radius: 999px; background: var(--bg-card); }
+.kn-seg__btn { display: inline-flex; align-items: center; gap: 0.35rem; border: 0; background: none; cursor: pointer; font: inherit;
+  font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); padding: 0.3rem 0.6rem; border-radius: 999px; transition: color 0.15s, background-color 0.15s; }
+.kn-seg__btn:hover { color: var(--text-primary); }
+.kn-seg__btn--on { background: var(--bg-card-hover); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-hover); }
+.kn-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.kn-dot--test { background: var(--warning); }
+.kn-dot--main { background: var(--success); }
+.kn-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px;
+  border: 1px solid var(--border-hover); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; }
+.kn-icon:hover { color: var(--text-primary); }
+.kn-cta { padding: 0.5rem 0.95rem; font-size: 0.85rem; border-radius: 999px; white-space: nowrap; }
+.kn-connect { font: inherit; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; padding: 0.45rem 0.95rem;
+  border-radius: 999px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-hover); transition: background-color 0.15s; }
+[data-theme="light"] .kn-connect { color: var(--navy); border-color: var(--navy); }
+.kn-connect:hover { background: var(--bg-card-hover); }
+.kn-connect code { font-family: var(--font-mono); font-size: 0.8rem; }
+.kn-connect--block { width: 100%; padding: 0.75rem; font-size: 0.95rem; }
+.kn__burger { margin-left: auto; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px;
+  padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-hover); background: var(--bg-card); cursor: pointer; }
+.kn__burger-line { display: block; height: 2px; border-radius: 2px; background: var(--text-primary); transition: transform 0.25s, opacity 0.2s; }
+.kn__burger-line--top { transform: translateY(7px) rotate(45deg); }
+.kn__burger-line--mid { opacity: 0; }
+.kn__burger-line--bot { transform: translateY(-7px) rotate(-45deg); }
+.kn-mobile { position: fixed; inset: 64px 0 0 0; z-index: 99; background: var(--bg-mobile-menu); overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; transform: translateY(-8px); visibility: hidden;
+  transition: opacity 0.2s cubic-bezier(0.2,0.8,0.2,1), transform 0.2s cubic-bezier(0.2,0.8,0.2,1), visibility 0s linear 0.2s; }
+.kn-mobile--open { opacity: 1; transform: none; visibility: visible;
+  transition: opacity 0.25s cubic-bezier(0.2,0.8,0.2,1), transform 0.25s cubic-bezier(0.2,0.8,0.2,1), visibility 0s; }
+.kn-mobile__inner { max-width: 640px; margin: 0 auto; padding: 0.75rem 1.25rem 2rem; display: flex; flex-direction: column; }
+.kn-acc { border-bottom: 1px solid var(--border); }
+.kn-acc__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); padding: 0.95rem 0.25rem; text-decoration: none; }
+.kn-acc__btn--link { border-bottom: 1px solid var(--border); }
+.kn-acc__btn--link:hover { text-decoration: none; color: var(--text-primary); }
+.kn-acc__list { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.kn-mobile__settings { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem 0.25rem; }
+.kn-mobile__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--text-secondary); }
+.kn-mobile__actions { display: flex; flex-direction: column; gap: 0.6rem; }
+.kn-mobile__cta { width: 100%; padding: 0.8rem; border-radius: 999px; }
+.kn-mobile__note { margin: 0; font-size: 0.82rem; color: var(--text-secondary); text-align: center; }
+@media (min-width: 1280px) {
+  .kn__desktop { display: flex; }
+  .kn__burger, .kn-mobile { display: none; }
+}
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .kn-trigger { padding: 0.5rem 0.5rem; font-size: 0.86rem; }
+  .kn__tools { gap: 0.35rem; }
+  .kn-seg__btn { padding: 0.3rem 0.5rem; }
+}
+@media (max-width: 480px) {
+  .kn__inner { padding: 0 1rem; }
+}
+`;

@@ -71,7 +71,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       <style dangerouslySetInnerHTML={{ __html: `
         .solution-container { padding-top: 120px; padding-bottom: 6rem; min-height: 80vh; }
         .solution-title { font-size: 3rem; margin-bottom: 1rem; }
-        .solution-subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 500; }
+        .solution-subtitle { font-size: 1.25rem; color: var(--accent-light); font-weight: 500; }
         .solution-card { padding: 3rem; background: var(--bg-card); margin-bottom: 4rem; }
         .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
         

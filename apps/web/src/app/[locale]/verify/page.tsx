@@ -228,7 +228,7 @@ export default function VerifyPage() {
                       </svg>
                     )}
                   </div>
-                  <p style={{ fontSize: "0.65rem", color: "var(--accent)", fontWeight: 700, marginBottom: "0.2rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                  <p style={{ fontSize: "0.65rem", color: "var(--accent-light)", fontWeight: 700, marginBottom: "0.2rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                     Tier {tier}
                   </p>
                   <p style={{ fontWeight: 700, fontSize: "1rem", marginBottom: "0.4rem", color: "var(--text-primary)" }}>
@@ -294,7 +294,7 @@ export default function VerifyPage() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem", padding: "0.5rem 0.85rem", background: "var(--accent-glow, rgba(220,38,38,0.08))", border: "1px solid rgba(220,38,38,0.25)", borderRadius: "var(--radius-md)" }}>
-            <span style={{ fontSize: "0.75rem", color: "var(--accent)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <span style={{ fontSize: "0.75rem", color: "var(--accent-light)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
               {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.icon} Tier {TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier} — {getTierName(TIER_OPTIONS.find(o => o.levelName === selectedLevel)?.tier ?? 2)}
             </span>
           </div>
@@ -345,7 +345,7 @@ export default function VerifyPage() {
               <circle cx="12" cy="12" r="9" stroke="var(--success)" strokeWidth="2"/>
             </svg>
           </div>
-          <h1 className="page-title verify-title" style={{ color: "var(--success)" }}>{t("doneTitle")}</h1>
+          <h1 className="page-title verify-title" style={{ color: "var(--success-text)" }}>{t("doneTitle")}</h1>
           <p style={{ color: "var(--text-secondary)", marginBottom: "2.5rem" }}>{t("doneDesc")}</p>
 
           <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "1.75rem", maxWidth: "420px", margin: "0 auto 2rem", textAlign: "left" }}>

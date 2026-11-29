@@ -1,4 +1,124 @@
 {
+  "Nav": {
+    "mainNav": "Navegación principal",
+    "mobileNav": "Menú del sitio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "product": "Producto",
+    "developers": "Desarrolladores",
+    "ecosystem": "Ecosistema",
+    "blog": "Blog",
+    "kumply": "KUMPLY",
+    "legal": "Legal",
+    "network": "Red",
+    "language": "Idioma",
+    "theme": "Tema",
+    "toggleTheme": "Cambiar a tema claro u oscuro",
+    "cta": "Obtener credencial",
+    "ctaMainnetNote": "En Mainnet la emisión todavía no está activa. Funciona en Fuji.",
+    "connect": "Conectar wallet",
+    "items": {
+      "kyc": {
+        "label": "KYC: personas",
+        "desc": "Verifica a una persona, niveles 1 a 3"
+      },
+      "kyb": {
+        "label": "KYB: empresas",
+        "desc": "Verifica una empresa, nivel 4"
+      },
+      "kya": {
+        "label": "KYA: agentes de IA",
+        "desc": "Una credencial para la wallet de un agente, nivel 5"
+      },
+      "check": {
+        "label": "Revisa una wallet o agente",
+        "desc": "Lee cualquier dirección o agente ERC-8004"
+      },
+      "tiers": {
+        "label": "Niveles de verificación",
+        "desc": "Qué revisa cada nivel"
+      },
+      "demo": {
+        "label": "Demo en vivo",
+        "desc": "Prueba acciones restringidas en Fuji"
+      },
+      "dashboard": {
+        "label": "Panel de verificaciones",
+        "desc": "Cifras leídas en vivo de los contratos"
+      },
+      "l1": {
+        "label": "L1 (planeada)",
+        "desc": "Validadores con KYB, todavía sin activar"
+      },
+      "crossL1": {
+        "label": "Cross-L1 (planeado)",
+        "desc": "Leer credenciales desde otras L1, en el roadmap"
+      },
+      "sdk": {
+        "label": "Empezar (SDK)",
+        "desc": "@kumply/sdk para TypeScript"
+      },
+      "contracts": {
+        "label": "Contratos",
+        "desc": "Lee verify() desde Solidity"
+      },
+      "api": {
+        "label": "API",
+        "desc": "Endpoints HTTP de la API de KUMPLY"
+      },
+      "docs": {
+        "label": "Docs",
+        "desc": "Referencia técnica"
+      },
+      "tools": {
+        "label": "CLI y MCP",
+        "desc": "Revisa desde tu terminal o un asistente de IA"
+      },
+      "network": {
+        "label": "Fuji (testnet y faucet)",
+        "desc": "Datos de la red y AVAX de prueba"
+      },
+      "hackathon": {
+        "label": "Kit para hackathons",
+        "desc": "Todo lo que un equipo necesita para construir en Fuji"
+      },
+      "integrations": {
+        "label": "Integraciones",
+        "desc": "Socios y pilotos"
+      },
+      "build": {
+        "label": "Qué construir",
+        "desc": "Ideas para construir sobre KUMPLY"
+      },
+      "blog": {
+        "label": "Blog"
+      },
+      "privacy": {
+        "label": "Privacidad"
+      },
+      "terms": {
+        "label": "Términos"
+      },
+      "regulatory": {
+        "label": "Posición regulatoria"
+      },
+      "security": {
+        "label": "Seguridad"
+      },
+      "github": {
+        "label": "GitHub"
+      },
+      "npm": {
+        "label": "npm (@kumply/sdk)"
+      },
+      "mcp": {
+        "label": "Registro de MCP"
+      },
+      "x": {
+        "label": "X (@kumplyavax)"
+      }
+    }
+  },
   "Navbar": {
     "home": "Inicio",
     "solutions": "Soluciones",

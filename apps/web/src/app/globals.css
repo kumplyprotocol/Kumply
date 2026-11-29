@@ -17,33 +17,40 @@
   --bg-card: rgba(255, 255, 255, 0.04);
   --bg-card-hover: rgba(255, 255, 255, 0.07);
 
-  /* Avalanche Brand */
-  --accent: #E84142;
-  --accent-light: #ff6b6c;
-  --accent-dark: #c73536;
-  --accent-glow: rgba(232, 65, 66, 0.15);
-  --accent-glow-strong: rgba(232, 65, 66, 0.3);
+  /* Brand (rediseno 28-nov). Contrast measured with the WCAG formula:
+     --accent is for fills with white text (#D7263D: 4.96:1 with white; the old #E84142 was 3.99).
+     --accent-light is for red TEXT and links: #F25C63 is 6.49:1 on #000 and 6.12 on cards. */
+  --accent: #D7263D;
+  --accent-light: #F25C63;
+  --accent-dark: #A81D30;
+  --accent-glow: rgba(215, 38, 61, 0.15);
+  --accent-glow-strong: rgba(215, 38, 61, 0.3);
+  --navy: #0B1B3A;
 
   /* Text */
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
+  --text-tertiary: #7a879a; /* was #64748b: 4.41:1 on black, under AA. Now 5.76 / 5.43 on cards */
   --text-muted: #475569;
 
-  /* Status */
+  /* Status. *-text variants are for words on tinted badges; dots and fills use the base color. */
   --success: #22c55e;
+  --success-text: #22c55e;
   --success-bg: rgba(34, 197, 94, 0.1);
   --warning: #f59e0b;
+  --warning-text: #f59e0b;
   --warning-bg: rgba(245, 158, 11, 0.1);
   --error: #ef4444;
   --error-bg: rgba(239, 68, 68, 0.1);
   --info: #3b82f6;
+  --kya: #a855f7; /* 5.31:1 on black */
   --info-bg: rgba(59, 130, 246, 0.1);
 
   /* Borders */
   --border: rgba(255, 255, 255, 0.06);
   --border-hover: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(232, 65, 66, 0.3);
+  --border-accent: rgba(215, 38, 61, 0.3);
+  --focus-ring: #f1f5f9;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -61,6 +68,12 @@
 
   /* Typography */
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Fira Code', Consolas, monospace;
+  /* Fluid sizes: --fs-h1 is for the hero title, --fs-h2 for page and section titles. */
+  --fs-h1: clamp(2.25rem, 1.2rem + 4.5vw, 4.5rem);
+  --fs-h2: clamp(1.6rem, 1.2rem + 2.2vw, 2.75rem);
+  --tracking-title: -0.02em;
+  --measure: 62ch;
 
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -84,33 +97,40 @@
   --bg-card: rgba(15, 23, 42, 0.04);
   --bg-card-hover: rgba(15, 23, 42, 0.07);
 
-  /* Avalanche Brand */
-  --accent: #D7262D;
-  --accent-light: #e84142;
-  --accent-dark: #b01c22;
-  --accent-glow: rgba(215, 38, 45, 0.08);
-  --accent-glow-strong: rgba(215, 38, 45, 0.16);
+  /* Brand. --accent #D7263D: 4.96:1 with white text on buttons. Red TEXT uses --accent-light
+     #C0213A: 5.27:1 on cards, 5.70 on the page background (the old #e84142 was 3.99). */
+  --accent: #D7263D;
+  --accent-light: #C0213A;
+  --accent-dark: #A81D30;
+  --accent-glow: rgba(215, 38, 61, 0.08);
+  --accent-glow-strong: rgba(215, 38, 61, 0.16);
+  --navy: #0B1B3A;
 
   /* Text */
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-tertiary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #556274; /* was #64748b, 4.34:1; now 5.48 on cards */
 
-  /* Status */
-  --success: #16a34a;
-  --success-bg: rgba(22, 163, 74, 0.08);
-  --warning: #d97706;
-  --warning-bg: rgba(217, 119, 6, 0.08);
-  --error: #dc2626;
+  /* Status. Fills: verified #15803D, testnet #B45309. Text on their tinted badges needs darker
+     shades to stay AA: #166534 (6.05:1) and #9A4A0A (5.32:1). The old #16a34a / #d97706 were ~3:1. */
+  --success: #15803D;
+  --success-text: #166534;
+  --success-bg: rgba(21, 128, 61, 0.08);
+  --warning: #B45309;
+  --warning-text: #9A4A0A;
+  --warning-bg: rgba(180, 83, 9, 0.08);
+  --error: #b91c1c; /* #dc2626 was 4.27:1 on cards */
   --error-bg: rgba(220, 38, 38, 0.08);
-  --info: #2563eb;
+  --info: #1d4ed8; /* #2563eb was 4.11-4.29:1 */
+  --kya: #7e22ce; /* #a855f7 was 3.11:1 */
   --info-bg: rgba(37, 99, 235, 0.08);
 
   /* Borders */
   --border: rgba(15, 23, 42, 0.08);
   --border-hover: rgba(15, 23, 42, 0.15);
-  --border-accent: rgba(215, 38, 45, 0.25);
+  --border-accent: rgba(215, 38, 61, 0.25);
+  --focus-ring: #0B1B3A;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -174,7 +194,7 @@ body::before {
 
 /* ── Accessibility: Focus States (web-design-guidelines) ── */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -195,7 +215,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--accent-light);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -239,7 +259,7 @@ a:hover {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -250,7 +270,9 @@ a:hover {
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  text-decoration: none;
   box-shadow: var(--shadow-glow-strong);
   transform: translateY(-2px);
 }
@@ -323,14 +345,14 @@ a:hover {
 
 .badge-success {
   background: var(--success-bg);
-  color: var(--success);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: var(--success-text);
+  border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
 }
 
 .badge-warning {
   background: var(--warning-bg);
-  color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: var(--warning-text);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
 }
 
 .badge-error {
@@ -348,7 +370,7 @@ a:hover {
 .badge-accent {
   background: var(--accent-glow);
   color: var(--accent-light);
-  border: 1px solid rgba(232, 65, 66, 0.2);
+  border: 1px solid var(--border-accent);
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -369,8 +391,10 @@ a:hover {
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: var(--fs-h2);
   font-weight: 800;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
   margin-bottom: 1rem;
   background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
   -webkit-background-clip: text;
@@ -431,8 +455,8 @@ a:hover {
    Page Layout
    ────────────────────────────────────────────────────────────── */
 .page {
-  min-height: calc(100vh - 72px);
-  padding-top: 72px;
+  min-height: calc(100vh - 64px);
+  padding-top: 64px; /* navbar height, same at every size */
 }
 
 .page-header {
@@ -441,8 +465,10 @@ a:hover {
 }
 
 .page-title {
-  font-size: 2.5rem;
+  font-size: var(--fs-h2);
   font-weight: 800;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.15;
   margin-bottom: 0.75rem;
 }
 
@@ -479,9 +505,9 @@ a:hover {
   color: var(--text-primary);
 }
 [data-theme="light"] .code-block .keyword { color: #7c3aed; }
-[data-theme="light"] .code-block .string { color: #059669; }
-[data-theme="light"] .code-block .function { color: #2563eb; }
-[data-theme="light"] .code-block .number { color: #ea580c; }
+[data-theme="light"] .code-block .string { color: #047857; }
+[data-theme="light"] .code-block .function { color: #1d4ed8; }
+[data-theme="light"] .code-block .number { color: #b45309; }
 [data-theme="light"] .code-block .comment { color: var(--text-muted); }
 
 /* ──────────────────────────────────────────────────────────────
@@ -495,6 +521,7 @@ a:hover {
 .stat-value {
   font-size: 2.5rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-light);
   margin-bottom: 0.5rem;
 }
@@ -507,466 +534,8 @@ a:hover {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Navbar System — Fully Responsive
-   ────────────────────────────────────────────────────────────── */
-
-/* — Base Bar — */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 72px;
-  background: var(--bg-navbar);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid transparent;
-  transition: all var(--transition-base);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-}
-
-.navbar--scrolled {
-  background: var(--bg-navbar-scrolled);
-  border-bottom-color: var(--border);
-  box-shadow: var(--shadow-navbar);
-}
-
-.navbar__inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  gap: 1rem;
-}
-
-/* — Logo — */
-.navbar__logo {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  text-decoration: none;
-  z-index: 102;
-  flex-shrink: 0;
-}
-
-.navbar__brand {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: 0.06em;
-}
-
-/* Footer logo mark: Navbar picks its variant in JS (already has theme
-   state for the sun/moon toggle); Footer is a server component, so it
-   renders both variants and lets the same [data-theme="light"] CSS
-   switch used for .code-block above pick the visible one. */
-.footer__logo-img--light { display: none; }
-.footer__logo-img--dark { display: inline-block; }
-[data-theme="light"] .footer__logo-img--light { display: inline-block; }
-[data-theme="light"] .footer__logo-img--dark { display: none; }
-
-/* Same server-component-safe theme switch as the footer logo above,
-   generalized for any third-party logo shown on a server-rendered page
-   (e.g. /ecosystem). --light shows in light theme, --dark in dark theme. */
-.theme-logo--light { display: none; }
-.theme-logo--dark { display: inline-block; }
-[data-theme="light"] .theme-logo--light { display: inline-block; }
-[data-theme="light"] .theme-logo--dark { display: none; }
-
-/* — Desktop Navigation — */
-.navbar__desktop {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.navbar__links {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.navbar__link {
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 0.4rem 0.7rem;
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  transition: all var(--transition-fast);
-}
-
-.navbar__link--verify {
-  font-weight: 600;
-  color: var(--accent-light);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-accent);
-  background: var(--accent-glow);
-  transition: all 0.2s;
-}
-
-.navbar__link--verify:hover {
-  background: rgba(232, 65, 66, 0.25);
-  box-shadow: 0 0 16px var(--accent-glow);
-}
-
-.navbar__divider {
-  width: 1px;
-  height: 24px;
-  background: var(--border);
-  flex-shrink: 0;
-}
-
-/* — Language Switcher — */
-.navbar__lang {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  background: var(--bg-card);
-  padding: 0.2rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.navbar__lang-btn {
-  padding: 0.2rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 400;
-  font-family: var(--font-sans);
-  color: var(--text-tertiary);
-  background: transparent;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.navbar__lang-btn--active {
-  font-weight: 700;
-  color: var(--text-primary);
-  background: var(--bg-card-hover);
-}
-
-.navbar__theme-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.navbar__theme-btn:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-hover);
-  color: var(--accent);
-}
-
-.navbar__lang-btn--lg {
-  padding: 0.5rem 1.25rem;
-  font-size: 1rem;
-}
-
-/* — Wallet — */
-.navbar__wallet {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
-
-.navbar__wallet-badge {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.navbar__wallet-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  display: inline-block;
-}
-
-.navbar__wallet-address {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  font-family: 'Fira Code', 'Consolas', monospace;
-  background: var(--bg-card);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.navbar__wallet-address--lg {
-  font-size: 1rem;
-  padding: 0.5rem 1rem;
-}
-
-.navbar__wallet-btn {
-  padding: 0.4rem 0.85rem;
-  font-size: 0.82rem;
-}
-
-.navbar__connect-btn {
-  padding: 0.5rem 1rem;
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-/* — Hamburger Icon — */
-.navbar__hamburger {
-  display: none; /* shown via media query */
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  z-index: 102;
-  border-radius: var(--radius-sm);
-  transition: background 0.2s;
-}
-
-.navbar__hamburger:hover {
-  background: var(--bg-card-hover);
-}
-
-.navbar__hamburger-line {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--text-primary);
-  border-radius: 2px;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
-}
-
-.navbar__hamburger-line--top {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.navbar__hamburger-line--mid {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.navbar__hamburger-line--bot {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* — Mobile Backdrop — */
-.navbar__backdrop {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-backdrop);
-  z-index: 98;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
-}
-
-.navbar__backdrop--visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* — Mobile Menu — */
-.navbar__mobile {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(380px, 85vw);
-  height: 100dvh;
-  background: var(--bg-mobile-menu);
-  z-index: 99;
-  transform: translateX(100%);
-  /* Closed panel is hidden, not just moved off screen: otherwise its links stay
-     reachable by keyboard and screen readers. Visibility flips after the slide. */
-  visibility: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.4s;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  border-left: 1px solid var(--border);
-}
-
-.navbar__mobile--open {
-  transform: translateX(0);
-  visibility: visible;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
-}
-
-.navbar__mobile-inner {
-  display: flex;
-  flex-direction: column;
-  padding: 96px 1.5rem 2rem;
-  min-height: 100%;
-  gap: 1.5rem;
-}
-
-/* — Mobile Links — */
-.navbar__mobile-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-@keyframes navLinkSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.navbar__mobile-link {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  /* Not "all": inherited visibility would transition too and keep links unfocusable for a moment. */
-  transition: color 0.2s, background-color 0.2s;
-  opacity: 0;
-}
-
-.navbar__mobile--open .navbar__mobile-link {
-  animation: navLinkSlideIn 0.4s ease forwards;
-}
-
-.navbar__mobile-link:hover,
-.navbar__mobile-link:focus-visible {
-  color: var(--text-primary);
-  background: var(--bg-card);
-}
-
-.navbar__mobile-link--verify {
-  color: var(--accent-light);
-  font-weight: 700;
-  border: 1px solid var(--border-accent);
-  background: var(--accent-glow);
-  text-align: center;
-  margin-top: 0.5rem;
-}
-
-.navbar__mobile-link--verify:hover {
-  background: rgba(232, 65, 66, 0.25);
-}
-
-.navbar__mobile-divider {
-  width: 100%;
-  height: 1px;
-  background: var(--border);
-}
-
-/* — Mobile Language — */
-.navbar__mobile-lang {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--bg-card);
-  padding: 0.35rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  align-self: flex-start;
-}
-
-/* — Mobile Wallet — */
-.navbar__mobile-wallet {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 1rem;
-}
-
-.navbar__mobile-wallet-btn {
-  width: 100%;
-  justify-content: center;
-  padding: 0.75rem 2rem;
-  font-size: 1rem;
-}
-
-/* ──────────────────────────────────────────────────────────────
    Responsive
    ────────────────────────────────────────────────────────────── */
-
-/* — Breakpoint: ≤ 1450px — hide desktop nav, show hamburger —
-   Raised from 1250px after adding the Blog link: 9 nav items plus the
-   network/lang/theme/wallet clusters no longer fit as a single row much
-   above 1450px, and Spanish labels ("Desarrolladores", "Demo en Vivo")
-   run measurably wider than their English counterparts, so this covers
-   tablets (including iPad Pro landscape at 1366px) reliably rather than
-   trying to squeeze a 9-item bar into that range. Could not verify this
-   pixel-for-pixel against a live render (no headless-browser deps in this
-   sandbox) - deliberately kept generous rather than tuned to the edge. */
-@media (max-width: 1450px) {
-  .navbar__desktop {
-    display: none;
-  }
-  .navbar__hamburger {
-    display: flex;
-  }
-}
-
-/* — Breakpoint: > 1450px — hide mobile menu artifacts.
-   Must stay paired with the max-width above: a gap between the two would
-   show the hamburger button with its slide-out menu force-hidden, or vice
-   versa. */
-@media (min-width: 1451px) {
-  .navbar__backdrop,
-  .navbar__mobile {
-    display: none !important;
-  }
-}
-
-/* — Desktop/Laptop optimization for medium screens (1451px to 1700px) — */
-@media (min-width: 1451px) and (max-width: 1700px) {
-  .navbar__wallet-badge {
-    display: none !important;
-  }
-  .navbar__divider {
-    display: none;
-  }
-  .navbar__link {
-    font-size: 0.78rem;
-    padding: 0.35rem 0.45rem;
-  }
-  .navbar__link--verify {
-    padding: 0.32rem 0.6rem;
-  }
-  .navbar__desktop {
-    gap: 0.6rem;
-  }
-  .navbar__inner {
-    gap: 0.4rem;
-  }
-  .navbar__lang {
-    padding: 0.15rem;
-  }
-}
 
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -978,57 +547,22 @@ a:hover {
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .section { padding: 3rem 0; }
-  .section-title { font-size: 1.8rem; }
-  .page-title { font-size: 1.8rem; }
   .stat-value { font-size: 2rem; }
 
-  .navbar {
-    height: 64px;
-  }
-  .page {
-    padding-top: 64px;
-    min-height: calc(100vh - 64px);
-  }
-  .navbar__brand {
-    font-size: 1.1rem;
-  }
-  .navbar__mobile-inner {
-    padding-top: 80px;
-  }
-  .navbar__mobile-link {
-    font-size: 1.15rem;
-  }
 }
 
 @media (max-width: 480px) {
   .container { padding: 0 1rem; }
-  .navbar__inner { padding: 0 1rem; }
   .glass-card { padding: 1rem; }
-  .section-title { font-size: 1.5rem; }
   .stat-value { font-size: 1.75rem; }
 
-  .navbar {
-    height: 56px;
-  }
-  .page {
-    padding-top: 56px;
-    min-height: calc(100vh - 56px);
-  }
-  .navbar__brand {
-    font-size: 1rem;
-  }
-  .navbar__mobile {
-    width: 100vw;
-    border-left: none;
-  }
-  .navbar__mobile-inner {
-    padding: 72px 1.25rem 1.5rem;
-  }
-  .navbar__mobile-link {
-    font-size: 1.1rem;
-    padding: 0.65rem 0.75rem;
-  }
 }
+
+/* Logos with a light and a dark version (used on /ecosystem) */
+.theme-logo--light { display: none; }
+.theme-logo--dark { display: inline-block; }
+[data-theme="light"] .theme-logo--light { display: inline-block; }
+[data-theme="light"] .theme-logo--dark { display: none; }
 
 /* ──────────────────────────────────────────────────────────────
    Utility
@@ -1041,7 +575,7 @@ a:hover {
 }
 
 .text-accent {
-  color: var(--accent);
+  color: var(--accent-light);
 }
 
 .truncate-mono {
@@ -1156,7 +690,7 @@ a:hover {
   border-radius: 50%;
   display: grid; place-items: center;
   font-size: clamp(0.95rem, 3vw, 1.15rem);
-  color: var(--accent);
+  color: var(--accent-light);
   background: var(--accent-glow, rgba(229,72,77,0.12));
   border: 1px solid var(--accent);
 }
@@ -1217,7 +751,7 @@ a:hover {
 .nsd__table tbody tr:last-child th,
 .nsd__table tbody tr:last-child td { border-bottom: none; }
 .nsd__yes { color: var(--success, #46A758); font-weight: 700; }
-.nsd__no { color: var(--accent); font-weight: 600; font-size: 0.92em; }
+.nsd__no { color: var(--accent-light); font-weight: 600; font-size: 0.92em; }
 .nsd__note { opacity: 0.65; font-size: 0.92em; }
 
 .nsd__callout {
@@ -1230,7 +764,7 @@ a:hover {
   font-size: clamp(0.78rem, 2.4vw, 0.84rem);
   line-height: 1.55; opacity: 0.9;
 }
-.nsd__callout-icon { color: var(--accent); flex-shrink: 0; }
+.nsd__callout-icon { color: var(--accent-light); flex-shrink: 0; }
 
 .nsd__foot {
   flex: 0 0 auto;

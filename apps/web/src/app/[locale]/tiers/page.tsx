@@ -93,7 +93,7 @@ export default function TiersPage() {
         .mainnet-info__contract-item { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--bg-secondary); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); }
         .contract-label { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
         .contract-address { font-family: monospace; font-size: 0.88rem; color: var(--accent-light); text-decoration: none; word-break: break-all; }
-        .contract-address:hover { color: var(--accent); }
+        .contract-address:hover { color: var(--accent-light); }
 
         @media (max-width: 768px) {
           .tiers-container { padding-top: 1rem; padding-bottom: 3rem; }
