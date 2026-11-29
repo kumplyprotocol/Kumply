@@ -144,8 +144,15 @@
     "title1": "Know who's behind the wallet,",
     "title2": "or the agent.",
     "description": "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level. Documents stay with the identity provider; only the result goes on-chain.",
-    "btnPrimary": "Try It Free on Testnet",
-    "btnSecondary": "See How It Works"
+    "btnPrimary": "Try it on Fuji",
+    "btnSecondary": "See how it works",
+    "badgeFuji": "KYC demos run on Fuji",
+    "scanPerson": "Person · Level 2",
+    "scanBusiness": "Business · KYB",
+    "scanAgent": "Agent · KYA · owner verified",
+    "scanAgentSubject": "agent #374",
+    "scanIllustrative": "Illustrative example",
+    "scanAria": "Illustration: a wallet, an AI agent and a company are checked in turn, and each shows the kind of KUMPLY credential it holds."
   },
   "Home": {
     "testnetBanner": "Live on Avalanche Mainnet C-Chain (read-only Beta). Automated KYC demos run on Fuji Testnet.",
