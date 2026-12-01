@@ -523,6 +523,9 @@ export const DECK_HTML = `
       <a href="https://testnet.snowtrace.io/tx/0x084e7d548c08fd3a7440cb2a891a7448b2088c8250e8fb5e7e3e3211a462d8aa">Tier 5 attestation issued to the control wallet</a>, and
       <a href="https://testnet.snowtrace.io/tx/0x4a4490f570fdab1d94f539cc839e85222be608525fd61cfd2a43f08c35a1d9b1">sponsored UserOperation from the control wallet</a>. On October 2, 2026, 0xgasless publicly highlighted KUMPLY on X
       as a team it supports with its gas-sponsorship infrastructure (<a href="https://x.com/0xGasless/status/2106040076014903341" target="_blank" rel="noopener noreferrer">0xgasless post on X</a>).
+      0xgasless now documents the lane in the Partners section of its own docs site: <a href="https://docs.0xgasless.com/partners/" target="_blank" rel="noopener noreferrer">overview</a>,
+      <a href="https://docs.0xgasless.com/partners/kumply/quickstart/" target="_blank" rel="noopener noreferrer">quickstart</a>, <a href="https://docs.0xgasless.com/partners/kumply/how-it-works/" target="_blank" rel="noopener noreferrer">how the lane decides</a> and
+      <a href="https://docs.0xgasless.com/partners/kumply/reference/" target="_blank" rel="noopener noreferrer">reference</a>, Fuji only (checked December 1, 2026).
       Technical pilot on testnet with demo attestations; no mainnet usage yet.</p>
     <div class="grid cols-3">
       <div class="cell">
@@ -1067,6 +1070,9 @@ export const DECK_HTML_ES = `
       <a href="https://testnet.snowtrace.io/tx/0x084e7d548c08fd3a7440cb2a891a7448b2088c8250e8fb5e7e3e3211a462d8aa">attestation Tier 5 emitida a la wallet de control</a> y
       <a href="https://testnet.snowtrace.io/tx/0x4a4490f570fdab1d94f539cc839e85222be608525fd61cfd2a43f08c35a1d9b1">UserOperation patrocinada de la wallet de control</a>. El 2 de octubre de 2026, 0xgasless destacó públicamente a KUMPLY en X
       como un equipo al que apoya con su infraestructura de patrocinio de gas (<a href="https://x.com/0xGasless/status/2106040076014903341" target="_blank" rel="noopener noreferrer">publicación de 0xgasless en X</a>).
+      0xgasless ya documenta el carril en la sección Partners de su propio sitio de documentación: <a href="https://docs.0xgasless.com/partners/" target="_blank" rel="noopener noreferrer">resumen</a>,
+      <a href="https://docs.0xgasless.com/partners/kumply/quickstart/" target="_blank" rel="noopener noreferrer">guía rápida</a>, <a href="https://docs.0xgasless.com/partners/kumply/how-it-works/" target="_blank" rel="noopener noreferrer">cómo decide el carril</a> y
+      <a href="https://docs.0xgasless.com/partners/kumply/reference/" target="_blank" rel="noopener noreferrer">referencia</a>, solo en Fuji (revisado el 1 de diciembre de 2026).
       Piloto técnico en testnet con attestations de demo; todavía sin uso en mainnet.</p>
     <div class="grid cols-3">
       <div class="cell">
