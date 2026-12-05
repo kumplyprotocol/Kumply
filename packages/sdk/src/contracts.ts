@@ -1,4 +1,3 @@
-/** ABI for AttestationStore contract */
 /**
  * PqKeyRegistry: each address registers the sha256 of its own ML-DSA-65 public key.
  * Only the first registration per address counts; later ones revert.
@@ -32,6 +31,7 @@ export const PQ_KEY_REGISTRY_ABI = [
   },
 ] as const;
 
+/** ABI for AttestationStore contract */
 export const ATTESTATION_STORE_ABI = [
   // ── Read: free public verification ───────────────────────────────────
   {
