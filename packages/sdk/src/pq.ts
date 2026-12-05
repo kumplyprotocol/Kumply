@@ -76,6 +76,12 @@ export interface PqAttestationBundle {
   signature: string;
   /** UNIX seconds. Not signed. */
   signedAt: number;
+  /**
+   * The digest the signature was published with (PqKeyRegistry event), `0x`-prefixed. Optional.
+   * When present it is compared with the current record first, so a signature for an earlier
+   * version of the record reads `stale`, not `invalid-signature`.
+   */
+  digest?: Hex;
 }
 
 /** An issuer's pinned post-quantum public key. */
@@ -314,9 +320,10 @@ export async function evaluatePqAttestation(params: {
 
   const bundle = params.bundle;
   if (!bundle) return { attestation, pq: "unsigned", statement };
-  if (params.publishedDigest !== undefined) {
+  const publishedDigest = params.publishedDigest ?? bundle.digest;
+  if (publishedDigest !== undefined) {
     const expected = `0x${statement.slice(PQ_ATTESTATION_DOMAIN.length + 1)}`;
-    if (params.publishedDigest.toLowerCase() !== expected) return { attestation, pq: "stale", statement };
+    if (publishedDigest.toLowerCase() !== expected) return { attestation, pq: "stale", statement };
   }
 
   const pinned = findPinnedIssuerKey(params.issuerKeys, record.verifier);

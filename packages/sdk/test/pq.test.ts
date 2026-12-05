@@ -170,6 +170,18 @@ describe('evaluatePqAttestation', () => {
     expect(r2.pq).toBe('invalid-signature');
   });
 
+  it('a bundle that carries its published digest (as the API serves it) reads stale for an older version', async () => {
+    const k = await issuer();
+    const old = { ...FUJI_VECTOR, tier: 4 };
+    const bundle = { ...(await signPqAttestation(old, k.secretKey, k.publicKey, NOW)), digest: `0x${pqAttestationDigest(old)}` as `0x${string}` };
+    const r = await evaluatePqAttestation({ ...base, record, bundle, issuerKeys: k.keys });
+    expect(r.pq).toBe('stale');
+
+    const current = { ...(await signPqAttestation(FUJI_VECTOR, k.secretKey, k.publicKey, NOW)), digest: `0x${FUJI_VECTOR_DIGEST}` as `0x${string}` };
+    const r2 = await evaluatePqAttestation({ ...base, record, bundle: current, issuerKeys: k.keys });
+    expect(r2.pq).toBe('valid');
+  });
+
   it('a signature over a different record is invalid', async () => {
     const k = await issuer();
     const bundle = await signPqAttestation({ ...FUJI_VECTOR, tier: 4 }, k.secretKey, k.publicKey, NOW);

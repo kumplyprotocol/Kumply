@@ -9,6 +9,7 @@
   - `PQ_ISSUER_KEYS`: pinned issuer keys by verifier address (empty until the first Fuji issuer key is registered). `PQ_KEY_REGISTRY_ABI` for the on-chain first-key registry.
 
 - `publishPqAttestation()`: issuer side. Reads the mined record, signs it, and publishes the signature through `PqKeyRegistry.publishSignature`. Never throws, so issuance never depends on it. Both issuing routes use it.
+- `PqAttestationBundle.digest` (optional): the digest published with the signature. `GET /api/attestation/:address/pq` returns it, and when present a signature for an earlier version of the record reads `stale` instead of `invalid-signature`.
 - `getPublishedPqSignature()`: reads the last signature a verifier published about a subject (one view call, one single-block getLogs). `checkPqAttestation` uses it when no bundle is passed.
 
 ### Notes

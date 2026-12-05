@@ -769,7 +769,9 @@ app.get('/api/attestation/:address', healthLimiter, async (req: Request, res: Re
 
 // ──────────────────────────────────────────────────────────────────
 // GET /api/attestation/:address/pq: the post-quantum signature published for this address
-// Returns only { alg, keyId, signature, signedAt }. Read from the chain, rate-limited.
+// Returns only { alg, keyId, signature, signedAt, digest }, read from the chain, rate-limited.
+// `digest` is the one published with the signature: pass the whole object to the SDK and a
+// signature for an earlier version of the record reads "stale", not "invalid-signature".
 // It does not say the signature is valid: check it with @kumply/sdk or on kumply.xyz/check.
 // ──────────────────────────────────────────────────────────────────
 app.get('/api/attestation/:address/pq', healthLimiter, async (req: Request, res: Response): Promise<void> => {
@@ -793,7 +795,7 @@ app.get('/api/attestation/:address/pq', healthLimiter, async (req: Request, res:
       res.status(404).json({ error: 'No post-quantum signature' });
       return;
     }
-    res.json({ alg: sig.alg, keyId: sig.keyId, signature: sig.signature, signedAt: sig.signedAt });
+    res.json({ alg: sig.alg, keyId: sig.keyId, signature: sig.signature, signedAt: sig.signedAt, digest: sig.digest });
   } catch (error) {
     log('ERROR', 'pq_lookup_failed', { address: req.params.address, message: String(error) });
     res.status(500).json({ error: 'Internal server error' });
