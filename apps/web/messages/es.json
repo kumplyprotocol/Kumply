@@ -311,7 +311,7 @@
     "mainnetKycNotice": "Todavía no se emiten atestaciones en mainnet. Empiezan cuando la verificación de identidad de producción esté activa. Hoy la verificación automática funciona en Fuji.",
     "switchToFujiBtn": "Cambiar a Fuji Testnet",
     "consentLabel": "Acepto que KUMPLY procese mi documento de identidad y datos biométricos (incluyendo prueba de vida) a través de Sumsub, con el único fin de emitir mi verificación.",
-    "kycExplainer": "Completa la verificación de identidad a continuación. Tus documentos y datos de identidad los procesa Sumsub. KUMPLY guarda solo tu dirección, tu nivel y el resultado, y los publica en la cadena.",
+    "kycExplainer": "Completa la verificación de identidad a continuación. Tus documentos y datos de identidad los procesa Sumsub. KUMPLY guarda solo tu dirección, tu nivel y el resultado, y los publica en la cadena; en Fuji, junto con la firma post-cuántica del emisor sobre ese registro.",
     "connectedBadge": "Conectado",
     "consentPrivacyLink": "Lee el aviso de privacidad"
   },
@@ -382,7 +382,7 @@
       "p1": "Tus usuarios prueban quiénes son sin entregarte documentos sensibles. En producción, la verificación la hace Sumsub, un proveedor de identidad independiente. Hoy, en Fuji, las credenciales son demo. Después KUMPLY escribe una atestación en la cadena. A la cadena no van documentos ni datos de identidad: solo la dirección, su nivel y su vencimiento, y eso es público.",
       "p2": "¿El resultado? Tus usuarios están verificados, y tú nunca tocas ni almacenas sus documentos. La atestación está ligada a la dirección de la wallet y solo el verificador de KUMPLY puede escribirla o revocarla; no es un token y no se puede transferir.",
       "f1Title": "Tú Nunca Ves los Datos",
-      "f1Desc": "Los documentos los procesa Sumsub, no KUMPLY. En la cadena, KUMPLY solo registra la dirección, su nivel y su vencimiento.",
+      "f1Desc": "Los documentos los procesa Sumsub, no KUMPLY. En la cadena, KUMPLY solo registra la dirección, su nivel y su vencimiento y, en Fuji, la firma post-cuántica del emisor sobre ese mismo registro.",
       "f2Title": "Una persona, una identidad",
       "f2Desc": "Una persona verificada puede vincular varias wallets sin repetir el KYC. La verificación de producción incluye prueba de vida.",
       "f3Title": "Identificaciones oficiales, según Sumsub",
@@ -456,14 +456,14 @@
     "privacy": {
       "title": "Privacidad",
       "subtitle": "Qué datos tratamos, para qué y qué pasa en la cadena",
-      "p1": "La verificación de identidad la hace Sumsub, un proveedor independiente, como nuestro encargado. Tus documentos y tu selfie se quedan con Sumsub; KUMPLY recibe el resultado y escribe en la blockchain tu dirección, tu nivel y su vencimiento. Eso es público.",
+      "p1": "La verificación de identidad la hace Sumsub, un proveedor independiente, como nuestro encargado. Tus documentos y tu selfie se quedan con Sumsub; KUMPLY recibe el resultado y escribe en la blockchain tu dirección, tu nivel y su vencimiento. En Fuji también publica la firma post-cuántica del emisor sobre ese mismo registro. Eso es público.",
       "p2": "La dirección con su nivel cuenta como dato personal. También recibimos el identificador de tu solicitud en Sumsub y su estado. El aviso de privacidad completo, con quién es responsable, las finalidades y cómo ejercer tus derechos, está en preparación y se publicará en esta página.",
       "f1Title": "Documentos fuera de la cadena",
-      "f1Desc": "A la cadena no van documentos ni datos de identidad, solo la dirección, su nivel y sus fechas.",
+      "f1Desc": "A la cadena no van documentos ni datos de identidad, solo la dirección, su nivel y sus fechas y, en Fuji, la firma post-cuántica del emisor sobre ese mismo registro.",
       "f2Title": "Consentimiento antes de verificar",
       "f2Desc": "Ves qué se trata y das tu consentimiento antes de iniciar la verificación.",
       "f3Title": "Revocación, no borrado",
-      "f3Desc": "El verificador de KUMPLY puede revocar tu atestación cuando lo pidas. La blockchain no se puede borrar: la revocación queda registrada y el historial sigue visible.",
+      "f3Desc": "El verificador de KUMPLY puede revocar tu atestación cuando lo pidas. La blockchain no se puede borrar: la revocación queda registrada y el historial sigue visible. Lo mismo pasa con la firma post-cuántica del emisor en Fuji.",
       "p3": "Cualquiera puede revisar una dirección o un agente ERC-8004 en /check. La consulta corre en el navegador de quien la hace, contra el RPC público de Avalanche, así que los servidores de KUMPLY no la reciben ni la guardan. Solo muestra lo que ya es público en la cadena (si hay una credencial válida, su tipo, nivel y fechas) y nunca las otras wallets ligadas a la misma persona."
     },
     "terms": {
@@ -682,7 +682,7 @@
     },
     "sdk": {
       "title": "Referencia del SDK",
-      "subtitle": "TypeScript-first, construido sobre viem. Tree-shakable, sin dependencias runtime más allá de viem.",
+      "subtitle": "TypeScript-first, construido sobre viem y tree-shakable. Las revisiones post-cuánticas cargan @noble/post-quantum la primera vez que se usan.",
       "note": "La referencia completa de la API y los tipos viven en el paquete @kumply/sdk. Todas las lecturas son sin gas; las escrituras requieren rol de verifier."
     },
     "tools": {
@@ -923,7 +923,7 @@
     "agentNotFound": "El agente #{id} no está registrado en ERC-8004 en {network}.",
     "readError": "No se pudo leer la cadena. Revisa tu conexión e intenta de nuevo.",
     "viewSnowtrace": "Snowtrace",
-    "pqValid": "Firma post-cuántica (ML-DSA-65): válida. Revisada en tu navegador, con la llave del emisor registrada en Avalanche.",
+    "pqValid": "Firma post-cuántica (ML-DSA-65): válida. Revisada en tu navegador, con la llave del emisor registrada en Avalanche Fuji.",
     "pqStale": "Esta versión de la credencial no tiene firma post-cuántica.",
     "pqUnsigned": "Esta credencial no tiene firma post-cuántica.",
     "pqUnrecognized": "Firma post-cuántica con una llave que KUMPLY no reconoce para este emisor.",

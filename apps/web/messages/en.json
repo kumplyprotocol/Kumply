@@ -311,7 +311,7 @@
     "mainnetKycNotice": "No attestations are issued on mainnet yet. They start once production identity verification is active. Automated verification works on Fuji today.",
     "switchToFujiBtn": "Switch to Fuji Testnet",
     "consentLabel": "I agree that KUMPLY may process my identity document and biometric data (including liveness/facial data) via Sumsub, solely for verification purposes.",
-    "kycExplainer": "Complete the identity verification below. Your documents and identity data are processed by Sumsub. KUMPLY keeps only your address, your level and the result, and publishes them on-chain.",
+    "kycExplainer": "Complete the identity verification below. Your documents and identity data are processed by Sumsub. KUMPLY keeps only your address, your level and the result, and publishes them on-chain, on Fuji together with the issuer's post-quantum signature over that record.",
     "connectedBadge": "Connected",
     "consentPrivacyLink": "Read the privacy notice"
   },
@@ -382,7 +382,7 @@
       "p1": "Your users prove who they are without handing over sensitive documents to you. In production, verification is done by Sumsub, an independent identity provider. On Fuji today, credentials are demo. KUMPLY then writes an attestation on-chain. No documents or identity data go on-chain: only the address, its level and its expiry, and that is public.",
       "p2": "The result? Your users are verified, and you never touch or store their documents. The attestation is bound to the wallet address and only KUMPLY's verifier can write or revoke it; it is not a token and cannot be transferred.",
       "f1Title": "You Never See the Data",
-      "f1Desc": "Documents are processed by Sumsub, not by KUMPLY. On-chain, KUMPLY only records the address, its level and its expiry.",
+      "f1Desc": "Documents are processed by Sumsub, not by KUMPLY. On-chain, KUMPLY only records the address, its level and its expiry and, on Fuji, the issuer's post-quantum signature over that same record.",
       "f2Title": "One person, one identity",
       "f2Desc": "A verified person can link several wallets without repeating KYC. Production verification includes a liveness check.",
       "f3Title": "Official IDs, per Sumsub",
@@ -456,14 +456,14 @@
     "privacy": {
       "title": "Privacy",
       "subtitle": "What data we process, why, and what happens on-chain",
-      "p1": "Identity verification is done by Sumsub, an independent provider acting on our behalf. Your documents and selfie stay with Sumsub; KUMPLY receives the result and writes your address, your level and its expiry on-chain. That is public.",
+      "p1": "Identity verification is done by Sumsub, an independent provider acting on our behalf. Your documents and selfie stay with Sumsub; KUMPLY receives the result and writes your address, your level and its expiry on-chain. On Fuji, it also publishes the issuer's post-quantum signature over that same record. That is public.",
       "p2": "Your address with its level counts as personal data. We also receive the id of your Sumsub request and its status. A full privacy notice, with who is responsible, the purposes and how to exercise your rights, is being prepared and will be published on this page.",
       "f1Title": "Documents stay off-chain",
-      "f1Desc": "No documents or identity data go on-chain, only the address, its level and its dates.",
+      "f1Desc": "No documents or identity data go on-chain, only the address, its level and its dates and, on Fuji, the issuer's post-quantum signature over that same record.",
       "f2Title": "Consent before verifying",
       "f2Desc": "You see what is processed and give your consent before the verification starts.",
       "f3Title": "Revocation, not erasure",
-      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible.",
+      "f3Desc": "KUMPLY's verifier can revoke your attestation when you ask. The blockchain cannot be erased: the revocation is recorded and the history stays visible. The same applies to the issuer's post-quantum signature on Fuji.",
       "p3": "Anyone can look up an address or an ERC-8004 agent at /check. The lookup runs in the visitor's browser against Avalanche's public RPC, so KUMPLY's servers do not receive or store it. It shows only what is already public on-chain (whether there is a valid credential, its kind, level and dates) and never the other wallets linked to the same person."
     },
     "terms": {
@@ -682,7 +682,7 @@
     },
     "sdk": {
       "title": "SDK Reference",
-      "subtitle": "TypeScript-first, built on viem. Tree-shakable, zero runtime dependencies beyond viem.",
+      "subtitle": "TypeScript-first, built on viem and tree-shakable. Post-quantum checks load @noble/post-quantum on first use.",
       "note": "Full API reference and type definitions live in the @kumply/sdk package. All reads are gas-free; writes require a verifier role."
     },
     "tools": {
@@ -923,7 +923,7 @@
     "agentNotFound": "Agent #{id} is not registered in ERC-8004 on {network}.",
     "readError": "Could not read the chain. Check your connection and try again.",
     "viewSnowtrace": "Snowtrace",
-    "pqValid": "Post-quantum signature (ML-DSA-65): valid. Checked in your browser, with the issuer key registered on Avalanche.",
+    "pqValid": "Post-quantum signature (ML-DSA-65): valid. Checked in your browser, with the issuer key registered on Avalanche Fuji.",
     "pqStale": "This version of the credential has no post-quantum signature.",
     "pqUnsigned": "This credential has no post-quantum signature.",
     "pqUnrecognized": "Post-quantum signature from a key KUMPLY does not recognize for this issuer.",
