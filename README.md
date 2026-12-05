@@ -34,6 +34,8 @@ Full read/write environment — this is where the KYC flow at [kumply.xyz/verify
 | AttestationStore | [`0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD`](https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD) |
 | ComplianceGate | [`0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF`](https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF) |
 | KumplyValidatorSetManager | [`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64) |
+| IdentityLinkRegistry | [`0x5853e1582Adb38301DF87b415f481A2d37c79DAc`](https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc) |
+| PqKeyRegistry | [`0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87`](https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87) |
 
 ## ⚡ The Problem
 
