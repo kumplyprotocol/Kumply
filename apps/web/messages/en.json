@@ -924,6 +924,7 @@
     "readError": "Could not read the chain. Check your connection and try again.",
     "viewSnowtrace": "Snowtrace",
     "pqValid": "Post-quantum signature (ML-DSA-65): valid. Checked in your browser, with the issuer key registered on Avalanche.",
+    "pqStale": "This version of the credential has no post-quantum signature.",
     "pqUnsigned": "This credential has no post-quantum signature.",
     "pqUnrecognized": "Post-quantum signature from a key KUMPLY does not recognize for this issuer.",
     "pqInvalid": "The post-quantum signature does not match this credential.",

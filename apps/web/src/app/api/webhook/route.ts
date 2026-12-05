@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import crypto from 'crypto';
 import { createWalletClient, createPublicClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
@@ -144,21 +144,24 @@ export async function POST(request: Request) {
       blockNumber: receipt.blockNumber.toString(),
     });
 
-    // Second, post-quantum signature over the mined record (Fuji). Same SDK function as the
-    // Express API. Never blocks or undoes issuance; the seed is never logged.
+    // Second, post-quantum signature over the mined record (Fuji), after the response is sent
+    // (next/server after()), so Sumsub's webhook timeout never waits on a second transaction.
+    // Same SDK function as the Express API. Never undoes issuance; the seed is never logged.
     const pqKeyRegistry = process.env.CONTRACT_PQ_KEY_REGISTRY;
     const pqSeed = process.env.PQ_ISSUER_SEED;
     if (pqKeyRegistry && pqSeed) {
-      const pq = await publishPqAttestation({
-        publicClient,
-        walletClient,
-        pqKeyRegistry,
-        attestationStore: contractAddress,
-        subject: externalUserId,
-        seed: pqSeed,
+      after(async () => {
+        const pq = await publishPqAttestation({
+          publicClient,
+          walletClient,
+          pqKeyRegistry,
+          attestationStore: contractAddress,
+          subject: externalUserId,
+          seed: pqSeed,
+        });
+        if (pq.ok) log('AUDIT', 'pq_signature_published', { address: externalUserId, txHash: pq.txHash, digest: pq.digest });
+        else log('WARN', 'pq_signature_failed', { address: externalUserId, reason: pq.reason });
       });
-      if (pq.ok) log('AUDIT', 'pq_signature_published', { address: externalUserId, txHash: pq.txHash, digest: pq.digest });
-      else log('WARN', 'pq_signature_failed', { address: externalUserId, reason: pq.reason });
     }
 
     return new NextResponse('OK', { status: 200 });

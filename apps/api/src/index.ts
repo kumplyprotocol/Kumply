@@ -433,10 +433,11 @@ app.post('/webhook/sumsub', webhookLimiter, async (req: Request, res: Response):
       gasUsed: receipt.gasUsed.toString(),
     });
 
-    // Second, post-quantum signature over the mined record. Never blocks or undoes issuance.
-    await publishPq(externalUserId as `0x${string}`, { applicantId });
-
     res.status(200).send('OK');
+
+    // Second, post-quantum signature over the mined record, after answering Sumsub so its
+    // webhook timeout never depends on a second transaction. Never undoes issuance.
+    void publishPq(externalUserId as `0x${string}`, { applicantId });
   } catch (error) {
     log('ERROR', 'webhook_exception', { message: String(error) });
     res.status(500).json({ error: 'Internal server error' });
@@ -643,7 +644,7 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
         txHash: issueTxHash,
         blockNumber: issueReceipt.blockNumber.toString(),
       });
-      await publishPq(newAddress as `0x${string}`, { linkedFrom: oldAddress });
+      void publishPq(newAddress as `0x${string}`, { linkedFrom: oldAddress });
     }
 
     res.status(200).json({ oldAddress, newAddress, tier: oldStatus.tier, linked: true });

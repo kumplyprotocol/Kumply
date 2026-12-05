@@ -110,6 +110,20 @@ describe('publishPqAttestation', () => {
   });
 });
 
+describe('publishPqAttestation logs', () => {
+  it('strips URLs from the failure reason', async () => {
+    const { publicClient, walletClient } = clients({
+      readContract: vi.fn(async () => { throw new Error('HTTP request failed. URL: https://rpc.example/v1/SECRETKEY123 Status: 500'); }),
+    });
+    const r = await publishPqAttestation({ publicClient, walletClient, ...base });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.reason).not.toContain('SECRETKEY123');
+      expect(r.reason).toContain('[url]');
+    }
+  });
+});
+
 describe('getPublishedPqSignature', () => {
   it('returns null when nothing was published', async () => {
     const publicClient = { readContract: vi.fn(async () => 0n) } as any;

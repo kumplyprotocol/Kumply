@@ -203,6 +203,7 @@ export function CheckLookup({ initial }: { initial?: CheckQuery | null }) {
                   <p className={`check-dates check-pq check-pq--${result.pq}`}>
                     {result.pq === "valid" && t("pqValid")}
                     {result.pq === "unsigned" && t("pqUnsigned")}
+                    {result.pq === "stale" && t("pqStale")}
                     {result.pq === "unrecognized-key" && t("pqUnrecognized")}
                     {result.pq === "invalid-signature" && t("pqInvalid")}
                     {result.pq === "error" && t("pqError")}

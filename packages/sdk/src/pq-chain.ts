@@ -187,6 +187,7 @@ export async function publishPqAttestation(params: {
     return { ok: true, txHash, digest, keyId: key.keyId };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    return { ok: false, reason: msg.slice(0, 300) };
+    // viem errors can include the RPC URL, which may carry an API key: strip URLs before logging.
+    return { ok: false, reason: msg.replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[url]").slice(0, 300) };
   }
 }
