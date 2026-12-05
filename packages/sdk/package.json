@@ -1,7 +1,7 @@
 {
   "name": "@kumply/sdk",
   "version": "1.6.0",
-  "description": "TypeScript SDK for KUMPLY compliance infrastructure on the AVALANCHE\u00ae public blockchain",
+  "description": "TypeScript SDK for KUMPLY compliance infrastructure on the AVALANCHE® public blockchain",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -49,6 +49,7 @@
     "dev": "tsc --watch"
   },
   "dependencies": {
+    "@noble/post-quantum": "0.7.1",
     "viem": "^2.48.0"
   },
   "devDependencies": {

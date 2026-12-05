@@ -126,6 +126,20 @@ address, not how much it may spend. Enforce limits in your own contract (for exa
 cap), or have the agent act through a smart account that enforces them. A plain wallet (EOA) can't
 limit itself.
 
+## Post-quantum signatures (Fuji, next)
+
+Attestations can carry a post-quantum signature (ML-DSA-65, NIST FIPS 204), checked in your browser or in this SDK, with the issuer key registered on Avalanche. It protects the issuer's statement about a record (address, tier, issued, expiry, verifier). It does not change transactions or wallets, and it is not checked on-chain: Avalanche C-Chain has no native ML-DSA verification.
+
+```typescript
+const r = await client.checkPqAttestation(address, bundle, { pqKeyRegistryAddress });
+if (r.attestation !== "active") {
+  // expired, revoked or never issued: stop here, whatever r.pq says
+}
+r.pq; // "valid" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable"
+```
+
+A signature counts only if it comes from the key pinned in `PQ_ISSUER_KEYS` for the verifier that issued the record, and that key is the first one the verifier registered on-chain. Needs Node >= 20.19 or a bundler.
+
 ## API reference
 
 ### `new KumplyClient(options)`
