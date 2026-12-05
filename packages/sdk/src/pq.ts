@@ -242,10 +242,19 @@ export type AttestationState = "active" | "expired" | "none";
  * - `unsigned`: no signature was provided (every attestation issued before this feature).
  * - `unrecognized-key`: the verifier has no pinned key, the bundle names another key, or the
  *   pinned key is not the verifier's first registered key (see `keyReason`).
- * - `invalid-signature`: the key is right but the signature does not match the record.
+ * - `stale`: the last published signature is for an earlier version of this record (it was
+ *   re-issued and not signed again). Not tampering: this version simply has no signature.
+ * - `invalid-signature`: the signature names this exact record and the right key, but does not
+ *   verify. That is the only status that suggests tampering.
  * - `not-applicable`: there is no record to check.
  */
-export type PqSignatureStatus = "valid" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable";
+export type PqSignatureStatus =
+  | "valid"
+  | "unsigned"
+  | "stale"
+  | "unrecognized-key"
+  | "invalid-signature"
+  | "not-applicable";
 
 /** Why a key was not recognized. */
 export type PqKeyReason = "no-pinned-key" | "key-mismatch" | "not-registered" | "not-first";
@@ -283,6 +292,8 @@ export async function evaluatePqAttestation(params: {
   bundle: PqAttestationBundle | null | undefined;
   issuerKeys: PqIssuerKeyMap;
   registryFirstKeyId?: Hex | null;
+  /** Digest the signature was published with (from PqKeyRegistry). Compared before verifying. */
+  publishedDigest?: Hex;
   now?: number;
 }): Promise<PqAttestationCheck> {
   const { record } = params;
@@ -303,6 +314,10 @@ export async function evaluatePqAttestation(params: {
 
   const bundle = params.bundle;
   if (!bundle) return { attestation, pq: "unsigned", statement };
+  if (params.publishedDigest !== undefined) {
+    const expected = `0x${statement.slice(PQ_ATTESTATION_DOMAIN.length + 1)}`;
+    if (params.publishedDigest.toLowerCase() !== expected) return { attestation, pq: "stale", statement };
+  }
 
   const pinned = findPinnedIssuerKey(params.issuerKeys, record.verifier);
   if (!pinned) return { attestation, pq: "unrecognized-key", keyReason: "no-pinned-key", statement };

@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { KumplyClient, categoryOfTier } from "@kumply/sdk";
-import type { AttestedParty, Erc8004AgentCheck } from "@kumply/sdk";
+import { KumplyClient, categoryOfTier, PQ_KEY_REGISTRY } from "@kumply/sdk";
+import type { AttestedParty, Erc8004AgentCheck, PqSignatureStatus } from "@kumply/sdk";
 import { Link } from "@/i18n/routing";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 
@@ -12,7 +12,7 @@ import { parseCheckInput, type CheckQuery } from "@/lib/check-query";
 type Party = { address: string; verified: boolean; tier: number; issued?: number; expiry: number };
 
 type Result =
-  | { kind: "address"; party: Party; mainnetEmpty: boolean }
+  | { kind: "address"; party: Party; mainnetEmpty: boolean; pq: PqSignatureStatus | "error" | null }
   | { kind: "agent"; id: string; check: Erc8004AgentCheck; mainnetEmpty: boolean }
   | { kind: "agentNotFound"; id: string }
   | { kind: "error" };
@@ -58,10 +58,20 @@ export function CheckLookup({ initial }: { initial?: CheckQuery | null }) {
       try {
         if (q.kind === "address") {
           const [r, mainnetEmpty] = await Promise.all([client.verify(q.value), mainnetEmptyP]);
+          // Post-quantum signature: Fuji only, checked here in the browser, and only for an active
+          // credential. A valid signature never turns an expired or revoked credential into a valid one.
+          let pq: PqSignatureStatus | "error" | null = null;
+          if (network === "fuji" && PQ_KEY_REGISTRY.fuji && r.verified) {
+            pq = await client
+              .checkPqAttestation(q.value, undefined, { pqKeyRegistryAddress: PQ_KEY_REGISTRY.fuji })
+              .then((c) => c.pq)
+              .catch(() => "error" as const);
+          }
           next = {
             kind: "address",
             party: { address: q.value, verified: r.verified, tier: r.tier, issued: r.timestamp, expiry: r.expiry },
             mainnetEmpty,
+            pq,
           };
         } else {
           try {
@@ -189,6 +199,16 @@ export function CheckLookup({ initial }: { initial?: CheckQuery | null }) {
             {result.kind === "address" && (
               <>
                 <PartyRow label={t("addressLabel")} p={result.party} />
+                {result.party.verified && result.pq && result.pq !== "not-applicable" && (
+                  <p className={`check-dates check-pq check-pq--${result.pq}`}>
+                    {result.pq === "valid" && t("pqValid")}
+                    {result.pq === "unsigned" && t("pqUnsigned")}
+                    {result.pq === "stale" && t("pqStale")}
+                    {result.pq === "unrecognized-key" && t("pqUnrecognized")}
+                    {result.pq === "invalid-signature" && t("pqInvalid")}
+                    {result.pq === "error" && t("pqError")}
+                  </p>
+                )}
                 {result.mainnetEmpty && !result.party.verified && <p className="check-note">{t("mainnetEmpty")}</p>}
               </>
             )}

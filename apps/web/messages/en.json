@@ -923,6 +923,12 @@
     "agentNotFound": "Agent #{id} is not registered in ERC-8004 on {network}.",
     "readError": "Could not read the chain. Check your connection and try again.",
     "viewSnowtrace": "Snowtrace",
+    "pqValid": "Post-quantum signature (ML-DSA-65): valid. Checked in your browser, with the issuer key registered on Avalanche.",
+    "pqStale": "This version of the credential has no post-quantum signature.",
+    "pqUnsigned": "This credential has no post-quantum signature.",
+    "pqUnrecognized": "Post-quantum signature from a key KUMPLY does not recognize for this issuer.",
+    "pqInvalid": "The post-quantum signature does not match this credential.",
+    "pqError": "Could not read the post-quantum signature.",
     "privacy": "The lookup runs in your browser against Avalanche's public RPC. KUMPLY's servers don't receive or store what you check. Opening a shared /check link is a normal page visit for our host."
   }
 }

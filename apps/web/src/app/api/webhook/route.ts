@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import crypto from 'crypto';
 import { createWalletClient, createPublicClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { avalancheFuji } from 'viem/chains';
-import { KumplyClient, ATTESTATION_STORE_ABI } from '@kumply/sdk';
+import { KumplyClient, ATTESTATION_STORE_ABI, publishPqAttestation } from '@kumply/sdk';
 
 // Vercel: allow up to 60s for blockchain tx confirmation (Fuji ~2s blocks, but may queue)
 export const maxDuration = 60;
@@ -143,6 +143,26 @@ export async function POST(request: Request) {
       txHash,
       blockNumber: receipt.blockNumber.toString(),
     });
+
+    // Second, post-quantum signature over the mined record (Fuji), after the response is sent
+    // (next/server after()), so Sumsub's webhook timeout never waits on a second transaction.
+    // Same SDK function as the Express API. Never undoes issuance; the seed is never logged.
+    const pqKeyRegistry = process.env.CONTRACT_PQ_KEY_REGISTRY;
+    const pqSeed = process.env.PQ_ISSUER_SEED;
+    if (pqKeyRegistry && pqSeed) {
+      after(async () => {
+        const pq = await publishPqAttestation({
+          publicClient,
+          walletClient,
+          pqKeyRegistry,
+          attestationStore: contractAddress,
+          subject: externalUserId,
+          seed: pqSeed,
+        });
+        if (pq.ok) log('AUDIT', 'pq_signature_published', { address: externalUserId, txHash: pq.txHash, digest: pq.digest });
+        else log('WARN', 'pq_signature_failed', { address: externalUserId, reason: pq.reason });
+      });
+    }
 
     return new NextResponse('OK', { status: 200 });
   } catch (error) {

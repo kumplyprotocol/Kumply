@@ -1,7 +1,7 @@
-/** ABI for AttestationStore contract */
 /**
- * PqKeyRegistry: each address registers the sha256 of its own ML-DSA-65 public key.
- * Only the first registration per address counts; later ones revert.
+ * PqKeyRegistry: each address registers the sha256 of its own ML-DSA-65 public key (only the
+ * first counts) and can publish ML-DSA-65 signatures about a subject. The contract stores the
+ * block of the last one per (signer, subject), so readers need one getLogs call on one block.
  */
 export const PQ_KEY_REGISTRY_ABI = [
   {
@@ -22,6 +22,39 @@ export const PQ_KEY_REGISTRY_ABI = [
     ],
   },
   {
+    type: "function",
+    name: "publishSignature",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "subject", type: "address" },
+      { name: "digest", type: "bytes32" },
+      { name: "signature", type: "bytes" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "lastSignatureBlock",
+    stateMutability: "view",
+    inputs: [
+      { name: "signer", type: "address" },
+      { name: "subject", type: "address" },
+    ],
+    outputs: [{ name: "", type: "uint64" }],
+  },
+  {
+    type: "event",
+    name: "PqSignaturePublished",
+    inputs: [
+      { name: "signer", type: "address", indexed: true },
+      { name: "subject", type: "address", indexed: true },
+      { name: "digest", type: "bytes32", indexed: true },
+      { name: "keyId", type: "bytes32", indexed: false },
+      { name: "signature", type: "bytes", indexed: false },
+    ],
+    anonymous: false,
+  },
+  {
     type: "event",
     name: "PqKeyRegistered",
     inputs: [
@@ -32,6 +65,7 @@ export const PQ_KEY_REGISTRY_ABI = [
   },
 ] as const;
 
+/** ABI for AttestationStore contract */
 export const ATTESTATION_STORE_ABI = [
   // ── Read: free public verification ───────────────────────────────────
   {

@@ -9,7 +9,8 @@ import type {
   LinkedIdentity,
 } from "./types";
 import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI, PQ_KEY_REGISTRY_ABI } from "./contracts";
-import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER, PQ_ISSUER_KEYS } from "./constants";
+import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER, PQ_ISSUER_KEYS, PQ_KEY_REGISTRY } from "./constants";
+import { getPublishedPqSignature } from "./pq-chain";
 import {
   evaluatePqAttestation,
   type PqAttestationBundle,
@@ -223,9 +224,11 @@ export class KumplyClient {
    * Fuji only for now. Needs Node >= 20.19 or a bundler (ML-DSA is loaded on first use).
    *
    * @param address - Attested address
-   * @param bundle - What the KUMPLY API serves for this attestation, or null if none
+   * @param bundle - The signature to check, or null for none. Leave it `undefined` and pass
+   *   `pqKeyRegistryAddress` to read the last one the verifier published on-chain.
    * @param options.issuerKeys - Override the pinned keys (tests, self-hosted issuers)
-   * @param options.pqKeyRegistryAddress - PqKeyRegistry to cross-check the key against
+   * @param options.pqKeyRegistryAddress - PqKeyRegistry to read from and cross-check the key against
+   *   (defaults to the Fuji deployment)
    */
   async checkPqAttestation(
     address: string,
@@ -245,11 +248,21 @@ export class KumplyClient {
     })) as [boolean, number, bigint, bigint, `0x${string}`];
     const record = { verified: raw[0], tier: Number(raw[1]), timestamp: raw[2], expiry: raw[3], verifier: raw[4] };
 
+    // On Fuji the deployed registry is the default; pass pqKeyRegistryAddress to override it.
+    const registry = options.pqKeyRegistryAddress ?? (this.network === "fuji" ? PQ_KEY_REGISTRY.fuji ?? undefined : undefined);
+    let publishedDigest: `0x${string}` | undefined;
+    if (bundle === undefined && registry && record.verified) {
+      this.assertAddress(registry);
+      const published = await getPublishedPqSignature(this.publicClient, registry, record.verifier, address);
+      bundle = published;
+      publishedDigest = published?.digest;
+    }
+
     let registryFirstKeyId: `0x${string}` | null | undefined;
-    if (options.pqKeyRegistryAddress && record.verified && bundle) {
-      this.assertAddress(options.pqKeyRegistryAddress);
+    if (registry && record.verified && bundle) {
+      this.assertAddress(registry);
       const [keyId] = (await this.publicClient.readContract({
-        address: options.pqKeyRegistryAddress,
+        address: registry,
         abi: PQ_KEY_REGISTRY_ABI,
         functionName: "firstKeyOf",
         args: [record.verifier],
@@ -265,6 +278,7 @@ export class KumplyClient {
       bundle,
       issuerKeys: options.issuerKeys ?? PQ_ISSUER_KEYS.fuji,
       registryFirstKeyId,
+      publishedDigest,
     });
   }
 

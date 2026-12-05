@@ -923,6 +923,12 @@
     "agentNotFound": "El agente #{id} no está registrado en ERC-8004 en {network}.",
     "readError": "No se pudo leer la cadena. Revisa tu conexión e intenta de nuevo.",
     "viewSnowtrace": "Snowtrace",
+    "pqValid": "Firma post-cuántica (ML-DSA-65): válida. Revisada en tu navegador, con la llave del emisor registrada en Avalanche.",
+    "pqStale": "Esta versión de la credencial no tiene firma post-cuántica.",
+    "pqUnsigned": "Esta credencial no tiene firma post-cuántica.",
+    "pqUnrecognized": "Firma post-cuántica con una llave que KUMPLY no reconoce para este emisor.",
+    "pqInvalid": "La firma post-cuántica no coincide con esta credencial.",
+    "pqError": "No se pudo leer la firma post-cuántica.",
     "privacy": "La consulta corre en tu navegador contra el RPC público de Avalanche. Los servidores de KUMPLY no reciben ni guardan lo que revisas. Abrir un link /check compartido es una visita normal a la página para nuestro hosting."
   }
 }

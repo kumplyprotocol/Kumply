@@ -151,6 +151,25 @@ describe('evaluatePqAttestation', () => {
     expect(r.pq).toBe('unsigned');
   });
 
+  it('re-issued record with only the old signature published: stale, not invalid', async () => {
+    const k = await issuer();
+    // Signed and published for tier 4; then re-issued as tier 5 and the new signature failed.
+    const old = { ...FUJI_VECTOR, tier: 4 };
+    const bundle = await signPqAttestation(old, k.secretKey, k.publicKey, NOW);
+    const r = await evaluatePqAttestation({
+      ...base,
+      record,
+      bundle,
+      issuerKeys: k.keys,
+      publishedDigest: `0x${pqAttestationDigest(old)}`,
+    });
+    expect(r.pq).toBe('stale');
+    // Same digest as the current record but a signature that does not verify: invalid.
+    const tampered = { ...bundle, signature: (await signPqAttestation(FUJI_VECTOR, k.secretKey, k.publicKey, NOW)).signature.replace(/^./, (c) => (c === 'A' ? 'B' : 'A')) };
+    const r2 = await evaluatePqAttestation({ ...base, record, bundle: tampered, issuerKeys: k.keys, publishedDigest: `0x${FUJI_VECTOR_DIGEST}` });
+    expect(r2.pq).toBe('invalid-signature');
+  });
+
   it('a signature over a different record is invalid', async () => {
     const k = await issuer();
     const bundle = await signPqAttestation({ ...FUJI_VECTOR, tier: 4 }, k.secretKey, k.publicKey, NOW);
@@ -225,12 +244,17 @@ describe('KumplyClient.checkPqAttestation', () => {
 });
 
 describe('exports', () => {
-  it('ships an empty Fuji pin list until an issuer key is registered', () => {
-    expect(PQ_ISSUER_KEYS.fuji).toEqual({});
+  it('pins the Fuji verifier key, and the pinned public key hashes to its keyId', () => {
+    const entries = Object.entries(PQ_ISSUER_KEYS.fuji);
+    expect(entries.map(([a]) => a)).toEqual(['0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076']);
+    for (const [, k] of entries) {
+      expect(pqKeyId(k.publicKey)).toBe(k.keyId);
+      expect(Uint8Array.from(atob(k.publicKey), (c) => c.charCodeAt(0)).length).toBe(1952);
+    }
   });
 
   it('exposes the registry ABI', () => {
     const names = PQ_KEY_REGISTRY_ABI.map((x) => x.name);
-    expect(names).toEqual(['register', 'firstKeyOf', 'PqKeyRegistered']);
+    expect(names).toEqual(['register', 'firstKeyOf', 'publishSignature', 'lastSignatureBlock', 'PqSignaturePublished', 'PqKeyRegistered']);
   });
 });

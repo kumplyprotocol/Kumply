@@ -37,6 +37,8 @@ export {
   findPinnedIssuerKey,
   evaluatePqAttestation,
 } from "./pq";
+export { getPublishedPqSignature, publishPqAttestation, parsePqSeed } from "./pq-chain";
+export type { PublishedPqSignature, PublishPqResult } from "./pq-chain";
 export type {
   PqAttestationFields,
   PqAttestationBundle,
@@ -63,4 +65,5 @@ export {
   DEPLOYMENTS,
   AVAX_DECIMALS,
   PQ_ISSUER_KEYS,
+  PQ_KEY_REGISTRY,
 } from "./constants";
