@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.7.0 - 2026-12-05
 
 ### Added
 - Post-quantum signatures on attestations (Fuji only, off-chain check). An issuer can add a second signature, ML-DSA-65 (NIST FIPS 204, pure, empty context), over the statement `kumply-attest-v1:<sha256 hex>`, where the hash covers `abi.encode(string "kumply-attest-v1", uint256 chainId, address attestationStore, address subject, uint32 tier, uint64 issuedAt, uint64 expiresAt, address verifier)`. Every field is already public in AttestationStore.
-  - `checkPqAttestation(address, bundle, { issuerKeys?, pqKeyRegistryAddress? })`: returns `attestation` (`active` / `expired` / `none`) and `pq` (`valid` / `unsigned` / `unrecognized-key` / `invalid-signature` / `not-applicable`). Read `attestation` first: a valid signature does not mean the record is still active.
+  - `checkPqAttestation(address, bundle, { issuerKeys?, pqKeyRegistryAddress? })`: returns `attestation` (`active` / `expired` / `none`) and `pq` (`valid` / `stale` / `unsigned` / `unrecognized-key` / `invalid-signature` / `not-applicable`). Read `attestation` first: a valid signature does not mean the record is still active.
   - Pure helpers: `pqAttestationStatement`, `pqAttestationDigest`, `encodePqAttestation`, `pqKeyId`, `verifyPqSignature`, `evaluatePqAttestation`, plus issuer-side `pqKeygen` and `signPqAttestation`.
-  - `PQ_ISSUER_KEYS`: pinned issuer keys by verifier address (empty until the first Fuji issuer key is registered). `PQ_KEY_REGISTRY_ABI` for the on-chain first-key registry.
+  - `PQ_ISSUER_KEYS`: pinned issuer keys by verifier address (Fuji: KUMPLY's verifier). `PQ_KEY_REGISTRY`: PqKeyRegistry address per network (Fuji only). `PQ_KEY_REGISTRY_ABI` for the on-chain first-key registry.
 
 - `publishPqAttestation()`: issuer side. Reads the mined record, signs it, and publishes the signature through `PqKeyRegistry.publishSignature`. Never throws, so issuance never depends on it. Both issuing routes use it.
 - `PqAttestationBundle.digest` (optional): the digest published with the signature. `GET /api/attestation/:address/pq` returns it, and when present a signature for an earlier version of the record reads `stale` instead of `invalid-signature`.

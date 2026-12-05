@@ -126,7 +126,7 @@ address, not how much it may spend. Enforce limits in your own contract (for exa
 cap), or have the agent act through a smart account that enforces them. A plain wallet (EOA) can't
 limit itself.
 
-## Post-quantum signatures (Fuji, next)
+## Post-quantum signatures (Fuji)
 
 Attestations can carry a post-quantum signature (ML-DSA-65, NIST FIPS 204), checked in your browser or in this SDK, with the issuer key registered on Avalanche. It protects the issuer's statement about a record (address, tier, issued, expiry, verifier). It does not change transactions or wallets, and it is not checked on-chain: Avalanche C-Chain has no native ML-DSA verification.
 
