@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Post-quantum signatures on attestations (Fuji only, off-chain check). An issuer can add a second signature, ML-DSA-65 (NIST FIPS 204, pure, empty context), over the statement `kumply-attest-v1:<sha256 hex>`, where the hash covers `abi.encode(string "kumply-attest-v1", uint256 chainId, address attestationStore, address subject, uint32 tier, uint64 issuedAt, uint64 expiresAt, address verifier)`. Every field is already public in AttestationStore.
+  - `checkPqAttestation(address, bundle, { issuerKeys?, pqKeyRegistryAddress? })`: returns `attestation` (`active` / `expired` / `none`) and `pq` (`valid` / `unsigned` / `unrecognized-key` / `invalid-signature` / `not-applicable`). Read `attestation` first: a valid signature does not mean the record is still active.
+  - Pure helpers: `pqAttestationStatement`, `pqAttestationDigest`, `encodePqAttestation`, `pqKeyId`, `verifyPqSignature`, `evaluatePqAttestation`, plus issuer-side `pqKeygen` and `signPqAttestation`.
+  - `PQ_ISSUER_KEYS`: pinned issuer keys by verifier address (empty until the first Fuji issuer key is registered). `PQ_KEY_REGISTRY_ABI` for the on-chain first-key registry.
+
+### Notes
+- Avalanche C-Chain has no native ML-DSA verification, so nothing here checks the signature on-chain.
+- ML-DSA comes from `@noble/post-quantum`, loaded on first use. Post-quantum methods need Node >= 20.19 (or a bundler); every other method works as before.
+
 ## 1.6.0
 
 ### Added

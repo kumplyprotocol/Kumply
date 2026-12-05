@@ -1,4 +1,5 @@
 import type { NetworkConfig, TierConfig } from "./types";
+import type { PqIssuerKeyMap } from "./pq";
 
 /** AVAX uses 18 decimal places (same as ETH wei). Divide by this to convert wei → AVAX. */
 export const AVAX_DECIMALS = 18n;
@@ -75,6 +76,19 @@ export const DEPLOYMENTS = {
     identityLinkRegistry: "0x5853e1582Adb38301DF87b415f481A2d37c79DAc",
   },
 } as const;
+
+/**
+ * Pinned post-quantum (ML-DSA-65) keys of KUMPLY's attestation issuers, by verifier address.
+ *
+ * A signature only counts as valid when it comes from the key pinned here for the exact
+ * verifier that issued the record. The on-chain PqKeyRegistry is the public cross-check;
+ * pinning is what stops a new verifier, added later by whoever controls the admin key, from
+ * bringing its own key. Changing or rotating a key means a new SDK release and an update to
+ * the list published on kumply.xyz. Empty until the first issuer key is registered on Fuji.
+ */
+export const PQ_ISSUER_KEYS: { fuji: PqIssuerKeyMap } = {
+  fuji: {},
+};
 
 /** KYC tier definitions matching the smart contract */
 export const TIER_DEFINITIONS: TierConfig[] = [

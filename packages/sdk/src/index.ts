@@ -22,6 +22,34 @@ export type {
   LinkedIdentity,
 } from "./types";
 export {
+  PQ_ATTESTATION_DOMAIN,
+  PQ_ALG,
+  PQ_ATTESTATION_ABI_TYPES,
+  ML_DSA_65_PUBLIC_KEY_BYTES,
+  ML_DSA_65_SIGNATURE_BYTES,
+  encodePqAttestation,
+  pqAttestationDigest,
+  pqAttestationStatement,
+  pqKeyId,
+  pqKeygen,
+  signPqAttestation,
+  verifyPqSignature,
+  findPinnedIssuerKey,
+  evaluatePqAttestation,
+} from "./pq";
+export type {
+  PqAttestationFields,
+  PqAttestationBundle,
+  PqIssuerKey,
+  PqIssuerKeyMap,
+  PqAttestationCheck,
+  PqSignatureStatus,
+  PqKeyReason,
+  AttestationState,
+  RawAttestationRecord,
+} from "./pq";
+export {
+  PQ_KEY_REGISTRY_ABI,
   ATTESTATION_STORE_ABI,
   COMPLIANCE_GATE_ABI,
   IDENTITY_LINK_REGISTRY_ABI,
@@ -34,4 +62,5 @@ export {
   TIER,
   DEPLOYMENTS,
   AVAX_DECIMALS,
+  PQ_ISSUER_KEYS,
 } from "./constants";

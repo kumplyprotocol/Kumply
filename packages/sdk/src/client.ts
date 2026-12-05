@@ -8,8 +8,14 @@ import type {
   KumplyNetwork,
   LinkedIdentity,
 } from "./types";
-import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from "./contracts";
-import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER } from "./constants";
+import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI, PQ_KEY_REGISTRY_ABI } from "./contracts";
+import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER, PQ_ISSUER_KEYS } from "./constants";
+import {
+  evaluatePqAttestation,
+  type PqAttestationBundle,
+  type PqAttestationCheck,
+  type PqIssuerKeyMap,
+} from "./pq";
 import { meetsTierRequirement } from "./tier";
 import { buildLinkRequestTypedData, type LinkRequestTypedData } from "./link";
 import {
@@ -204,6 +210,62 @@ export class KumplyClient {
       expiry: Number(expiry),
       verifier,
     };
+  }
+
+  /**
+   * Checks the post-quantum (ML-DSA-65) signature of an attestation, off-chain.
+   *
+   * Read `attestation` first: `expired` or `none` means the record is not active, whatever
+   * `pq` says. `pq` is `valid` only when the verifier's pinned key (see {@link PQ_ISSUER_KEYS})
+   * signed this exact record and, if `pqKeyRegistryAddress` is given, that key is the first one
+   * the verifier registered on-chain.
+   *
+   * Fuji only for now. Needs Node >= 20.19 or a bundler (ML-DSA is loaded on first use).
+   *
+   * @param address - Attested address
+   * @param bundle - What the KUMPLY API serves for this attestation, or null if none
+   * @param options.issuerKeys - Override the pinned keys (tests, self-hosted issuers)
+   * @param options.pqKeyRegistryAddress - PqKeyRegistry to cross-check the key against
+   */
+  async checkPqAttestation(
+    address: string,
+    bundle: PqAttestationBundle | null | undefined,
+    options: { issuerKeys?: PqIssuerKeyMap; pqKeyRegistryAddress?: string } = {}
+  ): Promise<PqAttestationCheck> {
+    this.assertAddress(address);
+    if (this.network !== "fuji" && !options.issuerKeys) {
+      throw new Error("@kumply/sdk: post-quantum checks are only set up on Fuji. Pass issuerKeys to use them elsewhere.");
+    }
+
+    const raw = (await this.publicClient.readContract({
+      address: this.contractAddress,
+      abi: ATTESTATION_STORE_ABI,
+      functionName: "attestations",
+      args: [address],
+    })) as [boolean, number, bigint, bigint, `0x${string}`];
+    const record = { verified: raw[0], tier: Number(raw[1]), timestamp: raw[2], expiry: raw[3], verifier: raw[4] };
+
+    let registryFirstKeyId: `0x${string}` | null | undefined;
+    if (options.pqKeyRegistryAddress && record.verified && bundle) {
+      this.assertAddress(options.pqKeyRegistryAddress);
+      const [keyId] = (await this.publicClient.readContract({
+        address: options.pqKeyRegistryAddress,
+        abi: PQ_KEY_REGISTRY_ABI,
+        functionName: "firstKeyOf",
+        args: [record.verifier],
+      })) as readonly [`0x${string}`, bigint];
+      registryFirstKeyId = /^0x0{64}$/.test(keyId) ? null : keyId;
+    }
+
+    return evaluatePqAttestation({
+      chainId: this.chainId,
+      attestationStore: this.contractAddress,
+      subject: address,
+      record,
+      bundle,
+      issuerKeys: options.issuerKeys ?? PQ_ISSUER_KEYS.fuji,
+      registryFirstKeyId,
+    });
   }
 
   /**
