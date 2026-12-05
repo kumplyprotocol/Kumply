@@ -6,6 +6,7 @@ const ATTESTATION_STORE_MAINNET = "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
 const COMPLIANCE_GATE_MAINNET   = "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe";
 const ATTESTATION_STORE = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const COMPLIANCE_GATE   = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
+const PQ_KEY_REGISTRY   = "0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87";
 const SNOWTRACE_BASE_MAINNET = "https://snowtrace.io/address";
 const SNOWTRACE_BASE    = "https://testnet.snowtrace.io/address";
 
@@ -152,6 +153,7 @@ npx @kumply/cli check 0x... --agent        # exit 0 = meets, 1 = does not`}
         <div>
           <ContractRow label={t('attestationStore')} address={ATTESTATION_STORE} />
           <ContractRow label={t('complianceGate')} address={COMPLIANCE_GATE} />
+          <ContractRow label={t('pqKeyRegistry')} address={PQ_KEY_REGISTRY} />
         </div>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6, marginTop: '1rem' }}>{t('gateLadderNote')}</p>
       </div>

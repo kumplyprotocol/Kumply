@@ -193,6 +193,26 @@ components:
             webhookSecret:
               type: boolean
 
+    PqSignatureBundle:
+      type: object
+      description: Exactly these five fields. It does not say the signature is valid.
+      required: [alg, keyId, signature, signedAt, digest]
+      properties:
+        alg:
+          type: string
+          enum: [ml-dsa-65]
+        keyId:
+          type: string
+          description: 0x + sha256 of the verifier's ML-DSA-65 public key (its first registered key).
+        signature:
+          type: string
+          description: ML-DSA-65 signature, base64 (3309 bytes decoded).
+        signedAt:
+          type: integer
+          description: Block time of the publication, UNIX seconds. Not signed.
+        digest:
+          type: string
+          description: 0x + sha256 of the signed statement's encoding, as published with the signature.
     Error:
       type: object
       required: [error]
@@ -387,6 +407,120 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /api/attestation/{address}/pq:
+    get:
+      operationId: getPqSignature
+      summary: Post-quantum signature published for an address (Fuji)
+      description: |
+        Returns the last ML-DSA-65 (NIST FIPS 204) signature the attestation's verifier published
+        about this address in PqKeyRegistry (Fuji, 0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87),
+        read from the chain. `digest` is the one published with the signature.
+
+        This does not say the signature is valid. Check it with @kumply/sdk
+        (`checkPqAttestation`) or at kumply.xyz/check: pass the whole object, so a signature for an
+        earlier version of the record reads "stale".
+
+        Rate limited to 60 requests per minute per IP.
+      tags: [Attestations]
+      security: []
+      parameters:
+        - name: address
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^0x[0-9a-fA-F]{40}$"
+          description: EVM wallet address.
+      responses:
+        "200":
+          description: Published signature found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PqSignatureBundle"
+        "400":
+          description: Invalid address format.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No active attestation, or no post-quantum signature for it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Post-quantum signatures not configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/link-address:
+    post:
+      operationId: linkAddress
+      summary: Link a second wallet to an already verified identity (Fuji)
+      description: |
+        Both wallets sign the same EIP-712 LinkRequest (oldAddress, newAddress, oldNonce, newNonce,
+        deadline). The API checks both signatures and submits two transactions: the link in
+        IdentityLinkRegistry, then an attestation for newAddress with the same level and expiry.
+        A deployed smart account signs through ERC-1271; a counterfactual (ERC-6492) signature is
+        rejected.
+
+        Rate limited to 10 requests per minute per IP.
+      tags: [Attestations]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [oldAddress, newAddress, oldNonce, newNonce, deadline, oldSignature, newSignature]
+              properties:
+                oldAddress: { type: string, pattern: "^0x[0-9a-fA-F]{40}$" }
+                newAddress: { type: string, pattern: "^0x[0-9a-fA-F]{40}$" }
+                oldNonce: { type: string, description: "Decimal string or number." }
+                newNonce: { type: string, description: "Decimal string or number." }
+                deadline: { type: string, description: "UNIX seconds, decimal string or number." }
+                oldSignature: { type: string, pattern: "^0x[0-9a-fA-F]+$" }
+                newSignature: { type: string, pattern: "^0x[0-9a-fA-F]+$" }
+      responses:
+        "200":
+          description: Linked, and the level mirrored onto newAddress.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  oldAddress: { type: string }
+                  newAddress: { type: string }
+                  tier: { type: integer }
+                  linked: { type: boolean }
+        "400":
+          description: Invalid request, expired request, oldAddress not verified, or rejected by the registry.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: A signature does not match its address.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: A request for this address is already in progress, or newAddress is linked to another identity.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: IdentityLinkRegistry or issuance not configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/fee:
     get:
       operationId: getFee

@@ -330,6 +330,7 @@
     "contractsTitle": "Direcciones de Contratos",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
+    "pqKeyRegistry": "PqKeyRegistry (llaves y firmas post-cuánticas)",
     "viewOnSnowtr": "Ver en Snowtrace ↗",
     "resourcesTitle": "Recursos para Desarrolladores",
     "npmTitle": "@kumply/sdk en npm",
@@ -370,6 +371,7 @@
     "contractsSubtitle": "En vivo y listos para probar",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
+    "pqKeyRegistry": "PqKeyRegistry (llaves y firmas post-cuánticas)",
     "verifierAddress": "Admin / Verificador",
     "viewOnSnowtr": "Ver ↗",
     "addToWallet": "Agregar Fuji a tu Wallet",
@@ -430,7 +432,7 @@
     "contracts": {
       "title": "Integración de Contratos Inteligentes",
       "subtitle": "Exige una verificación en tu contrato Solidity",
-      "p1": "Nuestro contrato AttestationStore es el registro central donde viven todas las credenciales verificadas. Está desplegado en Avalanche Mainnet C-Chain y en Fuji Testnet, listo para que lo consultes. Piensa en él como un registro público de verificaciones.",
+      "p1": "Nuestro contrato AttestationStore es el registro central donde viven todas las credenciales verificadas. Está desplegado en Avalanche Mainnet C-Chain y en Fuji Testnet, listo para que lo consultes. Piensa en él como un registro público de verificaciones. En Fuji, PqKeyRegistry guarda la llave post-cuántica de cada emisor y las firmas que publica.",
       "p2": "¿Quieres bloquear a usuarios no verificados para que no depositen fondos? Agrega una verificación: (bool ok, uint32 tier, , ) = kumply.verify(user); require(ok && tier >= 2 && tier <= 3);. Los tiers 1 a 3 son una escalera para personas, así que esto deja pasar KYC Estándar y Mejorado; las empresas (Tier 4) y los agentes (Tier 5) son categorías aparte y necesitan su propia verificación.",
       "f1Title": "Copiar, Pegar, Listo",
       "f1Desc": "Interfaces de Solidity simples que se integran directamente en tus contratos existentes. Sin cambios de arquitectura.",
@@ -447,7 +449,7 @@
       "f1Title": "SDK de TypeScript",
       "f1Desc": "Funciona en entornos Node.js y navegador. Instala con npm, importa, y empieza a consultar en minutos.",
       "f2Title": "Eventos",
-      "f2Desc": "Los contratos emiten eventos (emitida, revocada) que puedes escuchar con viem.",
+      "f2Desc": "Los contratos emiten eventos que puedes escuchar con viem: AttestationIssued y AttestationRevoked, y en Fuji PqKeyRegistered y PqSignaturePublished (PqKeyRegistry).",
       "f3Title": "Lectura directa de la cadena",
       "f3Desc": "No pasa por nuestros servidores. Lo que sí confías es en que el verificador de KUMPLY emitió bien la atestación."
     }
@@ -676,7 +678,7 @@
     },
     "contracts": {
       "title": "Smart Contracts",
-      "subtitle": "AttestationStore y ComplianceGate están en Mainnet C-Chain y Fuji; IdentityLinkRegistry y el ValidatorSetManager solo en Fuji. Cada uno es open-source, con revisión interna, y documentado con NatSpec.",
+      "subtitle": "AttestationStore y ComplianceGate están en Mainnet C-Chain y Fuji; IdentityLinkRegistry, PqKeyRegistry y el ValidatorSetManager solo en Fuji. Cada uno es open-source, con revisión interna, y documentado con NatSpec.",
       "methodsLabel": "Métodos clave",
       "gateLadderNote": "Nota: los dos ComplianceGate desplegados verifican tier >= requiredTier con requiredTier = 2, la regla vieja de una sola escalera, así que una empresa (Tier 4) o un agente (Tier 5) los pasan. Son inmutables; un gate que respete las categorías está planeado para el hardening de mainnet. Para integraciones nuevas, llama a verify() y compara por categoría (ver la regla de tiers)."
     },
@@ -701,6 +703,8 @@
       "webhook": "Receptor del webhook de Sumsub. Verificado con HMAC-SHA256, idempotente.",
       "attestation": "Consulta la atestación on-chain de cualquier address.",
       "fee": "Tarifa de lectura de checkCompliance() en wei. Está en 0: leer es gratis.",
+      "pq": "Firma post-cuántica publicada para una dirección (Fuji), leída de la cadena: { alg, keyId, signature, signedAt, digest }. No dice si la firma es válida: revísala con el SDK o en /check.",
+      "linkAddress": "Vincula una segunda wallet a una identidad ya verificada (Fuji). Las dos wallets firman la misma solicitud EIP-712; la API revisa ambas firmas y copia el nivel existente.",
       "note": "Spec OpenAPI 3.0:"
     },
     "l1": {

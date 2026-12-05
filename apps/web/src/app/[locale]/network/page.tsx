@@ -114,6 +114,17 @@ export default function NetworkPage() {
             <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{complianceGateAddress}</code>
           </div>
 
+          {/* PqKeyRegistry (Fuji only) */}
+          {network !== "mainnet" && (
+            <div style={{ padding: '1rem 0', borderBottom: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('pqKeyRegistry')}</span>
+                <a href={`${snowtraceBase}/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
+              </div>
+              <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87</code>
+            </div>
+          )}
+
           {/* Verifier */}
           <div style={{ padding: '1rem 0' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
