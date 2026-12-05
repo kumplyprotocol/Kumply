@@ -112,6 +112,8 @@ That combination is the design goal: an L1 whose **security** is gated by on-cha
    └─────────────────────────────────────────────────────┘
 ```
 
+**Post-quantum signatures (Fuji only, December 2026).** After an attestation is issued on Fuji, the issuer also publishes an ML-DSA-65 signature (NIST FIPS 204) over that record in `PqKeyRegistry`, where its public key is registered. The signature is checked in the browser or with the SDK, not on-chain: C-Chain has no native ML-DSA verification. It adds no personal data; every signed field is already public in `AttestationStore`.
+
 **Standards compliance verified by 110 unit tests:**
 
 - **ACP-30** - Avalanche Warp × EVM (WarpMessenger precompile at `0x05`)

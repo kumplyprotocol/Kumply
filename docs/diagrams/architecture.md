@@ -22,6 +22,7 @@ flowchart TB
         AS[AttestationStore.sol<br/>5 tiers · pausable · pay-to-read]
         CG[ComplianceGate.sol<br/>SaaS sub OR pay-per-use]
         VSM[KumplyValidatorSetManager.sol<br/>ACP-99 · KYB gate]
+        PQR[PqKeyRegistry.sol<br/>Fuji only · issuer ML-DSA-65 key + signatures]
     end
 
     subgraph PChain["⚙️  Avalanche P-Chain"]
@@ -39,6 +40,7 @@ flowchart TB
     U -->|launch KYC flow| SUMSUB
     SUMSUB -->|webhook| WEBHOOK
     WEBHOOK -->|issueAttestation| AS
+    WEBHOOK -.->|publishSignature, Fuji| PQR
     U -->|verify counterparty| CG
     CG -->|verify| AS
     VSM -->|verify msg.sender| AS
@@ -52,6 +54,7 @@ flowchart TB
     style AS fill:#1a472a,stroke:#22c55e,color:#fff
     style VSM fill:#1a472a,stroke:#22c55e,color:#fff
     style CG fill:#1a472a,stroke:#22c55e,color:#fff
+    style PQR fill:#1a472a,stroke:#22c55e,color:#fff
     style ASL1 fill:#374151,stroke:#9ca3af,color:#fff,stroke-dasharray: 5 5
     style AR fill:#374151,stroke:#9ca3af,color:#fff,stroke-dasharray: 5 5
 ```
