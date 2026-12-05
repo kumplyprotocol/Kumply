@@ -90,6 +90,11 @@ export const PQ_ISSUER_KEYS: { fuji: PqIssuerKeyMap } = {
   fuji: {},
 };
 
+/** PqKeyRegistry address per network. `null` until it is deployed (Fuji only). */
+export const PQ_KEY_REGISTRY: { fuji: string | null } = {
+  fuji: null,
+};
+
 /** KYC tier definitions matching the smart contract */
 export const TIER_DEFINITIONS: TierConfig[] = [
   {

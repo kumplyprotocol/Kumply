@@ -8,7 +8,7 @@ import crypto from 'crypto';
 import { BaseError, ContractFunctionRevertedError, createPublicClient, createWalletClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { avalancheFuji } from 'viem/chains';
-import { KumplyClient, ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI } from '@kumply/sdk';
+import { KumplyClient, ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI, publishPqAttestation, getPublishedPqSignature } from '@kumply/sdk';
 import { isUndeployedSmartAccountSignature } from './link-signatures';
 
 dotenv.config({ path: '../../.env' });
@@ -164,6 +164,30 @@ const kumplyClient = contractAddress ? new KumplyClient({
 const identityLinkRegistryAddress = process.env.CONTRACT_IDENTITY_LINK_REGISTRY as `0x${string}` | undefined;
 if (!identityLinkRegistryAddress) {
   log('WARN', 'startup', { msg: 'CONTRACT_IDENTITY_LINK_REGISTRY not set — /api/link-address disabled' });
+}
+
+// Post-quantum signatures (Fuji only). The seed is the issuer's ML-DSA-65 key material: it lives
+// next to DEPLOYER_PRIVATE_KEY and is never logged. Without both values issuance works as before,
+// just without a post-quantum signature.
+const pqKeyRegistryAddress = process.env.CONTRACT_PQ_KEY_REGISTRY as `0x${string}` | undefined;
+const pqSeed = process.env.PQ_ISSUER_SEED;
+if (!pqKeyRegistryAddress || !pqSeed) {
+  log('WARN', 'startup', { msg: 'CONTRACT_PQ_KEY_REGISTRY or PQ_ISSUER_SEED not set: post-quantum signatures disabled' });
+}
+
+/** Signs and publishes the post-quantum signature after an issuance. Never throws. */
+async function publishPq(subject: `0x${string}`, context: Record<string, unknown>): Promise<void> {
+  if (!pqKeyRegistryAddress || !pqSeed || !walletClient) return;
+  const r = await publishPqAttestation({
+    publicClient,
+    walletClient,
+    pqKeyRegistry: pqKeyRegistryAddress,
+    attestationStore: contractAddress,
+    subject,
+    seed: pqSeed,
+  });
+  if (r.ok) log('AUDIT', 'pq_signature_published', { address: subject, txHash: r.txHash, digest: r.digest, ...context });
+  else log('WARN', 'pq_signature_failed', { address: subject, reason: r.reason, ...context });
 }
 
 const LINK_REQUEST_DOMAIN = {
@@ -409,6 +433,9 @@ app.post('/webhook/sumsub', webhookLimiter, async (req: Request, res: Response):
       gasUsed: receipt.gasUsed.toString(),
     });
 
+    // Second, post-quantum signature over the mined record. Never blocks or undoes issuance.
+    await publishPq(externalUserId as `0x${string}`, { applicantId });
+
     res.status(200).send('OK');
   } catch (error) {
     log('ERROR', 'webhook_exception', { message: String(error) });
@@ -616,6 +643,7 @@ app.post('/api/link-address', linkLimiter, async (req: Request, res: Response): 
         txHash: issueTxHash,
         blockNumber: issueReceipt.blockNumber.toString(),
       });
+      await publishPq(newAddress as `0x${string}`, { linkedFrom: oldAddress });
     }
 
     res.status(200).json({ oldAddress, newAddress, tier: oldStatus.tier, linked: true });
@@ -734,6 +762,39 @@ app.get('/api/attestation/:address', healthLimiter, async (req: Request, res: Re
     });
   } catch (error) {
     log('ERROR', 'attestation_lookup_failed', { address: req.params.address, message: String(error) });
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// ──────────────────────────────────────────────────────────────────
+// GET /api/attestation/:address/pq: the post-quantum signature published for this address
+// Returns only { alg, keyId, signature, signedAt }. Read from the chain, rate-limited.
+// It does not say the signature is valid: check it with @kumply/sdk or on kumply.xyz/check.
+// ──────────────────────────────────────────────────────────────────
+app.get('/api/attestation/:address/pq', healthLimiter, async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { address } = req.params;
+    if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
+      res.status(400).json({ error: 'Invalid Ethereum address format' });
+      return;
+    }
+    if (!kumplyClient || !pqKeyRegistryAddress) {
+      res.status(503).json({ error: 'Post-quantum signatures not configured' });
+      return;
+    }
+    const record = await kumplyClient.getAttestation(address);
+    if (!record) {
+      res.status(404).json({ error: 'No active attestation' });
+      return;
+    }
+    const sig = await getPublishedPqSignature(publicClient, pqKeyRegistryAddress, record.verifier, address);
+    if (!sig) {
+      res.status(404).json({ error: 'No post-quantum signature' });
+      return;
+    }
+    res.json({ alg: sig.alg, keyId: sig.keyId, signature: sig.signature, signedAt: sig.signedAt });
+  } catch (error) {
+    log('ERROR', 'pq_lookup_failed', { address: req.params.address, message: String(error) });
     res.status(500).json({ error: 'Internal server error' });
   }
 });

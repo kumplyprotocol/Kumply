@@ -10,6 +10,7 @@ import type {
 } from "./types";
 import { ATTESTATION_STORE_ABI, IDENTITY_LINK_REGISTRY_ABI, PQ_KEY_REGISTRY_ABI } from "./contracts";
 import { FUJI_CONFIG, MAINNET_CONFIG, KUMPLY_L1_CONFIG, TIER_DEFINITIONS, TIER, PQ_ISSUER_KEYS } from "./constants";
+import { getPublishedPqSignature } from "./pq-chain";
 import {
   evaluatePqAttestation,
   type PqAttestationBundle,
@@ -223,7 +224,8 @@ export class KumplyClient {
    * Fuji only for now. Needs Node >= 20.19 or a bundler (ML-DSA is loaded on first use).
    *
    * @param address - Attested address
-   * @param bundle - What the KUMPLY API serves for this attestation, or null if none
+   * @param bundle - The signature to check, or null for none. Leave it `undefined` and pass
+   *   `pqKeyRegistryAddress` to read the last one the verifier published on-chain.
    * @param options.issuerKeys - Override the pinned keys (tests, self-hosted issuers)
    * @param options.pqKeyRegistryAddress - PqKeyRegistry to cross-check the key against
    */
@@ -244,6 +246,11 @@ export class KumplyClient {
       args: [address],
     })) as [boolean, number, bigint, bigint, `0x${string}`];
     const record = { verified: raw[0], tier: Number(raw[1]), timestamp: raw[2], expiry: raw[3], verifier: raw[4] };
+
+    if (bundle === undefined && options.pqKeyRegistryAddress && record.verified) {
+      this.assertAddress(options.pqKeyRegistryAddress);
+      bundle = await getPublishedPqSignature(this.publicClient, options.pqKeyRegistryAddress, record.verifier, address);
+    }
 
     let registryFirstKeyId: `0x${string}` | null | undefined;
     if (options.pqKeyRegistryAddress && record.verified && bundle) {

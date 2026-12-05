@@ -231,6 +231,6 @@ describe('exports', () => {
 
   it('exposes the registry ABI', () => {
     const names = PQ_KEY_REGISTRY_ABI.map((x) => x.name);
-    expect(names).toEqual(['register', 'firstKeyOf', 'PqKeyRegistered']);
+    expect(names).toEqual(['register', 'firstKeyOf', 'publishSignature', 'lastSignatureBlock', 'PqSignaturePublished', 'PqKeyRegistered']);
   });
 });
