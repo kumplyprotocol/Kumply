@@ -63,6 +63,66 @@ describe("PqKeyRegistry", function () {
       .filter((f) => f.type === "function")
       .map((f: any) => f.name)
       .sort();
-    expect(names).to.deep.equal(["firstKeyOf", "register"]);
+    expect(names).to.deep.equal(["ML_DSA_65_SIGNATURE_BYTES", "firstKeyOf", "lastSignatureBlock", "publishSignature", "register"]);
+  });
+
+  describe("publishSignature", function () {
+    const SIG = "0x" + "ab".repeat(3309);
+    const DIGEST = ethers.sha256(ethers.toUtf8Bytes("statement"));
+    let subject: string;
+
+    beforeEach(async function () {
+      subject = ethers.Wallet.createRandom().address;
+    });
+
+    it("needs a registered key", async function () {
+      await expect(registry.connect(issuer).publishSignature(subject, DIGEST, SIG))
+        .to.be.revertedWithCustomError(registry, "NotRegistered")
+        .withArgs(issuer.address);
+    });
+
+    it("emits the signature with the signer's first key and stores the block number", async function () {
+      await registry.connect(issuer).register(KEY_A);
+      const tx = await registry.connect(issuer).publishSignature(subject, DIGEST, SIG);
+      const rc = await tx.wait();
+      await expect(tx).to.emit(registry, "PqSignaturePublished").withArgs(issuer.address, subject, DIGEST, KEY_A, SIG);
+      expect(await registry.lastSignatureBlock(issuer.address, subject)).to.equal(BigInt(rc!.blockNumber));
+
+      // One getLogs call on that block, filtered by the indexed signer and subject, finds it.
+      const filter = registry.filters.PqSignaturePublished(issuer.address, subject);
+      const logs = await registry.queryFilter(filter, rc!.blockNumber, rc!.blockNumber);
+      expect(logs.length).to.equal(1);
+      expect((logs[0] as any).args.signature).to.equal(SIG);
+    });
+
+    it("the last publication wins the pointer", async function () {
+      await registry.connect(issuer).register(KEY_A);
+      await registry.connect(issuer).publishSignature(subject, DIGEST, SIG);
+      const rc = await (await registry.connect(issuer).publishSignature(subject, ethers.ZeroHash, SIG)).wait();
+      expect(await registry.lastSignatureBlock(issuer.address, subject)).to.equal(BigInt(rc!.blockNumber));
+    });
+
+    it("another signer cannot move the issuer's pointer", async function () {
+      await registry.connect(issuer).register(KEY_A);
+      const rc = await (await registry.connect(issuer).publishSignature(subject, DIGEST, SIG)).wait();
+      await registry.connect(attacker).register(KEY_B);
+      await registry.connect(attacker).publishSignature(subject, DIGEST, SIG);
+      expect(await registry.lastSignatureBlock(issuer.address, subject)).to.equal(BigInt(rc!.blockNumber));
+    });
+
+    it("rejects a wrong signature length and a zero subject", async function () {
+      await registry.connect(issuer).register(KEY_A);
+      await expect(registry.connect(issuer).publishSignature(subject, DIGEST, "0x" + "ab".repeat(3308)))
+        .to.be.revertedWithCustomError(registry, "BadSignatureLength")
+        .withArgs(3308);
+      await expect(registry.connect(issuer).publishSignature(ethers.ZeroAddress, DIGEST, SIG)).to.be.revertedWithCustomError(
+        registry,
+        "ZeroSubject"
+      );
+    });
+
+    it("is not payable", async function () {
+      expect(registry.interface.getFunction("publishSignature")!.payable).to.equal(false);
+    });
   });
 });
