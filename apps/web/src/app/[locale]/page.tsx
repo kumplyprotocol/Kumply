@@ -123,6 +123,7 @@ export default async function Home() {
               {[
                 { name: 'AttestationStore', addr: net.store },
                 { name: 'ComplianceGate', addr: net.gate },
+                ...(net.testnet ? [{ name: 'PqKeyRegistry', addr: '0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87' }] : []),
               ].map((c) => (
                 <div key={c.name} style={{ paddingTop: '0.75rem', paddingBottom: '0.75rem', borderTop: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', gap: '0.5rem' }}>

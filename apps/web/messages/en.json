@@ -330,6 +330,7 @@
     "contractsTitle": "Contract Addresses",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
+    "pqKeyRegistry": "PqKeyRegistry (post-quantum keys and signatures)",
     "viewOnSnowtr": "View on Snowtrace ↗",
     "resourcesTitle": "Developer Resources",
     "npmTitle": "@kumply/sdk on npm",
@@ -370,6 +371,7 @@
     "contractsSubtitle": "Live and ready for testing",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
+    "pqKeyRegistry": "PqKeyRegistry (post-quantum keys and signatures)",
     "verifierAddress": "Admin / Verifier",
     "viewOnSnowtr": "View ↗",
     "addToWallet": "Add Fuji to Your Wallet",
@@ -430,7 +432,7 @@
     "contracts": {
       "title": "Smart Contract Integration",
       "subtitle": "Require a verification in your Solidity contract",
-      "p1": "Our AttestationStore contract is the central registry where all verified credentials live. It’s deployed on Avalanche Mainnet C-Chain and Fuji Testnet, ready for you to query. Think of it as a public registry of verifications.",
+      "p1": "Our AttestationStore contract is the central registry where all verified credentials live. It’s deployed on Avalanche Mainnet C-Chain and Fuji Testnet, ready for you to query. Think of it as a public registry of verifications. On Fuji, PqKeyRegistry holds each issuer's post-quantum key and the signatures it publishes.",
       "p2": "Want to block unverified users from depositing funds? Add a check: (bool ok, uint32 tier, , ) = kumply.verify(user); require(ok && tier >= 2 && tier <= 3);. Tiers 1-3 are a ladder for people, so this lets in Standard and Enhanced KYC; businesses (Tier 4) and agents (Tier 5) are separate categories and need their own checks.",
       "f1Title": "Copy, Paste, Done",
       "f1Desc": "Simple Solidity interfaces that drop right into your existing contracts. No architectural changes needed.",
@@ -447,7 +449,7 @@
       "f1Title": "TypeScript SDK",
       "f1Desc": "Works in Node.js and browser environments. Install with npm, import, and start querying in minutes.",
       "f2Title": "Events",
-      "f2Desc": "The contracts emit events (issued, revoked) that you can listen to with viem.",
+      "f2Desc": "The contracts emit events you can listen to with viem: AttestationIssued and AttestationRevoked, and on Fuji PqKeyRegistered and PqSignaturePublished (PqKeyRegistry).",
       "f3Title": "Read straight from the chain",
       "f3Desc": "It does not go through our servers. What you do trust is that KUMPLY's verifier issued the attestation correctly."
     }
@@ -676,7 +678,7 @@
     },
     "contracts": {
       "title": "Smart Contracts",
-      "subtitle": "AttestationStore and ComplianceGate are on Mainnet C-Chain and Fuji; IdentityLinkRegistry and the ValidatorSetManager are on Fuji only. Each is open-source, internally reviewed, and documented with NatSpec.",
+      "subtitle": "AttestationStore and ComplianceGate are on Mainnet C-Chain and Fuji; IdentityLinkRegistry, PqKeyRegistry and the ValidatorSetManager are on Fuji only. Each is open-source, internally reviewed, and documented with NatSpec.",
       "methodsLabel": "Key methods",
       "gateLadderNote": "Note: both deployed ComplianceGate contracts check tier >= requiredTier with requiredTier = 2, the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. They are immutable; a category-aware gate is planned for mainnet hardening. For new integrations, call verify() and compare by category (see the tier rule)."
     },
@@ -701,6 +703,8 @@
       "webhook": "Sumsub webhook receiver. HMAC-SHA256 verified, idempotent.",
       "attestation": "Look up the on-chain attestation for any address.",
       "fee": "Read fee of checkCompliance() in wei. It is 0: reading is free.",
+      "pq": "Post-quantum signature published for an address (Fuji), read from the chain: { alg, keyId, signature, signedAt, digest }. It does not say the signature is valid: check it with the SDK or at /check.",
+      "linkAddress": "Link a second wallet to an already verified identity (Fuji). Both wallets sign the same EIP-712 request; the API checks both signatures and mirrors the existing level.",
       "note": "OpenAPI 3.0 spec:"
     },
     "l1": {

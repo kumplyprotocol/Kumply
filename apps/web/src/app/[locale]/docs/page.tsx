@@ -9,6 +9,8 @@ const COMPLIANCE_GATE_MAINNET = "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe";
 const ATTESTATION_STORE = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const COMPLIANCE_GATE = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
 const VALIDATOR_SET_MANAGER = "0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64";
+const IDENTITY_LINK_REGISTRY = "0x5853e1582Adb38301DF87b415f481A2d37c79DAc";
+const PQ_KEY_REGISTRY = "0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87";
 const L1_SUBNET_ID = "2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST";
 const L1_BLOCKCHAIN_ID = "2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b";
 const REPO = "https://github.com/kumplyprotocol/Kumply";
@@ -247,6 +249,8 @@ contract MyDApp {
             <AddressRow label="ComplianceGate · Fuji Testnet" value={COMPLIANCE_GATE} href={`https://testnet.snowtrace.io/address/${COMPLIANCE_GATE}`} />
             <p style={{ color: "var(--text-tertiary)", fontSize: "0.8rem", lineHeight: 1.6, margin: "0.75rem 0" }}>{t("contracts.gateLadderNote")}</p>
             <AddressRow label="KumplyValidatorSetManager (ACP-99) · Fuji" value={VALIDATOR_SET_MANAGER} href={`https://testnet.snowtrace.io/address/${VALIDATOR_SET_MANAGER}`} />
+            <AddressRow label="IdentityLinkRegistry · Fuji" value={IDENTITY_LINK_REGISTRY} href={`https://testnet.snowtrace.io/address/${IDENTITY_LINK_REGISTRY}`} />
+            <AddressRow label="PqKeyRegistry · Fuji" value={PQ_KEY_REGISTRY} href={`https://testnet.snowtrace.io/address/${PQ_KEY_REGISTRY}`} />
             <div style={{ marginTop: "1rem", padding: "0.85rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
               <div style={{ fontSize: "0.78rem", color: "var(--text-secondary)", marginBottom: "0.5rem" }}>{t("contracts.methodsLabel")}</div>
               <code style={{ ...CODE_BLOCK, padding: "0.6rem 0.75rem", fontSize: "0.76rem" }}>
@@ -362,6 +366,14 @@ claude mcp add kumply -e KUMPLY_NETWORK=fuji -- npx -y @kumply/mcp
               <div style={{ padding: "0.85rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
                 <code style={{ fontSize: "0.78rem", color: "var(--accent-light)", fontFamily: "monospace" }}>GET /fee</code>
                 <p style={{ margin: "0.35rem 0 0 0", fontSize: "0.78rem", color: "var(--text-secondary)" }}>{t("api.fee")}</p>
+              </div>
+              <div style={{ padding: "0.85rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
+                <code style={{ fontSize: "0.78rem", color: "var(--accent-light)", fontFamily: "monospace" }}>GET /attestation/:address/pq</code>
+                <p style={{ margin: "0.35rem 0 0 0", fontSize: "0.78rem", color: "var(--text-secondary)" }}>{t("api.pq")}</p>
+              </div>
+              <div style={{ padding: "0.85rem", background: "var(--bg-secondary)", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }}>
+                <code style={{ fontSize: "0.78rem", color: "var(--accent-light)", fontFamily: "monospace" }}>POST /link-address</code>
+                <p style={{ margin: "0.35rem 0 0 0", fontSize: "0.78rem", color: "var(--text-secondary)" }}>{t("api.linkAddress")}</p>
               </div>
             </div>
             <p style={{ margin: "1rem 0 0 0", fontSize: "0.82rem", color: "var(--text-secondary)" }}>
