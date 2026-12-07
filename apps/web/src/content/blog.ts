@@ -117,6 +117,13 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering at Ava Labs and the author of the pull request, replied the same day that the cross-implementation data point "absolutely is" useful. He also wrote that the alternative design "will definitely replace this PR's and will probably be the production candidate", that he will add a test harness for arbitrary test vectors, and that he "will gladly accept a PR adding your data". We will open that pull request once the harness exists.</p>
 
+<p>On X, <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">@avax reposted our post</a> about the test on December 7, 2026.</p>
+
+<figure class="blog-diagram">
+<img src="/images/blog/post-quantum-signatures-avalanche-ml-dsa-precompile-avax-repost.png" alt="Screenshot of X: the Avalanche account (@avax) reposted a post by KUMPLY (@kumplyavax) that quotes Avalanche's announcement of the post-quantum proof of concept and says KUMPLY's live ML-DSA-65 signatures from Fuji verify with no changes in both proposed precompile designs." width="652" height="864" loading="lazy" style="width:100%;max-width:420px;height:auto;border-radius:12px;display:block;margin:0 auto" />
+<figcaption style="text-align:center;font-size:13px;color:var(--text-tertiary);margin-top:8px">Screenshot, December 7, 2026 (X interface in Spanish).</figcaption>
+</figure>
+
 <h2>Why it matters for builders</h2>
 
 <p>Ava Labs' CEO, Emin Gün Sirer, set out the direction on December 3 in <a href="https://x.com/el33th4xor/status/2128527396370280708" target="_blank" rel="noopener noreferrer">On Cryptography, Frontier Threats, and Avalanche</a>: on the C-Chain and other EVM-based Avalanche networks, Ava Labs will introduce precompiles "that let smart-contract wallets authenticate transactions with post-quantum cryptography". On signatures, his view is that "there is no emergency today", but that starting early is still the right call.</p>
@@ -135,6 +142,10 @@ export const BLOG_POSTS: BlogPost[] = [
 </ul>
 
 <p>You can check a demo attestation and its post-quantum signature yourself at <a href="/check">kumply.xyz/check</a>.</p>
+
+<h2>Follow along</h2>
+
+<p>Updates on X at <a href="https://x.com/kumplyavax" target="_blank" rel="noopener noreferrer">@kumplyavax</a>, and questions in the <a href="https://t.me/+1X7jBa3Avb84NWU5" target="_blank" rel="noopener noreferrer">KUMPLY Telegram group</a>.</p>
 `,
       es: `
 <p>El 7 de diciembre de 2026, Ava Labs <a href="https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification" target="_blank" rel="noopener noreferrer">publicó</a> una prueba de concepto funcional de verificación nativa de firmas post-cuánticas dentro del EVM: un precompile para ML-DSA, el esquema de firma que el NIST estandarizó como <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a>. El código es un pull request en borrador, <a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm#329</a>, y su post termina pidiendo el feedback de la comunidad ahí.</p>
@@ -203,6 +214,13 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering de Ava Labs y autor del pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
 
+<p>En X, <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">@avax reposteó nuestro post</a> sobre la prueba el 7 de diciembre de 2026.</p>
+
+<figure class="blog-diagram">
+<img src="/images/blog/post-quantum-signatures-avalanche-ml-dsa-precompile-avax-repost.png" alt="Captura de X: la cuenta de Avalanche (@avax) reposteó un post de KUMPLY (@kumplyavax) que cita el anuncio de Avalanche sobre la prueba de concepto post-cuántica y dice que las firmas ML-DSA-65 en vivo de KUMPLY en Fuji verifican sin cambios en los dos diseños de precompile propuestos." width="652" height="864" loading="lazy" style="width:100%;max-width:420px;height:auto;border-radius:12px;display:block;margin:0 auto" />
+<figcaption style="text-align:center;font-size:13px;color:var(--text-tertiary);margin-top:8px">Captura, 7 de diciembre de 2026.</figcaption>
+</figure>
+
 <h2>Por qué importa para quien construye</h2>
 
 <p>El CEO de Ava Labs, Emin Gün Sirer, planteó la dirección el 3 de diciembre en <a href="https://x.com/el33th4xor/status/2128527396370280708" target="_blank" rel="noopener noreferrer">On Cryptography, Frontier Threats, and Avalanche</a>: en la C-Chain y otras redes de Avalanche basadas en EVM, Ava Labs va a introducir precompiles "that let smart-contract wallets authenticate transactions with post-quantum cryptography" (que permitan a las smart wallets autenticar transacciones con criptografía post-cuántica). Sobre las firmas, su lectura es que "there is no emergency today" (hoy no hay una emergencia), pero que empezar temprano sigue siendo lo correcto.</p>
@@ -221,6 +239,10 @@ export const BLOG_POSTS: BlogPost[] = [
 </ul>
 
 <p>Puedes revisar tú mismo una atestación de demo y su firma post-cuántica en <a href="/check">kumply.xyz/check</a>.</p>
+
+<h2>Síguenos</h2>
+
+<p>Novedades en X en <a href="https://x.com/kumplyavax" target="_blank" rel="noopener noreferrer">@kumplyavax</a>, y dudas en el <a href="https://t.me/+1X7jBa3Avb84NWU5" target="_blank" rel="noopener noreferrer">grupo de Telegram de KUMPLY</a>.</p>
 `,
     },
   },
