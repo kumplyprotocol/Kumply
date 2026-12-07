@@ -32,6 +32,195 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "post-quantum-signatures-avalanche-ml-dsa-precompile",
+    date: "2026-12-07",
+    author: {
+      name: "Monserrat Mendoza",
+      role: { en: "Co-founder, Dev Lead", es: "Co-founder, Líder de Desarrollo" },
+    },
+    readMinutes: 4,
+    category: "DEEP DIVE",
+    ogCard: "/images/blog/post-quantum-signatures-avalanche-ml-dsa-precompile-og.png",
+    title: {
+      en: "We Ran KUMPLY's Post-Quantum Signatures Through Avalanche's ML-DSA Precompile",
+      es: "Pasamos las firmas post-cuánticas de KUMPLY por el precompile ML-DSA de Avalanche",
+    },
+    excerpt: {
+      en: "On December 7 Ava Labs published a proof of concept for native ML-DSA verification in the EVM. KUMPLY already co-signs its Fuji attestations with ML-DSA-65, so we ran a real signature through both proposed designs. It verified with no changes, and the author said he will accept our test data. Fuji only, demo attestation, nothing on-chain yet.",
+      es: "El 7 de diciembre Ava Labs publicó una prueba de concepto de verificación nativa de ML-DSA en el EVM. KUMPLY ya firma sus atestaciones en Fuji con ML-DSA-65, así que pasamos una firma real por los dos diseños propuestos. Verificó sin cambios, y el autor dijo que aceptará nuestros datos de prueba. Solo Fuji, atestación de demo, todavía nada on-chain.",
+    },
+    bodyHtml: {
+      en: `
+<p>On December 7, 2026, Ava Labs <a href="https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification" target="_blank" rel="noopener noreferrer">published</a> a "working proof of concept for native post-quantum signature verification within the EVM": a precompile for ML-DSA, the signature scheme NIST standardized as <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a>. The code is a draft pull request, <a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm#329</a>, and the post ends by asking for the community's feedback there.</p>
+
+<p>Two days earlier, KUMPLY's Fuji issuer had started co-signing its attestations with ML-DSA-65. So we did the obvious test: we took one of those real signatures and ran it through the proposed precompile. It verified with no changes. This post covers what KUMPLY signs, how we tested it, what the author of the pull request answered, and what this does not mean yet.</p>
+
+<h2>What KUMPLY already signs</h2>
+
+<p>A KUMPLY attestation says that an address passed a verification level. On-chain, the record holds only the address, the tier, its dates and the verifier. No personal data. Since December 5, the issuer on Avalanche Fuji also signs that record with ML-DSA-65:</p>
+
+<ul>
+<li>The signed statement is <code>kumply-attest-v1:</code> followed by the SHA-256 of the record's fields (chain, AttestationStore, address, tier, issue date, expiry, verifier). For our test it is 81 bytes.</li>
+<li>The scheme is pure ML-DSA-65 with an empty context, produced by <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener noreferrer">@noble/post-quantum</a> 0.7.1 inside <a href="https://www.npmjs.com/package/@kumply/sdk/v/1.7.0" target="_blank" rel="noopener noreferrer">@kumply/sdk 1.7.0</a>, in TypeScript.</li>
+<li>The signature is published on Fuji through <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>, where each issuer registers a key before signing and only its first key counts.</li>
+<li>Today the check runs off-chain: in the SDK, with <code>checkPqAttestation(address, bundle)</code>, or in your browser at <a href="/check">kumply.xyz/check</a>. Avalanche C-Chain has no native ML-DSA verification, so no contract can check it yet.</li>
+</ul>
+
+<p>This protects the attestation record: who issued it and what it says. It does not protect wallets or transactions, which still sign with secp256k1.</p>
+
+<h2>The test</h2>
+
+<p>We used a demo attestation on Fuji, with no identity verification behind it. Its signature was published in <a href="https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f" target="_blank" rel="noopener noreferrer">this transaction</a>. We read the record and the signature back from the chain, rebuilt the statement, and checked it with noble first. Then we ran it through both designs in the pull request:</p>
+
+<ul>
+<li><strong>The pull request's design</strong> (commit 8fd2065), which verifies with the Go library filippo.io/mldsa, inside a real EVM with the same test harness the pull request uses. With the public key passed in the call: valid. With the key stored first and referenced by address: valid.</li>
+<li><strong>The alternative design</strong>, <code>x/mldsaevm</code> on the branch <code>arr4n/mldsa-precompile-pk-coupled-erc1271</code> (commit 0746554). It is a stateless precompile that uses Go's standard <code>crypto/mldsa</code>. With the input built as its README describes: valid.</li>
+</ul>
+
+<p>In both, flipping one bit of the signature or changing the context made the check fail, as it should. We ran everything with Go 1.27.4. A signature produced in TypeScript verified in two Go implementations without any adapter.</p>
+
+<figure class="blog-diagram">
+<svg viewBox="0 0 700 430" width="100%" role="img" aria-label="Diagram: KUMPLY's attestation record on Fuji is turned into the statement kumply-attest-v1 plus a SHA-256. The issuer signs it with ML-DSA-65 using noble in TypeScript and publishes the signature in PqKeyRegistry. Today the signature is checked off-chain, in the SDK or at kumply.xyz/check. In our test, the same signature verified with no changes in both designs of Ava Labs' proposed precompile, written in Go.">
+<rect x="180" y="15" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="42" font-size="14" font-weight="800" fill="var(--text-primary)">Attestation record (Fuji)</text>
+<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">address, tier, dates, verifier. No personal data</text>
+<rect x="180" y="113" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="138" font-size="13" font-weight="800" fill="var(--text-primary)">Statement</text>
+<text x="198" y="159" font-family="'Fira Code', Consolas, monospace" font-size="12" fill="var(--text-tertiary)">kumply-attest-v1:&lt;sha256&gt;</text>
+<rect x="180" y="207" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="198" y="234" font-family="'Fira Code', Consolas, monospace" font-size="13" font-weight="700" fill="var(--accent)">ML-DSA-65 signature</text>
+<text x="198" y="255" font-size="11" fill="var(--text-tertiary)">noble, TypeScript. Published in PqKeyRegistry</text>
+<rect x="20" y="320" width="300" height="80" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="38" y="347" font-size="13" font-weight="800" fill="var(--text-primary)">Today: checked off-chain</text>
+<text x="38" y="368" font-size="11" fill="var(--text-tertiary)">SDK checkPqAttestation</text>
+<text x="38" y="386" font-size="11" fill="var(--text-tertiary)">or kumply.xyz/check in the browser</text>
+<rect x="380" y="320" width="300" height="80" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="398" y="347" font-size="13" font-weight="800" fill="var(--accent)">Our test: precompile PoC</text>
+<text x="398" y="368" font-size="11" fill="var(--text-tertiary)">both proposed designs, in Go</text>
+<text x="398" y="386" font-size="11" fill="var(--text-tertiary)">valid, no changes</text>
+<path d="M350 81 L350 111" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow1-en)"/>
+<path d="M350 175 L350 205" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow2-en)"/>
+<path d="M290 273 L190 318" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow3-en)"/>
+<path d="M410 273 L510 318" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow4-en)"/>
+<defs>
+<marker id="pqprec-arrow1-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow2-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow3-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow4-en" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+</defs>
+</svg>
+</figure>
+
+<p>We posted the results <a href="https://github.com/ava-labs/libevm/pull/329#issuecomment-7493664852" target="_blank" rel="noopener noreferrer">on the pull request</a>, with the test vector and both tests in a <a href="https://gist.github.com/Eras256/f7e8f8e3c9dffc8b4f82282eb2502e20/e761c946d13476cdc042d147b4599aa3fbd5670b" target="_blank" rel="noopener noreferrer">public gist</a>, so anyone can rerun them.</p>
+
+<h2>What the author answered</h2>
+
+<p>Arran Schlosberg, who wrote the pull request, replied the same day that the cross-implementation data point "absolutely is" useful. He also wrote that the alternative design "will definitely replace this PR's and will probably be the production candidate", that he will add a test harness for arbitrary test vectors, and that he "will gladly accept a PR adding your data". We will open that pull request once the harness exists.</p>
+
+<h2>Why it matters for builders</h2>
+
+<p>An issuer signature is only useful if it can still be checked years from now. Ava Labs' post puts it this way: the precompile would work "once enabled on the C-Chain or an EVM-based Avalanche L1". Our test says that if that happens with either design, the signatures KUMPLY already publishes would not need to be reissued or converted to be checked inside a contract.</p>
+
+<p><em>Illustrative example, not a live integration:</em> a lending app on an Avalanche L1 that enables the precompile could, before accepting a tier 4 (business) attestation, rebuild the statement from the on-chain record and verify the issuer's ML-DSA-65 signature in the same transaction, instead of trusting an off-chain check.</p>
+
+<h2>What this does not mean yet</h2>
+
+<ul>
+<li><strong>Nothing verifies on-chain today.</strong> The precompile is a draft proof of concept, not enabled on the C-Chain, on Fuji or on any L1. Gas costs are not set yet. The author wrote that he would "very likely force push" over the branch.</li>
+<li><strong>Fuji only, demo data.</strong> Post-quantum signatures exist only on Fuji, and the attestation we used is a demo with no identity verification behind it. Nothing changes on mainnet.</li>
+<li><strong>The ERC-1271 path needs a different message.</strong> In the alternative design, smart wallets would verify through a contract whose <code>isValidSignature(hash, signature)</code> checks a signature over the 32-byte hash itself. KUMPLY signs the longer <code>kumply-attest-v1:</code> statement, which verifies when calling the precompile directly, not through that path. Supporting it would mean adding a second signature over the raw hash.</li>
+<li><strong>It protects the record, not your wallet.</strong> Wallets and transactions on Avalanche still use secp256k1.</li>
+</ul>
+
+<p>You can check a demo attestation and its post-quantum signature yourself at <a href="/check">kumply.xyz/check</a>.</p>
+`,
+      es: `
+<p>El 7 de diciembre de 2026, Ava Labs <a href="https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification" target="_blank" rel="noopener noreferrer">publicó</a> una prueba de concepto funcional de verificación nativa de firmas post-cuánticas dentro del EVM: un precompile para ML-DSA, el esquema de firma que el NIST estandarizó como <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a>. El código es un pull request en borrador, <a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm#329</a>, y su post termina pidiendo el feedback de la comunidad ahí.</p>
+
+<p>Dos días antes, el emisor de KUMPLY en Fuji había empezado a firmar también sus atestaciones con ML-DSA-65. Así que hicimos la prueba obvia: tomamos una de esas firmas reales y la pasamos por el precompile propuesto. Verificó sin cambios. Este post cuenta qué firma KUMPLY, cómo lo probamos, qué contestó el autor del pull request y qué no significa todavía.</p>
+
+<h2>Lo que KUMPLY ya firma</h2>
+
+<p>Una atestación de KUMPLY dice que una dirección pasó un nivel de verificación. En la cadena, el registro guarda solo la dirección, el nivel, sus fechas y el verificador. Ningún dato personal. Desde el 5 de diciembre, el emisor en Avalanche Fuji también firma ese registro con ML-DSA-65:</p>
+
+<ul>
+<li>El texto firmado es <code>kumply-attest-v1:</code> seguido del SHA-256 de los campos del registro (cadena, AttestationStore, dirección, nivel, fecha de emisión, vencimiento, verificador). En nuestra prueba mide 81 bytes.</li>
+<li>El esquema es ML-DSA-65 puro con contexto vacío, generado por <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener noreferrer">@noble/post-quantum</a> 0.7.1 dentro de <a href="https://www.npmjs.com/package/@kumply/sdk/v/1.7.0" target="_blank" rel="noopener noreferrer">@kumply/sdk 1.7.0</a>, en TypeScript.</li>
+<li>La firma se publica en Fuji a través de <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>, donde cada emisor registra una llave antes de firmar y solo cuenta la primera.</li>
+<li>Hoy la revisión se hace fuera de la cadena: en el SDK, con <code>checkPqAttestation(address, bundle)</code>, o en tu navegador en <a href="/check">kumply.xyz/check</a>. Avalanche C-Chain no tiene verificación nativa de ML-DSA, así que ningún contrato puede revisarla todavía.</li>
+</ul>
+
+<p>Esto protege el registro de la atestación: quién la emitió y qué dice. No protege wallets ni transacciones, que siguen firmando con secp256k1.</p>
+
+<h2>La prueba</h2>
+
+<p>Usamos una atestación de demo en Fuji, sin verificación de identidad detrás. Su firma se publicó en <a href="https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f" target="_blank" rel="noopener noreferrer">esta transacción</a>. Leímos el registro y la firma desde la cadena, reconstruimos el texto firmado y lo revisamos primero con noble. Después lo pasamos por los dos diseños del pull request:</p>
+
+<ul>
+<li><strong>El diseño del pull request</strong> (commit 8fd2065), que verifica con la librería de Go filippo.io/mldsa, dentro de un EVM real y con el mismo arnés de pruebas que usa el pull request. Con la llave pública en la llamada: válida. Con la llave guardada antes y referenciada por dirección: válida.</li>
+<li><strong>El diseño alternativo</strong>, <code>x/mldsaevm</code> en la rama <code>arr4n/mldsa-precompile-pk-coupled-erc1271</code> (commit 0746554). Es un precompile sin estado que usa el <code>crypto/mldsa</code> estándar de Go. Con la entrada armada como dice su README: válida.</li>
+</ul>
+
+<p>En los dos, cambiar un bit de la firma o cambiar el contexto hizo que la revisión fallara, como debe ser. Corrimos todo con Go 1.27.4. Una firma generada en TypeScript verificó en dos implementaciones en Go sin ningún adaptador.</p>
+
+<figure class="blog-diagram">
+<svg viewBox="0 0 700 430" width="100%" role="img" aria-label="Diagrama: el registro de una atestación de KUMPLY en Fuji se convierte en el texto kumply-attest-v1 más un SHA-256. El emisor lo firma con ML-DSA-65 usando noble en TypeScript y publica la firma en PqKeyRegistry. Hoy la firma se revisa fuera de la cadena, en el SDK o en kumply.xyz/check. En nuestra prueba, la misma firma verificó sin cambios en los dos diseños del precompile que propone Ava Labs, escritos en Go.">
+<rect x="180" y="15" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="42" font-size="14" font-weight="800" fill="var(--text-primary)">Registro de la atestación (Fuji)</text>
+<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">dirección, nivel, fechas, verificador. Sin datos personales</text>
+<rect x="180" y="113" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="198" y="138" font-size="13" font-weight="800" fill="var(--text-primary)">Texto firmado</text>
+<text x="198" y="159" font-family="'Fira Code', Consolas, monospace" font-size="12" fill="var(--text-tertiary)">kumply-attest-v1:&lt;sha256&gt;</text>
+<rect x="180" y="207" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="198" y="234" font-family="'Fira Code', Consolas, monospace" font-size="13" font-weight="700" fill="var(--accent)">Firma ML-DSA-65</text>
+<text x="198" y="255" font-size="11" fill="var(--text-tertiary)">noble, TypeScript. Publicada en PqKeyRegistry</text>
+<rect x="20" y="320" width="300" height="80" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+<text x="38" y="347" font-size="13" font-weight="800" fill="var(--text-primary)">Hoy: revisión fuera de la cadena</text>
+<text x="38" y="368" font-size="11" fill="var(--text-tertiary)">SDK checkPqAttestation</text>
+<text x="38" y="386" font-size="11" fill="var(--text-tertiary)">o kumply.xyz/check en el navegador</text>
+<rect x="380" y="320" width="300" height="80" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
+<text x="398" y="347" font-size="13" font-weight="800" fill="var(--accent)">Nuestra prueba: precompile PoC</text>
+<text x="398" y="368" font-size="11" fill="var(--text-tertiary)">los dos diseños propuestos, en Go</text>
+<text x="398" y="386" font-size="11" fill="var(--text-tertiary)">válida, sin cambios</text>
+<path d="M350 81 L350 111" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow1-es)"/>
+<path d="M350 175 L350 205" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow2-es)"/>
+<path d="M290 273 L190 318" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow3-es)"/>
+<path d="M410 273 L510 318" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#pqprec-arrow4-es)"/>
+<defs>
+<marker id="pqprec-arrow1-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow2-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow3-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+<marker id="pqprec-arrow4-es" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--accent)"/></marker>
+</defs>
+</svg>
+</figure>
+
+<p>Publicamos los resultados <a href="https://github.com/ava-labs/libevm/pull/329#issuecomment-7493664852" target="_blank" rel="noopener noreferrer">en el pull request</a>, con el vector de prueba y las dos pruebas en un <a href="https://gist.github.com/Eras256/f7e8f8e3c9dffc8b4f82282eb2502e20/e761c946d13476cdc042d147b4599aa3fbd5670b" target="_blank" rel="noopener noreferrer">gist público</a>, para que cualquiera las pueda repetir.</p>
+
+<h2>Lo que contestó el autor</h2>
+
+<p>Arran Schlosberg, quien escribió el pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
+
+<h2>Por qué importa para quien construye</h2>
+
+<p>Una firma del emisor solo sirve si se puede seguir revisando dentro de años. El post de Ava Labs lo plantea así: el precompile funcionaría una vez que se active en la C-Chain o en una L1 de Avalanche basada en EVM. Nuestra prueba dice que, si eso pasa con cualquiera de los dos diseños, las firmas que KUMPLY ya publica no tendrían que volver a emitirse ni convertirse para revisarse dentro de un contrato.</p>
+
+<p><em>Ejemplo ilustrativo, no es una integración en vivo:</em> una app de préstamos en una L1 de Avalanche que active el precompile podría, antes de aceptar una atestación de nivel 4 (empresa), reconstruir el texto firmado desde el registro on-chain y verificar la firma ML-DSA-65 del emisor en la misma transacción, en lugar de confiar en una revisión fuera de la cadena.</p>
+
+<h2>Lo que todavía no significa</h2>
+
+<ul>
+<li><strong>Hoy nada se verifica on-chain.</strong> El precompile es una prueba de concepto en borrador, no está activo en la C-Chain, ni en Fuji, ni en ninguna L1. El costo de gas todavía no está definido. El autor escribió que muy probablemente va a reescribir la rama con force push.</li>
+<li><strong>Solo Fuji, datos de demo.</strong> Las firmas post-cuánticas existen solo en Fuji, y la atestación que usamos es de demo, sin verificación de identidad detrás. En mainnet no cambia nada.</li>
+<li><strong>La ruta ERC-1271 necesita otro mensaje.</strong> En el diseño alternativo, las smart wallets verificarían a través de un contrato cuyo <code>isValidSignature(hash, signature)</code> revisa una firma sobre el hash de 32 bytes directamente. KUMPLY firma el texto más largo <code>kumply-attest-v1:</code>, que verifica al llamar al precompile directo, no por esa ruta. Soportarla implicaría agregar una segunda firma sobre el hash.</li>
+<li><strong>Protege el registro, no tu wallet.</strong> Las wallets y las transacciones en Avalanche siguen usando secp256k1.</li>
+</ul>
+
+<p>Puedes revisar tú mismo una atestación de demo y su firma post-cuántica en <a href="/check">kumply.xyz/check</a>.</p>
+`,
+    },
+  },
+  {
     slug: "identity-linking-live-on-fuji",
     date: "2026-11-28",
     author: {
