@@ -119,6 +119,8 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Why it matters for builders</h2>
 
+<p>Ava Labs' CEO, Emin Gün Sirer, set out the direction on December 3 in <a href="https://x.com/el33th4xor/status/2128527396370280708" target="_blank" rel="noopener noreferrer">On Cryptography, Frontier Threats, and Avalanche</a>: on the C-Chain and other EVM-based Avalanche networks, Ava Labs will introduce precompiles "that let smart-contract wallets authenticate transactions with post-quantum cryptography". On signatures, his view is that "there is no emergency today", but that starting early is still the right call.</p>
+
 <p>An issuer signature is only useful if it can still be checked years from now. Ava Labs' post puts it this way: the precompile would work "once enabled on the C-Chain or an EVM-based Avalanche L1". Our test says that if that happens with either design, the signatures KUMPLY already publishes would not need to be reissued or converted to be checked inside a contract.</p>
 
 <p><em>Illustrative example, not a live integration:</em> a lending app on an Avalanche L1 that enables the precompile could, before accepting a tier 4 (business) attestation, rebuild the statement from the on-chain record and verify the issuer's ML-DSA-65 signature in the same transaction, instead of trusting an off-chain check.</p>
@@ -202,6 +204,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering de Ava Labs y autor del pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
 
 <h2>Por qué importa para quien construye</h2>
+
+<p>El CEO de Ava Labs, Emin Gün Sirer, planteó la dirección el 3 de diciembre en <a href="https://x.com/el33th4xor/status/2128527396370280708" target="_blank" rel="noopener noreferrer">On Cryptography, Frontier Threats, and Avalanche</a>: en la C-Chain y otras redes de Avalanche basadas en EVM, Ava Labs va a introducir precompiles "that let smart-contract wallets authenticate transactions with post-quantum cryptography" (que permitan a las smart wallets autenticar transacciones con criptografía post-cuántica). Sobre las firmas, su lectura es que "there is no emergency today" (hoy no hay una emergencia), pero que empezar temprano sigue siendo lo correcto.</p>
 
 <p>Una firma del emisor solo sirve si se puede seguir revisando dentro de años. El post de Ava Labs lo plantea así: el precompile funcionaría una vez que se active en la C-Chain o en una L1 de Avalanche basada en EVM. Nuestra prueba dice que, si eso pasa con cualquiera de los dos diseños, las firmas que KUMPLY ya publica no tendrían que volver a emitirse ni convertirse para revisarse dentro de un contrato.</p>
 
