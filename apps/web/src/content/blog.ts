@@ -42,8 +42,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "DEEP DIVE",
     ogCard: "/images/blog/post-quantum-signatures-avalanche-ml-dsa-precompile-og.png",
     title: {
-      en: "We Ran KUMPLY's Post-Quantum Signatures Through Avalanche's ML-DSA Precompile",
-      es: "Pasamos las firmas post-cuánticas de KUMPLY por el precompile ML-DSA de Avalanche",
+      en: "We Ran KUMPLY's Post-Quantum Signatures Through Ava Labs' Proposed ML-DSA Precompile",
+      es: "Pasamos las firmas post-cuánticas de KUMPLY por el precompile ML-DSA que propone Ava Labs",
     },
     excerpt: {
       en: "On December 7 Ava Labs published a proof of concept for native ML-DSA verification in the EVM. KUMPLY already co-signs its Fuji attestations with ML-DSA-65, so we ran a real signature through both proposed designs. It verified with no changes, and the author said he will accept our test data. Fuji only, demo attestation, nothing on-chain yet.",
@@ -53,11 +53,11 @@ export const BLOG_POSTS: BlogPost[] = [
       en: `
 <p>On December 7, 2026, Ava Labs <a href="https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification" target="_blank" rel="noopener noreferrer">published</a> a "working proof of concept for native post-quantum signature verification within the EVM": a precompile for ML-DSA, the signature scheme NIST standardized as <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a>. The code is a draft pull request, <a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm#329</a>, and the post ends by asking for the community's feedback there.</p>
 
-<p>Two days earlier, KUMPLY's Fuji issuer had started co-signing its attestations with ML-DSA-65. So we did the obvious test: we took one of those real signatures and ran it through the proposed precompile. It verified with no changes. This post covers what KUMPLY signs, how we tested it, what the author of the pull request answered, and what this does not mean yet.</p>
+<p>Two days earlier, KUMPLY's Fuji issuer had started co-signing attestations with ML-DSA-65. So we did the obvious test: we took one of those real signatures and ran it through the proposed precompile. It verified with no changes. This post covers what KUMPLY signs, how we tested it, what the author of the pull request answered, and what this does not mean yet.</p>
 
 <h2>What KUMPLY already signs</h2>
 
-<p>A KUMPLY attestation says that an address passed a verification level. On-chain, the record holds only the address, the tier, its dates and the verifier. No personal data. Since December 5, the issuer on Avalanche Fuji also signs that record with ML-DSA-65:</p>
+<p>A KUMPLY attestation says that an address passed a verification level. On-chain, the record holds only the address, the tier, its dates and the verifier. No name, ID number or documents. Since December 5, KUMPLY's issuer on Avalanche Fuji can also sign that record with ML-DSA-65, and the attestation we tested carries that signature:</p>
 
 <ul>
 <li>The signed statement is <code>kumply-attest-v1:</code> followed by the SHA-256 of the record's fields (chain, AttestationStore, address, tier, issue date, expiry, verifier). For our test it is 81 bytes.</li>
@@ -83,7 +83,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <svg viewBox="0 0 700 430" width="100%" role="img" aria-label="Diagram: KUMPLY's attestation record on Fuji is turned into the statement kumply-attest-v1 plus a SHA-256. The issuer signs it with ML-DSA-65 using noble in TypeScript and publishes the signature in PqKeyRegistry. Today the signature is checked off-chain, in the SDK or at kumply.xyz/check. In our test, the same signature verified with no changes in both designs of Ava Labs' proposed precompile, written in Go.">
 <rect x="180" y="15" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="198" y="42" font-size="14" font-weight="800" fill="var(--text-primary)">Attestation record (Fuji)</text>
-<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">address, tier, dates, verifier. No personal data</text>
+<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">address, tier, dates, verifier. No documents</text>
 <rect x="180" y="113" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="198" y="138" font-size="13" font-weight="800" fill="var(--text-primary)">Statement</text>
 <text x="198" y="159" font-family="'Fira Code', Consolas, monospace" font-size="12" fill="var(--text-tertiary)">kumply-attest-v1:&lt;sha256&gt;</text>
@@ -115,7 +115,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>What the author answered</h2>
 
-<p>Arran Schlosberg, who wrote the pull request, replied the same day that the cross-implementation data point "absolutely is" useful. He also wrote that the alternative design "will definitely replace this PR's and will probably be the production candidate", that he will add a test harness for arbitrary test vectors, and that he "will gladly accept a PR adding your data". We will open that pull request once the harness exists.</p>
+<p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering at Ava Labs and the author of the pull request, replied the same day that the cross-implementation data point "absolutely is" useful. He also wrote that the alternative design "will definitely replace this PR's and will probably be the production candidate", that he will add a test harness for arbitrary test vectors, and that he "will gladly accept a PR adding your data". We will open that pull request once the harness exists.</p>
 
 <h2>Why it matters for builders</h2>
 
@@ -137,11 +137,11 @@ export const BLOG_POSTS: BlogPost[] = [
       es: `
 <p>El 7 de diciembre de 2026, Ava Labs <a href="https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification" target="_blank" rel="noopener noreferrer">publicó</a> una prueba de concepto funcional de verificación nativa de firmas post-cuánticas dentro del EVM: un precompile para ML-DSA, el esquema de firma que el NIST estandarizó como <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a>. El código es un pull request en borrador, <a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm#329</a>, y su post termina pidiendo el feedback de la comunidad ahí.</p>
 
-<p>Dos días antes, el emisor de KUMPLY en Fuji había empezado a firmar también sus atestaciones con ML-DSA-65. Así que hicimos la prueba obvia: tomamos una de esas firmas reales y la pasamos por el precompile propuesto. Verificó sin cambios. Este post cuenta qué firma KUMPLY, cómo lo probamos, qué contestó el autor del pull request y qué no significa todavía.</p>
+<p>Dos días antes, el emisor de KUMPLY en Fuji había empezado a firmar también atestaciones con ML-DSA-65. Así que hicimos la prueba obvia: tomamos una de esas firmas reales y la pasamos por el precompile propuesto. Verificó sin cambios. Este post cuenta qué firma KUMPLY, cómo lo probamos, qué contestó el autor del pull request y qué no significa todavía.</p>
 
 <h2>Lo que KUMPLY ya firma</h2>
 
-<p>Una atestación de KUMPLY dice que una dirección pasó un nivel de verificación. En la cadena, el registro guarda solo la dirección, el nivel, sus fechas y el verificador. Ningún dato personal. Desde el 5 de diciembre, el emisor en Avalanche Fuji también firma ese registro con ML-DSA-65:</p>
+<p>Una atestación de KUMPLY dice que una dirección pasó un nivel de verificación. En la cadena, el registro guarda solo la dirección, el nivel, sus fechas y el verificador. Ni nombre, ni número de identificación, ni documentos. Desde el 5 de diciembre, el emisor de KUMPLY en Avalanche Fuji también puede firmar ese registro con ML-DSA-65, y la atestación que probamos lleva esa firma:</p>
 
 <ul>
 <li>El texto firmado es <code>kumply-attest-v1:</code> seguido del SHA-256 de los campos del registro (cadena, AttestationStore, dirección, nivel, fecha de emisión, vencimiento, verificador). En nuestra prueba mide 81 bytes.</li>
@@ -167,7 +167,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <svg viewBox="0 0 700 430" width="100%" role="img" aria-label="Diagrama: el registro de una atestación de KUMPLY en Fuji se convierte en el texto kumply-attest-v1 más un SHA-256. El emisor lo firma con ML-DSA-65 usando noble en TypeScript y publica la firma en PqKeyRegistry. Hoy la firma se revisa fuera de la cadena, en el SDK o en kumply.xyz/check. En nuestra prueba, la misma firma verificó sin cambios en los dos diseños del precompile que propone Ava Labs, escritos en Go.">
 <rect x="180" y="15" width="340" height="66" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="198" y="42" font-size="14" font-weight="800" fill="var(--text-primary)">Registro de la atestación (Fuji)</text>
-<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">dirección, nivel, fechas, verificador. Sin datos personales</text>
+<text x="198" y="63" font-size="11" fill="var(--text-tertiary)">dirección, nivel, fechas, verificador. Sin documentos</text>
 <rect x="180" y="113" width="340" height="62" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="198" y="138" font-size="13" font-weight="800" fill="var(--text-primary)">Texto firmado</text>
 <text x="198" y="159" font-family="'Fira Code', Consolas, monospace" font-size="12" fill="var(--text-tertiary)">kumply-attest-v1:&lt;sha256&gt;</text>
@@ -199,7 +199,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Lo que contestó el autor</h2>
 
-<p>Arran Schlosberg, quien escribió el pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
+<p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering de Ava Labs y autor del pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
 
 <h2>Por qué importa para quien construye</h2>
 
