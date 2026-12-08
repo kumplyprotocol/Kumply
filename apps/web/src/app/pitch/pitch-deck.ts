@@ -217,7 +217,7 @@ export const DECK_HTML = `
   <!-- 01 · Title -->
   <section class="slide title-slide">
     <div class="slide-head">
-      <span class="eyebrow">Grant Application Deck · August 2026</span>
+      <span class="eyebrow">Grant Application Deck · Submitted Sept 2026 · Updated Dec 2026</span>
       <span class="slide-num">01 / 12</span>
     </div>
     <div class="brandmark">
@@ -346,6 +346,9 @@ export const DECK_HTML = `
           Full loop runs in about three seconds after approval.</p>
         <p class="proof" style="margin-top: 0.6rem;">
           <a href="https://kumply.xyz/verify">Try it: kumply.xyz/verify</a>
+        </p>
+        <p class="proof" style="margin-top: 0.4rem;">
+          <a href="https://kumply.xyz/check">Check any wallet or agent on Fuji: kumply.xyz/check</a>
         </p>
         <p class="proof" style="margin-top: 0.4rem;">
           <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ attestations issued on Fuji - browse them live</a>
@@ -754,6 +757,7 @@ export const DECK_HTML = `
       <a href="https://x.com/kumplyavax">X</a>
       <a href="https://kumply.xyz/demo">Live demo</a>
       <a href="https://kumply.xyz/verify">Verification flow</a>
+      <a href="https://kumply.xyz/check">Check a wallet</a>
       <a href="https://github.com/kumplyprotocol/Kumply">GitHub</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">@kumply/sdk</a>
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
@@ -781,7 +785,7 @@ export const DECK_HTML_ES = `
   <!-- 01 · Portada -->
   <section class="slide title-slide">
     <div class="slide-head">
-      <span class="eyebrow">Presentación para Grant · Agosto 2026</span>
+      <span class="eyebrow">Presentación para Grant · Enviada sept 2026 · Actualizada dic 2026</span>
       <span class="slide-num">01 / 12</span>
     </div>
     <div class="brandmark">
@@ -909,6 +913,9 @@ export const DECK_HTML_ES = `
           El ciclo completo toma unos tres segundos tras la aprobación.</p>
         <p class="proof" style="margin-top: 0.6rem;">
           <a href="https://kumply.xyz/verify">Pruébalo: kumply.xyz/verify</a>
+        </p>
+        <p class="proof" style="margin-top: 0.4rem;">
+          <a href="https://kumply.xyz/check">Revisa cualquier wallet o agente en Fuji: kumply.xyz/check</a>
         </p>
         <p class="proof" style="margin-top: 0.4rem;">
           <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ attestations emitidas en Fuji - explóralas en vivo</a>
@@ -1323,6 +1330,7 @@ export const DECK_HTML_ES = `
       <a href="https://x.com/kumplyavax">X</a>
       <a href="https://kumply.xyz/demo">Demo en vivo</a>
       <a href="https://kumply.xyz/verify">Flujo de verificación</a>
+      <a href="https://kumply.xyz/check">Revisar una wallet</a>
       <a href="https://github.com/kumplyprotocol/Kumply">GitHub</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">@kumply/sdk</a>
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
