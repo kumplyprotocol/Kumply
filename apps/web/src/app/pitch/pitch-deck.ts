@@ -346,7 +346,7 @@ export const DECK_HTML = `
       </div>
       <div class="cell">
         <h3>Published SDK</h3>
-        <p><code>@kumply/sdk</code> v1.x on npm - viem-based client, ABIs, network configs for Fuji, mainnet, and the KUMPLY L1.</p>
+        <p><code>@kumply/sdk</code> v1.x on npm - viem-based client, ABIs, network configs for Fuji, mainnet, and the KUMPLY L1. Also on npm: <code>@kumply/cli</code> and <code>@kumply/mcp</code>, an MCP server so AI agents can check attestations themselves.</p>
       </div>
       <div class="cell">
         <h3>Interactive demo</h3>
@@ -430,6 +430,15 @@ export const DECK_HTML = `
         accredited markets, qualified lending - without migrating anything.</p>
       </div>
     </div>
+    <p class="note"><strong>Update, December 7, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
+      also publishes an ML-DSA-65 (NIST FIPS 204) signature over the attestation record, under an issuer key registered
+      first in <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 checks it with
+      <code>checkPqAttestation(wallet)</code>. Ava Labs engineers have since published a proof-of-concept ML-DSA precompile
+      for the EVM (<a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm #329</a>, still a draft). Our live Fuji signature verifies there
+      unchanged, in both proposed designs, and Wycheproof's official ML-DSA-65 vectors run against it with 0 failures.
+      The PR author offered to accept our Fuji vector into their test suite once its test harness lands. The precompile
+      is experimental and not enabled on any network; our signatures are a testnet demo and protect the attestation
+      record, not the wallet. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
   <!-- 07 · KYA -->
@@ -584,7 +593,7 @@ export const DECK_HTML = `
         <img class="avatar" src="/pitch-giovanny.jpg" alt="Giovanny Amador" width="56" height="56" />
         <div class="founder-info">
           <h3>Giovanny Amador - Engineering Lead</h3>
-          <p>Contracts, L1, SDK, infrastructure. Avalanche Team1 Collaborator (T1-040-127). Also a hackathon winner outside Avalanche - ETH Uruguay 2025, 1st place at ETH Mexico Monterrey (Creator Economies track), 3rd place Arbitrum Innovation track.
+          <p>Contracts, L1, SDK, infrastructure. Avalanche Team1 LatAm Member (T1-040-127), Collaborator since July 2026. Also a hackathon winner outside Avalanche - ETH Uruguay 2025, 1st place at ETH Mexico Monterrey (Creator Economies track), 3rd place Arbitrum Innovation track.
             <a href="https://github.com/Eras256">github.com/Eras256</a> · <a href="https://x.com/vaiossx">@vaiossx</a></p>
         </div>
       </div>
@@ -592,7 +601,7 @@ export const DECK_HTML = `
         <img class="avatar" src="/pitch-monserrat.jpg" alt="Monserrat Mendoza" width="56" height="56" />
         <div class="founder-info">
           <h3>Monserrat Mendoza - Dev Lead</h3>
-          <p>Frontend UX/UI and Backend developer. Avalanche Team1 Collaborator (T1-040-314). Also a hackathon winner outside Avalanche - ETH Uruguay 2025.
+          <p>Frontend UX/UI and Backend developer. Avalanche Team1 LatAm Member (T1-040-314), Collaborator since July 2026. Also a hackathon winner outside Avalanche - ETH Uruguay 2025.
             <a href="https://github.com/M0nsxx">github.com/M0nsxx</a> · <a href="https://x.com/smithserrat">@smithserrat</a></p>
         </div>
       </div>
@@ -891,7 +900,7 @@ export const DECK_HTML_ES = `
       </div>
       <div class="cell">
         <h3>SDK publicado</h3>
-        <p><code>@kumply/sdk</code> v1.x en npm - cliente basado en viem, ABIs, configuración de red para Fuji, mainnet y la L1 de KUMPLY.</p>
+        <p><code>@kumply/sdk</code> v1.x en npm - cliente basado en viem, ABIs, configuración de red para Fuji, mainnet y la L1 de KUMPLY. También en npm: <code>@kumply/cli</code> y <code>@kumply/mcp</code>, un servidor MCP para que los agentes de IA consulten attestations por su cuenta.</p>
       </div>
       <div class="cell">
         <h3>Demo interactivo</h3>
@@ -976,6 +985,16 @@ export const DECK_HTML_ES = `
         mercados acreditados, lending calificado - sin migrar nada.</p>
       </div>
     </div>
+    <p class="note"><strong>Actualización, 7 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
+      cada emisión también publica una firma ML-DSA-65 (NIST FIPS 204) sobre el registro de la attestation, con una llave
+      del emisor registrada antes en <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 la verifica con
+      <code>checkPqAttestation(wallet)</code>. Después, ingenieros de Ava Labs publicaron una prueba de concepto de un
+      precompile ML-DSA para el EVM (<a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm #329</a>, todavía en borrador). Nuestra firma real
+      de Fuji verifica ahí sin cambios, en los dos diseños propuestos, y los vectores oficiales ML-DSA-65 de Wycheproof
+      corren contra él con 0 fallas. El autor del PR ofreció aceptar nuestro vector de Fuji en su suite de pruebas cuando
+      exista su arnés de pruebas. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
+      demo en testnet y protegen el registro de la attestation, no la wallet. Detalle completo:
+      <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
   <!-- 07 · KYA -->
@@ -1131,7 +1150,7 @@ export const DECK_HTML_ES = `
         <img class="avatar" src="/pitch-giovanny.jpg" alt="Giovanny Amador" width="56" height="56" />
         <div class="founder-info">
           <h3>Giovanny Amador - Engineering Lead</h3>
-          <p>Contratos, L1, SDK, infraestructura. Avalanche Team1 Collaborator (T1-040-127). Also a hackathon winner outside Avalanche - ETH Uruguay 2025, 1st place at ETH Mexico Monterrey (Creator Economies track), 3rd place Arbitrum Innovation track.
+          <p>Contratos, L1, SDK, infraestructura. Member de Avalanche Team1 LatAm (T1-040-127), Collaborator desde julio de 2026. También ganador de hackathons fuera de Avalanche - ETH Uruguay 2025, 1er lugar en ETH Mexico Monterrey (track Creator Economies), 3er lugar en el track Innovation de Arbitrum.
             <a href="https://github.com/Eras256">github.com/Eras256</a> · <a href="https://x.com/vaiossx">@vaiossx</a></p>
         </div>
       </div>
@@ -1139,7 +1158,7 @@ export const DECK_HTML_ES = `
         <img class="avatar" src="/pitch-monserrat.jpg" alt="Monserrat Mendoza" width="56" height="56" />
         <div class="founder-info">
           <h3>Monserrat Mendoza - Dev Lead</h3>
-          <p>Frontend UX/UI and Backend developer. Avalanche Team1 Collaborator (T1-040-314). Also a hackathon winner outside Avalanche - ETH Uruguay 2025.
+          <p>Desarrolladora Frontend UX/UI y Backend. Member de Avalanche Team1 LatAm (T1-040-314), Collaborator desde julio de 2026. También ganadora de hackathons fuera de Avalanche - ETH Uruguay 2025.
             <a href="https://github.com/M0nsxx">github.com/M0nsxx</a> · <a href="https://x.com/smithserrat">@smithserrat</a></p>
         </div>
       </div>
