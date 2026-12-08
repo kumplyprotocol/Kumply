@@ -25,7 +25,7 @@ Today the workarounds are all bad:
 - **Per-DApp KYC** - every protocol re-onboards the same user, fragmenting compliance data and creating duplicate AML risk for institutions.
 - **Wrapped permissioned chains** (e.g. Quorum, Hyperledger) - break composability with the wider DeFi ecosystem and lock institutions into walled gardens.
 
-There is also a legal cost that compounds. Under Mexico's LFPDPPP, every party that stores identity documents carries the liability for holding them - so each of the workarounds above doesn't merely add friction, it duplicates a standing exposure across every counterparty in the flow. An attestation layer inverts this: the *proof* goes on-chain and public, the *documents* stay with a single regulated processor.
+There is also a legal cost that compounds. Under Mexico's LFPDPPP, every party that stores identity documents carries the liability for holding them - so each of the workarounds above doesn't merely add friction, it duplicates a standing exposure across every counterparty in the flow. An attestation layer inverts this: the *proof* goes on-chain and public, the *documents* stay with a single independent processor.
 
 ### 1.1 Demand thesis - what we can and cannot evidence
 

@@ -793,18 +793,18 @@ function borrow(uint256 amount) external {
 
 <p>To be clear: KUMPLY has no relationship with NYSE, ICE or this platform, and nothing in this post suggests otherwise. An exchange-run venue controls participation in its own way, through its own onboarding and its own infrastructure.</p>
 
-<p>What the announcement does is take the question mainstream. Most protocols on Avalanche don't run an exchange, and they still need an answer to "who is on the other side of this wallet?" That's the gap KUMPLY covers on the C-Chain. A verified identity becomes a public on-chain attestation (address, tier, timestamp, expiry and verifier, no personal data), and any contract or backend can check it with one call.</p>
+<p>What the announcement does is take the question mainstream. Most protocols on Avalanche don't run an exchange, and they still need an answer to "who is on the other side of this wallet?" That's the gap KUMPLY covers on the C-Chain. A verified identity becomes a public on-chain attestation (address, tier, timestamp, expiry and verifier, no identity data), and any contract or backend can check it with one call.</p>
 
 <p>If you've never heard of KUMPLY, here's the short version, in three steps.</p>
 
 <p><strong>1. You verify once.</strong> A person goes through KYC, a company through KYB, or the accountable owner behind an AI agent through KYA.</p>
 
-<p><strong>2. A public credential lands on Avalanche.</strong> It records the wallet's tier, when it was issued, when it expires and who verified it. No name, no document and no personal data go on-chain.</p>
+<p><strong>2. A public credential lands on Avalanche.</strong> It records the wallet's tier, when it was issued, when it expires and who verified it. No name and no document go on-chain.</p>
 
 <p><strong>3. Any app checks it with one call.</strong> A lending pool, a tokenized fund or an agent marketplace reads that credential directly, without asking you for your documents again.</p>
 
 <figure class="blog-diagram">
-<svg viewBox="0 0 700 170" width="100%" role="img" aria-label="Diagram: how KUMPLY works in three steps. You verify once as a person, company or AI agent owner; a public credential with no personal data is written to the Avalanche C-Chain; any app checks it with one call, without asking for documents again">
+<svg viewBox="0 0 700 170" width="100%" role="img" aria-label="Diagram: how KUMPLY works in three steps. You verify once as a person, company or AI agent owner; a public credential with no identity data is written to the Avalanche C-Chain; any app checks it with one call, without asking for documents again">
 <rect x="8" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="26" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">STEP 1</text>
 <text x="26" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">You verify once</text>
@@ -812,7 +812,7 @@ function borrow(uint256 amount) external {
 <rect x="250" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
 <text x="268" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">STEP 2</text>
 <text x="268" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">Public credential</text>
-<text x="268" y="108" font-size="11" fill="var(--text-tertiary)">on Avalanche, no personal data</text>
+<text x="268" y="108" font-size="11" fill="var(--text-tertiary)">on Avalanche, no identity data</text>
 <rect x="492" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="510" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">STEP 3</text>
 <text x="510" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">Any app checks it</text>
@@ -829,14 +829,14 @@ function borrow(uint256 amount) external {
 <p>The categories are separate, not a ladder: Tiers 1 to 3 are for people (KYC), Tier 4 is for businesses (KYB) and Tier 5 is for AI agents with an accountable owner behind them (KYA).</p>
 
 <figure class="blog-diagram">
-<svg viewBox="0 0 700 270" width="100%" role="img" aria-label="Diagram: a wallet is checked against KUMPLY's AttestationStore on the Avalanche C-Chain, a public attestation with no personal data, and the answer splits into three separate categories: a person at Tier 1 to 3 via isPersonAtLeast, a business at Tier 4 via isBusiness, and an AI agent at Tier 5 via isAgent">
+<svg viewBox="0 0 700 270" width="100%" role="img" aria-label="Diagram: a wallet is checked against KUMPLY's AttestationStore on the Avalanche C-Chain, a public attestation with no identity data, and the answer splits into three separate categories: a person at Tier 1 to 3 via isPersonAtLeast, a business at Tier 4 via isBusiness, and an AI agent at Tier 5 via isAgent">
 <rect x="8" y="100" width="160" height="70" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="24" y="127" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">WALLET</text>
 <text x="24" y="152" font-family="'Fira Code', Consolas, monospace" font-size="13" fill="var(--text-primary)">0x????</text>
 <rect x="210" y="90" width="210" height="90" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
 <text x="228" y="117" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">C-CHAIN</text>
 <text x="228" y="142" font-size="14" font-weight="800" fill="var(--text-primary)">AttestationStore</text>
-<text x="228" y="162" font-size="11" fill="var(--text-tertiary)">public, no personal data</text>
+<text x="228" y="162" font-size="11" fill="var(--text-tertiary)">public, no identity data</text>
 <rect x="470" y="8" width="222" height="64" rx="10" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="488" y="32" font-size="13" font-weight="800" fill="var(--text-primary)">Person, Tier 1-3 (KYC)</text>
 <text x="488" y="52" font-family="'Fira Code', Consolas, monospace" font-size="11" fill="var(--accent)">isPersonAtLeast()</text>
@@ -947,18 +947,18 @@ const isAgent    = await client.isAgent(wallet);                        // Tier 
 
 <p>Para que quede claro: KUMPLY no tiene ninguna relación con NYSE, con ICE ni con esta plataforma, y nada en este post sugiere lo contrario. Una plataforma operada por una bolsa controla la participación a su manera, con su propio onboarding y su propia infraestructura.</p>
 
-<p>Lo que sí hace el anuncio es volver la pregunta tema de todos. La mayoría de los protocolos en Avalanche no opera una bolsa, y aun así necesita responder "¿quién está del otro lado de esta wallet?". Ese es el hueco que cubre KUMPLY en la C-Chain. Una identidad verificada se convierte en una attestation pública on-chain (dirección, tier, fecha, vencimiento y verificador, sin datos personales), y cualquier contrato o backend la puede consultar con una sola llamada.</p>
+<p>Lo que sí hace el anuncio es volver la pregunta tema de todos. La mayoría de los protocolos en Avalanche no opera una bolsa, y aun así necesita responder "¿quién está del otro lado de esta wallet?". Ese es el hueco que cubre KUMPLY en la C-Chain. Una identidad verificada se convierte en una attestation pública on-chain (dirección, tier, fecha, vencimiento y verificador, sin datos de identidad), y cualquier contrato o backend la puede consultar con una sola llamada.</p>
 
 <p>Si nunca habías oído de KUMPLY, esta es la versión corta, en tres pasos.</p>
 
 <p><strong>1. Te verificas una vez.</strong> Una persona pasa por KYC, una empresa por KYB, o el dueño responsable de un agente de IA por KYA.</p>
 
-<p><strong>2. Queda una credencial pública en Avalanche.</strong> Registra el tier de la wallet, cuándo se emitió, cuándo vence y quién la verificó. Ni tu nombre, ni tus documentos, ni ningún dato personal van a la cadena.</p>
+<p><strong>2. Queda una credencial pública en Avalanche.</strong> Registra el tier de la wallet, cuándo se emitió, cuándo vence y quién la verificó. Ni tu nombre ni tus documentos van a la cadena.</p>
 
 <p><strong>3. Cualquier app la consulta con una sola llamada.</strong> Un pool de préstamos, un fondo tokenizado o un marketplace de agentes lee esa credencial directo, sin volver a pedirte tus documentos.</p>
 
 <figure class="blog-diagram">
-<svg viewBox="0 0 700 170" width="100%" role="img" aria-label="Diagrama: como funciona KUMPLY en tres pasos. Te verificas una vez como persona, empresa o dueno de un agente de IA; se escribe una credencial publica sin datos personales en la C-Chain de Avalanche; cualquier app la consulta con una sola llamada, sin volver a pedir documentos">
+<svg viewBox="0 0 700 170" width="100%" role="img" aria-label="Diagrama: como funciona KUMPLY en tres pasos. Te verificas una vez como persona, empresa o dueno de un agente de IA; se escribe una credencial publica sin datos de identidad en la C-Chain de Avalanche; cualquier app la consulta con una sola llamada, sin volver a pedir documentos">
 <rect x="8" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="26" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">PASO 1</text>
 <text x="26" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">Te verificas una vez</text>
@@ -966,7 +966,7 @@ const isAgent    = await client.isAgent(wallet);                        // Tier 
 <rect x="250" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
 <text x="268" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">PASO 2</text>
 <text x="268" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">Credencial pública</text>
-<text x="268" y="108" font-size="11" fill="var(--text-tertiary)">en Avalanche, sin datos personales</text>
+<text x="268" y="108" font-size="11" fill="var(--text-tertiary)">en Avalanche, sin tus documentos</text>
 <rect x="492" y="30" width="200" height="110" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="510" y="58" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">PASO 3</text>
 <text x="510" y="86" font-size="15" font-weight="800" fill="var(--text-primary)">Cualquier app la consulta</text>
@@ -983,14 +983,14 @@ const isAgent    = await client.isAgent(wallet);                        // Tier 
 <p>Las categorías son separadas, no una escalera: los Tiers 1 a 3 son para personas (KYC), el Tier 4 para empresas (KYB) y el Tier 5 para agentes de IA con un dueño responsable detrás (KYA).</p>
 
 <figure class="blog-diagram">
-<svg viewBox="0 0 700 270" width="100%" role="img" aria-label="Diagrama: una wallet se consulta contra el AttestationStore de KUMPLY en la C-Chain de Avalanche, una attestation publica sin datos personales, y la respuesta se divide en tres categorias separadas: una persona en Tier 1 a 3 via isPersonAtLeast, una empresa en Tier 4 via isBusiness, y un agente de IA en Tier 5 via isAgent">
+<svg viewBox="0 0 700 270" width="100%" role="img" aria-label="Diagrama: una wallet se consulta contra el AttestationStore de KUMPLY en la C-Chain de Avalanche, una attestation publica sin datos de identidad, y la respuesta se divide en tres categorias separadas: una persona en Tier 1 a 3 via isPersonAtLeast, una empresa en Tier 4 via isBusiness, y un agente de IA en Tier 5 via isAgent">
 <rect x="8" y="100" width="160" height="70" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="24" y="127" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">WALLET</text>
 <text x="24" y="152" font-family="'Fira Code', Consolas, monospace" font-size="13" fill="var(--text-primary)">0x????</text>
 <rect x="210" y="90" width="210" height="90" rx="12" fill="var(--bg-card)" stroke="var(--accent)"/>
 <text x="228" y="117" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">C-CHAIN</text>
 <text x="228" y="142" font-size="14" font-weight="800" fill="var(--text-primary)">AttestationStore</text>
-<text x="228" y="162" font-size="11" fill="var(--text-tertiary)">pública, sin datos personales</text>
+<text x="228" y="162" font-size="11" fill="var(--text-tertiary)">pública, sin datos de identidad</text>
 <rect x="470" y="8" width="222" height="64" rx="10" fill="var(--bg-card)" stroke="var(--border)"/>
 <text x="488" y="32" font-size="13" font-weight="800" fill="var(--text-primary)">Persona, Tier 1-3 (KYC)</text>
 <text x="488" y="52" font-family="'Fira Code', Consolas, monospace" font-size="11" fill="var(--accent)">isPersonAtLeast()</text>
@@ -2238,7 +2238,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <h2>Verify once. No detours. One identity, the whole Avalanche ecosystem.</h2>
 
-<p>Your identity in DeFi shouldn't require handing your documents to every dApp you touch. It should be a mathematical proof, not an attachment. At KUMPLY, we decided the only way to scale this on Avalanche is through cryptographic proofs, not personal data.</p>
+<p>Your identity in DeFi shouldn't require handing your documents to every dApp you touch. It should be a mathematical proof, not an attachment. At KUMPLY, we decided the only way to scale this on Avalanche is through cryptographic proofs, not copies of personal documents.</p>
 
 <p>Our <code>AttestationStore</code> doesn't know your name. It only knows that a specific wallet holds a verification level (Tier) and an expiry date. Any contract on the network can check your status in under a second with one <code>verify(address)</code> call. The protocol never handles the underlying documents, and DeFi's global composability stays intact.</p>
 
@@ -2275,7 +2275,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <h2>Verifica una vez. Sin rodeos. Acceso a una identidad total al ecosistema de Avalanche.</h2>
 
-<p>Tu identidad en DeFi no debería requerir que entregues tus documentos a cada dApp que utilizas. Debería ser una prueba matemática, no un archivo adjunto. En KUMPLY decidimos que la única forma de escalar esto en Avalanche es mediante pruebas criptográficas, no datos personales.</p>
+<p>Tu identidad en DeFi no debería requerir que entregues tus documentos a cada dApp que utilizas. Debería ser una prueba matemática, no un archivo adjunto. En KUMPLY decidimos que la única forma de escalar esto en Avalanche es mediante pruebas criptográficas, no copias de documentos personales.</p>
 
 <p>Nuestro <code>AttestationStore</code> no sabe tu nombre. Solo sabe que una wallet específica tiene un nivel de verificación (Tier) y una fecha de expiración. Cualquier contrato en la red puede consultar tu estado en menos de un segundo con una llamada <code>verify(address)</code>. El protocolo nunca maneja los documentos de fondo, y la componibilidad global de DeFi se mantiene intacta.</p>
 
@@ -2437,7 +2437,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <p>This isn't a slide deck about compliance theory. You'll deploy your own attestation contract live, in Remix, no local setup: <code>WorkshopKYA.sol</code>, a stripped-down practice version built for the session (open <code>issueTier()</code>, no roles or expiry logic) that mirrors the same attest -&gt; tier -&gt; verify() pattern KUMPLY actually runs in production, without the production complexity - fast enough to deploy live in one sitting. It's a teaching tool, not KUMPLY's real code, and it says so in the contract itself.</p>
 
-<p>Then every attendee leaves with an on-chain Tier 5 attestation issued live by KUMPLY to your own wallet (Fuji testnet, demo flow without identity verification), address-only, no personal data ever requested - the same batch-issuance path we already tested end-to-end ahead of the session. And KUMPLY's actual production contracts are real and live too, not a claim you have to take on faith: <code>AttestationStore</code> and <code>ComplianceGate</code> are deployed and verified on both Fuji and Mainnet C-Chain today - see the addresses below and check them yourself.</p>
+<p>Then every attendee leaves with an on-chain Tier 5 attestation issued live by KUMPLY to your own wallet (Fuji testnet, demo flow without identity verification), address-only, no name or documents ever requested - the same batch-issuance path we already tested end-to-end ahead of the session. And KUMPLY's actual production contracts are real and live too, not a claim you have to take on faith: <code>AttestationStore</code> and <code>ComplianceGate</code> are deployed and verified on both Fuji and Mainnet C-Chain today - see the addresses below and check them yourself.</p>
 
 <figure class="blog-diagram">
 <svg viewBox="0 0 700 200" width="100%" role="img" aria-label="Diagram: three steps of the workshop - register on Luma, deploy your own WorkshopKYA.sol practice contract live in Remix with Team1 LatAm, and leave with a demo Tier 5 KYA attestation issued live by KUMPLY to your own wallet on Fuji testnet">
@@ -2455,7 +2455,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 <text x="510" y="72" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">STEP 3</text>
 <text x="510" y="98" font-size="15" font-weight="800" fill="var(--text-primary)">Leave with a demo Tier 5</text>
 <text x="510" y="120" font-size="11" fill="var(--text-tertiary)">issued by KUMPLY to your wallet</text>
-<text x="510" y="138" font-size="11" fill="var(--text-tertiary)">address only, no personal data</text>
+<text x="510" y="138" font-size="11" fill="var(--text-tertiary)">address only, no identity data</text>
 <path d="M212 100 L246 100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#kyaw-arrow1-en)"/>
 <path d="M454 100 L488 100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#kyaw-arrow2-en)"/>
 <defs>
@@ -2532,7 +2532,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <p>Esto no es un deck de slides sobre teoría de compliance. Vas a desplegar tu propio contrato de atestación en vivo, en Remix, sin setup local: <code>WorkshopKYA.sol</code>, una versión de práctica simplificada construida para la sesión (<code>issueTier()</code> abierto, sin roles ni lógica de expiración) que replica el mismo patrón attest -&gt; tier -&gt; verify() que KUMPLY corre de verdad en producción, sin la complejidad de producción - suficientemente rápido para desplegarse en vivo en una sola sesión. Es una herramienta educativa, no el código real de KUMPLY, y lo dice el propio contrato.</p>
 
-<p>Después, cada asistente se lleva una atestación Tier 5 on-chain emitida en vivo por KUMPLY a tu propia wallet (testnet Fuji, flujo de demo sin verificación de identidad), solo con la dirección, sin pedir jamás datos personales - el mismo camino de emisión por lote que ya probamos de punta a punta antes de la sesión. Y los contratos reales de producción de KUMPLY también son reales y están en vivo, no es una afirmación que tengas que creer sin más: <code>AttestationStore</code> y <code>ComplianceGate</code> están desplegados y verificados tanto en Fuji como en Mainnet C-Chain hoy - mira las direcciones abajo y revísalas tú mismo.</p>
+<p>Después, cada asistente se lleva una atestación Tier 5 on-chain emitida en vivo por KUMPLY a tu propia wallet (testnet Fuji, flujo de demo sin verificación de identidad), solo con la dirección, sin pedir jamás nombre ni documentos - el mismo camino de emisión por lote que ya probamos de punta a punta antes de la sesión. Y los contratos reales de producción de KUMPLY también son reales y están en vivo, no es una afirmación que tengas que creer sin más: <code>AttestationStore</code> y <code>ComplianceGate</code> están desplegados y verificados tanto en Fuji como en Mainnet C-Chain hoy - mira las direcciones abajo y revísalas tú mismo.</p>
 
 <figure class="blog-diagram">
 <svg viewBox="0 0 700 200" width="100%" role="img" aria-label="Diagrama: tres pasos del workshop - regístrate en Luma, despliega tu propio contrato de práctica WorkshopKYA.sol en vivo en Remix con Team1 LatAm, y llévate una atestación Tier 5 KYA de demo emitida en vivo por KUMPLY a tu propia wallet en testnet Fuji">
@@ -2550,7 +2550,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 <text x="510" y="72" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="var(--accent)">PASO 3</text>
 <text x="510" y="98" font-size="15" font-weight="800" fill="var(--text-primary)">Llévate un Tier 5 demo</text>
 <text x="510" y="120" font-size="11" fill="var(--text-tertiary)">emitido por KUMPLY a tu wallet</text>
-<text x="510" y="138" font-size="11" fill="var(--text-tertiary)">solo dirección, sin datos personales</text>
+<text x="510" y="138" font-size="11" fill="var(--text-tertiary)">solo dirección, sin documentos</text>
 <path d="M212 100 L246 100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#kyaw-arrow1-es)"/>
 <path d="M454 100 L488 100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#kyaw-arrow2-es)"/>
 <defs>

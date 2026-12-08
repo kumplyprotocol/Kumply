@@ -13,7 +13,7 @@ const content = {
   en: {
     title: "Build",
     subtitle: "Software ideas builders can put on top of KUMPLY.",
-    note: "The app never holds user funds or keys, and never receives personal data. It only reads whether an address is verified.",
+    note: "The app never holds user funds or keys, and never receives documents or identity data. It only reads whether an address is verified.",
     ideas: [
       {
         category: "KYC",
@@ -71,7 +71,7 @@ const content = {
   es: {
     title: "Build",
     subtitle: "Ideas de software que un builder puede construir sobre KUMPLY.",
-    note: "La app nunca guarda fondos ni llaves de los usuarios y nunca recibe datos personales, solo lee si una dirección está verificada.",
+    note: "La app nunca guarda fondos ni llaves de los usuarios y nunca recibe documentos ni datos de identidad, solo lee si una dirección está verificada.",
     ideas: [
       {
         category: "KYC",
