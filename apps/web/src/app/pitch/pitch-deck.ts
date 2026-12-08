@@ -256,7 +256,7 @@ export const DECK_HTML = `
       A regulated entity cannot transact with an EVM address it cannot resolve. And under Mexican data-protection
       law (LFPDPPP), every party that stores the identity documents behind that resolution carries the liability for
       holding them. So the workarounds below don't just add friction - each one duplicates a legal exposure that
-      nobody wants. What's missing is a <strong>compliant counterparty-resolution layer</strong>: a way to prove who
+      nobody wants. What's missing is a <strong>shared counterparty-resolution layer</strong>: a way to prove who
       is on the other side without every participant holding the underlying documents.
       Team1's own analysis of institutional RWA adoption reaches a similar conclusion: rules "must travel with the
       token and be automatically enforced at the protocol or smart contract level" - exactly what ComplianceGate
@@ -820,8 +820,7 @@ export const DECK_HTML_ES = `
       Una entidad regulada no puede transaccionar con una dirección EVM que no puede resolver. Y bajo la ley mexicana
       de protección de datos (LFPDPPP), cada parte que almacena los documentos de identidad detrás de esa resolución
       carga con la responsabilidad de conservarlos. Así que los parches de abajo no solo agregan fricción - cada uno
-      duplica una exposición legal que nadie quiere. Lo que falta es una <strong>capa de resolución de contraparte
-      conforme a la ley</strong>: una forma de probar quién está del otro lado sin que cada participante conserve
+      duplica una exposición legal que nadie quiere. Lo que falta es una <strong>capa compartida de resolución de contraparte</strong>: una forma de probar quién está del otro lado sin que cada participante conserve
       los documentos subyacentes. El propio análisis de Team1 sobre adopción institucional de RWA llega a una
       conclusión similar: las reglas "deben viajar con el token y aplicarse automáticamente a nivel de protocolo
       o smart contract" - exactamente lo que hace ComplianceGate hoy.
