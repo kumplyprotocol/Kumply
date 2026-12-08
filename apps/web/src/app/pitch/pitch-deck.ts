@@ -239,6 +239,9 @@ export const DECK_HTML = `
       <a href="https://kumply.xyz">kumply.xyz</a>
       <a href="https://github.com/kumplyprotocol/Kumply">github.com/kumplyprotocol/Kumply</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">npm: @kumply/sdk</a>
+      <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
+      <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
+      <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
     </div>
   </section>
 
@@ -314,7 +317,7 @@ export const DECK_HTML = `
     </div>
     <h2>Don't trust the deck. Click it.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">164</div><div class="kpi-label">automated tests, CI on every push</div></div>
+      <div class="cell"><div class="kpi">395</div><div class="kpi-label">automated tests, CI on every push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">on-chain credential lookup</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">KYC approval → credential on-chain</div></div>
     </div>
@@ -331,6 +334,10 @@ export const DECK_HTML = `
           <a class="addr" href="https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF">0xcFDd…64cF</a></p>
         <p class="proof"><span class="label">ValidatorSetManager (Fuji)</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64">0x9351…E6f64</a></p>
+        <p class="proof"><span class="label">IdentityLinkRegistry (Fuji)</span>
+          <a class="addr" href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc">0x5853…9DAc</a></p>
+        <p class="proof"><span class="label">PqKeyRegistry (Fuji)</span>
+          <a class="addr" href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87">0x2Ba6…1c87</a></p>
         <p style="margin-top: 0.6rem; font-size: 0.85em;">Read-path smoke tests run live against both deployments on every release: <strong>8/8 on mainnet, 10/10 on Fuji</strong> (incl. gate rejection/admission paths).</p>
       </div>
       <div class="cell">
@@ -346,7 +353,7 @@ export const DECK_HTML = `
       </div>
       <div class="cell">
         <h3>Published SDK</h3>
-        <p><code>@kumply/sdk</code> v1.x on npm - viem-based client, ABIs, network configs for Fuji, mainnet, and the KUMPLY L1. Also on npm: <code>@kumply/cli</code> and <code>@kumply/mcp</code>, an MCP server so AI agents can check attestations themselves.</p>
+        <p><code>@kumply/sdk</code> v1.7 on npm - viem-based client, ABIs, network configs for Fuji, mainnet, and the KUMPLY L1. On Fuji it also links several wallets, smart accounts included, to one verified identity. Also on npm: <code>@kumply/cli</code> and <code>@kumply/mcp</code>, an MCP server (listed in the official MCP Registry) so AI agents can check attestations themselves.</p>
       </div>
       <div class="cell">
         <h3>Interactive demo</h3>
@@ -372,7 +379,7 @@ export const DECK_HTML = `
       <div class="flow-step">
         <span class="step-label">1 · Verify</span>
         <h3>User connects wallet</h3>
-        <p>Picks a tier, completes identity verification (Sumsub WebSDK). KUMPLY never stores personal data.</p>
+        <p>Picks a tier, completes identity verification (Sumsub WebSDK). Identity documents stay with Sumsub; KUMPLY does not keep them.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">2 · Attest</span>
@@ -461,7 +468,7 @@ export const DECK_HTML = `
       </div>
       <div class="cell">
         <h3>People, businesses and agents in one system</h3>
-        <p>KYC, KYB and KYA live in the same attestation system, so an agent's Tier 5 credential is designed to point back to its owner's Tier 4 KYB instead of a pseudonymous identity.</p>
+        <p>KYC, KYB and KYA live in the same attestation system, so an agent's Tier 5 credential is designed to point back to its owner's Tier 4 KYB instead of a pseudonymous identity. For agents registered under ERC-8004, whose registries are already deployed on Avalanche, <code>checkErc8004Agent()</code> in the SDK reads both and tells whether a verified person or business owns the agent.</p>
       </div>
       <div class="cell">
         <h3>Roadmapped depth</h3>
@@ -749,6 +756,9 @@ export const DECK_HTML = `
       <a href="https://kumply.xyz/verify">Verification flow</a>
       <a href="https://github.com/kumplyprotocol/Kumply">GitHub</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">@kumply/sdk</a>
+      <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
+      <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
+      <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
       <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
     </div>
     <p class="legal">
@@ -793,6 +803,9 @@ export const DECK_HTML_ES = `
       <a href="https://kumply.xyz">kumply.xyz</a>
       <a href="https://github.com/kumplyprotocol/Kumply">github.com/kumplyprotocol/Kumply</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">npm: @kumply/sdk</a>
+      <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
+      <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
+      <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
     </div>
   </section>
 
@@ -868,7 +881,7 @@ export const DECK_HTML_ES = `
     </div>
     <h2>No confíes en el deck. Compruébalo tú mismo.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">164</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
+      <div class="cell"><div class="kpi">395</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">consulta de credencial on-chain</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">aprobación KYC → credencial on-chain</div></div>
     </div>
@@ -885,6 +898,10 @@ export const DECK_HTML_ES = `
           <a class="addr" href="https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF">0xcFDd…64cF</a></p>
         <p class="proof"><span class="label">ValidatorSetManager (Fuji)</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64">0x9351…E6f64</a></p>
+        <p class="proof"><span class="label">IdentityLinkRegistry (Fuji)</span>
+          <a class="addr" href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc">0x5853…9DAc</a></p>
+        <p class="proof"><span class="label">PqKeyRegistry (Fuji)</span>
+          <a class="addr" href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87">0x2Ba6…1c87</a></p>
         <p style="margin-top: 0.6rem; font-size: 0.85em;">Se corren smoke tests de lectura en vivo contra ambos despliegues en cada release: <strong>8/8 en mainnet, 10/10 en Fuji</strong> (incl. rutas de rechazo/admisión del gate).</p>
       </div>
       <div class="cell">
@@ -900,7 +917,7 @@ export const DECK_HTML_ES = `
       </div>
       <div class="cell">
         <h3>SDK publicado</h3>
-        <p><code>@kumply/sdk</code> v1.x en npm - cliente basado en viem, ABIs, configuración de red para Fuji, mainnet y la L1 de KUMPLY. También en npm: <code>@kumply/cli</code> y <code>@kumply/mcp</code>, un servidor MCP para que los agentes de IA consulten attestations por su cuenta.</p>
+        <p><code>@kumply/sdk</code> v1.7 en npm - cliente basado en viem, ABIs, configuración de red para Fuji, mainnet y la L1 de KUMPLY. En Fuji también liga varias wallets, smart accounts incluidas, a una sola identidad verificada. También en npm: <code>@kumply/cli</code> y <code>@kumply/mcp</code>, un servidor MCP (listado en el MCP Registry oficial) para que los agentes de IA consulten attestations por su cuenta.</p>
       </div>
       <div class="cell">
         <h3>Demo interactivo</h3>
@@ -926,7 +943,7 @@ export const DECK_HTML_ES = `
       <div class="flow-step">
         <span class="step-label">1 · Verificar</span>
         <h3>El usuario conecta su wallet</h3>
-        <p>Elige un tier, completa la verificación de identidad (Sumsub WebSDK). KUMPLY nunca almacena datos personales.</p>
+        <p>Elige un tier, completa la verificación de identidad (Sumsub WebSDK). Los documentos de identidad se quedan en Sumsub; KUMPLY no los guarda.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">2 · Atestar</span>
@@ -1016,7 +1033,7 @@ export const DECK_HTML_ES = `
       </div>
       <div class="cell">
         <h3>Personas, empresas y agentes en un solo sistema</h3>
-        <p>KYC, KYB y KYA viven en el mismo sistema de attestations, así que la credencial Tier 5 de un agente está diseñada para apuntar al KYB Tier 4 de su dueño, no a una identidad pseudónima.</p>
+        <p>KYC, KYB y KYA viven en el mismo sistema de attestations, así que la credencial Tier 5 de un agente está diseñada para apuntar al KYB Tier 4 de su dueño, no a una identidad pseudónima. Para agentes registrados con ERC-8004, cuyos registros ya están desplegados en Avalanche, <code>checkErc8004Agent()</code> en el SDK lee ambos y dice si una persona o empresa verificada es dueña del agente.</p>
       </div>
       <div class="cell">
         <h3>Profundidad planeada</h3>
@@ -1309,6 +1326,9 @@ export const DECK_HTML_ES = `
       <a href="https://kumply.xyz/verify">Flujo de verificación</a>
       <a href="https://github.com/kumplyprotocol/Kumply">GitHub</a>
       <a href="https://www.npmjs.com/package/@kumply/sdk">@kumply/sdk</a>
+      <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
+      <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
+      <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
       <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
     </div>
     <p class="legal">
