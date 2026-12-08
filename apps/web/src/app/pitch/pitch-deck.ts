@@ -747,7 +747,7 @@ export const DECK_HTML = `
       </div>
       <div class="cell">
         <h3>Monserrat Mendoza - Dev Lead</h3>
-        <p>Discord <code>smithserrat</code> · Telegram <a href="https://t.me/M0nsxx">@M0nsxx</a> · X <a href="https://x.com/smithserrat">@smithserrat</a></p>
+        <p>Discord <code>gazzystrycker</code> · Telegram <a href="https://t.me/M0nsxx">@M0nsxx</a> · X <a href="https://x.com/smithserrat">@smithserrat</a></p>
       </div>
     </div>
     <div class="footer-links">
@@ -1320,7 +1320,7 @@ export const DECK_HTML_ES = `
       </div>
       <div class="cell">
         <h3>Monserrat Mendoza - Dev Lead</h3>
-        <p>Discord <code>smithserrat</code> · Telegram <a href="https://t.me/M0nsxx">@M0nsxx</a> · X <a href="https://x.com/smithserrat">@smithserrat</a></p>
+        <p>Discord <code>gazzystrycker</code> · Telegram <a href="https://t.me/M0nsxx">@M0nsxx</a> · X <a href="https://x.com/smithserrat">@smithserrat</a></p>
       </div>
     </div>
     <div class="footer-links">
