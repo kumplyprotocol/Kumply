@@ -46,7 +46,7 @@ DApps must enforce KYC/AML laws, but forcing users to verify their identity on e
 
 KUMPLY is a "Verify Once, Use Everywhere" protocol.
 1. Users/Businesses/Agents complete identity verification via our certified KYC provider (Sumsub).
-2. We issue an **on-chain attestation credential** to their wallet. The credential holds only `(address, tier, issue time, expiry, verifier)` and is public; revoking it deletes the record. **No personal data is ever written on-chain**. Documents stay with Sumsub; KUMPLY never stores them.
+2. We issue an **on-chain attestation credential** to their wallet. The credential holds only `(address, tier, issue time, expiry, verifier)` and is public; revoking it removes the record from contract storage, though the issuance event stays in the chain's history. **No name or document is ever written on-chain**. Documents stay with Sumsub; KUMPLY never stores them.
 3. Avalanche Smart Contracts can check a user's compliance Tier (`1-5`) natively via our `AttestationStore` or `ComplianceGate` without touching personal data.
 
 ### Verification Tiers
@@ -262,7 +262,7 @@ KUMPLY rigorously adheres to the May 2026 Ava Labs Trademark Usage Policy and AV
 
 - ✅ Uses **AVALANCHE®** and **AVAX®** as adjectives (never as nouns or verbs)
 - ✅ Uses the official **"AVALANCHE® L1"** nomenclature (not "Subnets")
-- ✅ Stores **no personal data on-chain** — attestations are tier records, documents stay with Sumsub
+- ✅ Stores **no identity data on-chain**: attestations are tier records, documents stay with Sumsub
 - 🔜 **eERC** (Encrypted ERC) integration hook in place for Phase 2 — not yet active
 - ✅ Categorizes autonomous actors as **"AI Agents"** with KYA verification
 - ✅ Follows **responsible disclosure** practices for security vulnerabilities
