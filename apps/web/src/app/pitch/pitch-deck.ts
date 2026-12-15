@@ -447,7 +447,7 @@ export const DECK_HTML = `
       for the EVM (<a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm #329</a>, still a draft). Our live Fuji signature verifies there
       unchanged, in both proposed designs, and Wycheproof's official ML-DSA-65 vectors run against it with 0 failures.
       On December 14 the PR author merged our Fuji signature into the precompile's test suite as a cross-implementation
-      vector (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); its comment reads "A KUMPLY attestation signature published on Avalanche Fuji". It sits on his
+      vector (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); its comment reads "A KUMPLY attestation signature published on Avalanche Fuji", and he <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">wrote</a>: "I'm really glad to see that it works with an independent code base." It sits on his
       work branch and reaches libevm's main branch only if the precompile does. The precompile
       is experimental and not enabled on any network; our signatures are a testnet demo and protect the attestation
       record, not the wallet. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
@@ -1018,7 +1018,7 @@ export const DECK_HTML_ES = `
       de Fuji verifica ahí sin cambios, en los dos diseños propuestos, y los vectores oficiales ML-DSA-65 de Wycheproof
       corren contra él con 0 fallas. El 14 de diciembre el autor del PR mergeó nuestra firma de Fuji a la suite de pruebas del
       precompile como vector de otra implementación (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); su comentario dice "A KUMPLY attestation signature
-      published on Avalanche Fuji". Está en su rama de trabajo y llega a la rama principal de libevm solo si el
+      published on Avalanche Fuji", y él <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">escribió</a>: "I'm really glad to see that it works with an independent code base" (le da mucho gusto ver que funciona con una base de código independiente). Está en su rama de trabajo y llega a la rama principal de libevm solo si el
       precompile llega. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
       demo en testnet y protegen el registro de la attestation, no la wallet. Detalle completo:
       <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
