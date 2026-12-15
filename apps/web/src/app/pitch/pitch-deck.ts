@@ -440,13 +440,15 @@ export const DECK_HTML = `
         accredited markets, qualified lending - without migrating anything.</p>
       </div>
     </div>
-    <p class="note"><strong>Update, December 7, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
+    <p class="note"><strong>Update, December 7 and 14, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
       also publishes an ML-DSA-65 (NIST FIPS 204) signature over the attestation record, under an issuer key registered
       first in <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 checks it with
       <code>checkPqAttestation(wallet)</code>. Ava Labs engineers have since published a proof-of-concept ML-DSA precompile
       for the EVM (<a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm #329</a>, still a draft). Our live Fuji signature verifies there
       unchanged, in both proposed designs, and Wycheproof's official ML-DSA-65 vectors run against it with 0 failures.
-      The PR author offered to accept our Fuji vector into their test suite once its test harness lands. The precompile
+      On December 14 the PR author merged our Fuji signature into the precompile's test suite as a cross-implementation
+      vector (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); its comment reads "A KUMPLY attestation signature published on Avalanche Fuji". It sits on his
+      work branch and reaches libevm's main branch only if the precompile does. The precompile
       is experimental and not enabled on any network; our signatures are a testnet demo and protect the attestation
       record, not the wallet. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
@@ -1008,14 +1010,16 @@ export const DECK_HTML_ES = `
         mercados acreditados, lending calificado - sin migrar nada.</p>
       </div>
     </div>
-    <p class="note"><strong>Actualización, 7 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
+    <p class="note"><strong>Actualización, 7 y 14 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
       cada emisión también publica una firma ML-DSA-65 (NIST FIPS 204) sobre el registro de la attestation, con una llave
       del emisor registrada antes en <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 la verifica con
       <code>checkPqAttestation(wallet)</code>. Después, ingenieros de Ava Labs publicaron una prueba de concepto de un
       precompile ML-DSA para el EVM (<a href="https://github.com/ava-labs/libevm/pull/329" target="_blank" rel="noopener noreferrer">ava-labs/libevm #329</a>, todavía en borrador). Nuestra firma real
       de Fuji verifica ahí sin cambios, en los dos diseños propuestos, y los vectores oficiales ML-DSA-65 de Wycheproof
-      corren contra él con 0 fallas. El autor del PR ofreció aceptar nuestro vector de Fuji en su suite de pruebas cuando
-      exista su arnés de pruebas. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
+      corren contra él con 0 fallas. El 14 de diciembre el autor del PR mergeó nuestra firma de Fuji a la suite de pruebas del
+      precompile como vector de otra implementación (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); su comentario dice "A KUMPLY attestation signature
+      published on Avalanche Fuji". Está en su rama de trabajo y llega a la rama principal de libevm solo si el
+      precompile llega. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
       demo en testnet y protegen el registro de la attestation, no la wallet. Detalle completo:
       <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
