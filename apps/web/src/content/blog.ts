@@ -46,8 +46,8 @@ export const BLOG_POSTS: BlogPost[] = [
       es: "Pasamos las firmas post-cuánticas de KUMPLY por el precompile ML-DSA que propone Ava Labs",
     },
     excerpt: {
-      en: "On December 7 Ava Labs published a proof of concept for native ML-DSA verification in the EVM. KUMPLY already co-signs its Fuji attestations with ML-DSA-65, so we ran a real signature through both proposed designs. It verified with no changes, and the author said he will accept our test data. Fuji only, demo attestation, nothing on-chain yet.",
-      es: "El 7 de diciembre Ava Labs publicó una prueba de concepto de verificación nativa de ML-DSA en el EVM. KUMPLY ya firma sus atestaciones en Fuji con ML-DSA-65, así que pasamos una firma real por los dos diseños propuestos. Verificó sin cambios, y el autor dijo que aceptará nuestros datos de prueba. Solo Fuji, atestación de demo, todavía nada on-chain.",
+      en: "On December 7 Ava Labs published a proof of concept for native ML-DSA verification in the EVM. KUMPLY already co-signs its Fuji attestations with ML-DSA-65, so we ran a real signature through both proposed designs. It verified with no changes, and on December 14 the author merged our signature into the precompile's test suite. Fuji only, demo attestation, nothing on-chain yet.",
+      es: "El 7 de diciembre Ava Labs publicó una prueba de concepto de verificación nativa de ML-DSA en el EVM. KUMPLY ya firma sus atestaciones en Fuji con ML-DSA-65, así que pasamos una firma real por los dos diseños propuestos. Verificó sin cambios, y el 14 de diciembre el autor mergeó nuestra firma a la suite de pruebas del precompile. Solo Fuji, atestación de demo, todavía nada on-chain.",
     },
     bodyHtml: {
       en: `
@@ -116,6 +116,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2>What the author answered</h2>
 
 <p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering at Ava Labs and the author of the pull request, replied the same day that the cross-implementation data point "absolutely is" useful. He also wrote that the alternative design "will definitely replace this PR's and will probably be the production candidate", that he will add a test harness for arbitrary test vectors, and that he "will gladly accept a PR adding your data". We will open that pull request once the harness exists.</p>
+
+<p><strong>Update, December 14, 2026.</strong> The harness landed and we sent the pull request: <a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a> adds two signatures made with <code>@noble/post-quantum</code>, our TypeScript library, to the test vectors of the alternative design. One of them is the real Fuji signature from this post. Arran <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">wrote</a>: "I'm really glad to see that it works with an independent code base." He asked us to inline them in the test file; we did, and he approved and merged it the same day. The merged file labels it "A KUMPLY attestation signature published on Avalanche Fuji". It is on his work branch, <code>arr4n/mldsa-precompile-pk-coupled-erc1271</code>, not on libevm's main branch: it gets there only if the precompile does.</p>
 
 <p>On X, <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">@avax reposted our post</a> about the test on December 7, 2026.</p>
 
@@ -213,6 +215,8 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2>Lo que contestó el autor</h2>
 
 <p><a href="https://github.com/ARR4N" target="_blank" rel="noopener noreferrer">Arran Schlosberg</a>, Head of Engineering de Ava Labs y autor del pull request, contestó el mismo día que el dato de otra implementación "absolutely is" útil (sí lo es, por completo). También escribió que el diseño alternativo va a reemplazar al de ese pull request y probablemente será el candidato para producción, que va a agregar un arnés para vectores de prueba arbitrarios y que "will gladly accept a PR adding your data" (aceptará con gusto un PR que agregue nuestros datos). Vamos a abrir ese pull request en cuanto exista el arnés.</p>
+
+<p><strong>Actualización, 14 de diciembre de 2026.</strong> El arnés llegó y mandamos el pull request: <a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a> agrega dos firmas hechas con <code>@noble/post-quantum</code>, nuestra librería en TypeScript, a los vectores de prueba del diseño alternativo. Una es la firma real de Fuji de este post. Arran <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">escribió</a>: "I'm really glad to see that it works with an independent code base" (le da mucho gusto ver que funciona con una base de código independiente). Nos pidió ponerlas directo en el archivo de pruebas; lo hicimos, y la aprobó y mergeó ese mismo día. El archivo mergeado la describe como "A KUMPLY attestation signature published on Avalanche Fuji". Está en su rama de trabajo, <code>arr4n/mldsa-precompile-pk-coupled-erc1271</code>, no en la rama principal de libevm: llega ahí solo si el precompile llega.</p>
 
 <p>En X, <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">@avax reposteó nuestro post</a> sobre la prueba el 7 de diciembre de 2026.</p>
 
