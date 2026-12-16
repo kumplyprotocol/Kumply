@@ -65,7 +65,7 @@ KUMPLY is built entirely around the Avalanche technical stack.
 - **Software-Only Protocol** *(shipped)*: We never store user documents. Data is processed by Sumsub, while KUMPLY exclusively handles the cryptographic on-chain proofs. No custody, no financial intermediation.
 - **PII-free attestations** *(shipped)*: `AttestationStore` records only tier, issue time, expiry and verifier against an address; revoking deletes the record. Reads are public and free.
 - **Avalanche L1 Interoperability via ICM** *(designed, not yet shipped)*: The architecture targets Interchain Messaging so a credential issued on C-Chain can be read from any Avalanche L1 without a bridge. `AttestationStoreL1.sol` (the ICM-mirrored reader) is planned for Q4 2026+ in the [litepaper roadmap](LITEPAPER.md) (moved from Q3 2026) — today, cross-chain reads are not yet live.
-- **Encrypted ERC (eERC)** *(Phase 2, not yet shipped)*: `AttestationStore` exposes an admin-only `setEercToken()` hook so encrypted credentials can be added once AvaCloud's EncryptedERC integration lands. In Phase 1 this is set to `address(0)` — attestations today are plaintext tier records, not encrypted tokens.
+- **Encrypted ERC (eERC)** *(Phase 2, on hold, not shipped)*: `AttestationStore` has an admin-only `setEercToken()` hook for a future link to AvaCloud's EncryptedERC. It is set to `address(0)`: attestations today are public tier records, not encrypted tokens. We put this phase on hold on 16 December 2026, because EncryptedERC proofs use the BN254 curve and the Ethereum Foundation [advises treating BN254 as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). No KUMPLY contract verifies BN254 proofs. We will review this phase again if EncryptedERC moves to another curve.
 
 > We list roadmap items explicitly as roadmap. If it says *shipped*, you can verify it on Snowtrace or in the test suite right now.
 
@@ -267,7 +267,7 @@ KUMPLY rigorously adheres to the May 2026 Ava Labs Trademark Usage Policy and AV
 - ✅ Uses **AVALANCHE®** and **AVAX®** as adjectives (never as nouns or verbs)
 - ✅ Uses the official **"AVALANCHE® L1"** nomenclature (not "Subnets")
 - ✅ Stores **no identity data on-chain**: attestations are tier records, documents stay with Sumsub
-- 🔜 **eERC** (Encrypted ERC) integration hook in place for Phase 2 — not yet active
+- ⏸️ **eERC** (Encrypted ERC) is on hold and not active. See the note in the feature list above
 - ✅ Categorizes autonomous actors as **"AI Agents"** with KYA verification
 - ✅ Follows **responsible disclosure** practices for security vulnerabilities
 - ✅ Operates as **Software-Only** infrastructure — non-custodial, no financial intermediation

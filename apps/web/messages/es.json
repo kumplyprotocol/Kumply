@@ -500,7 +500,7 @@
       "f1Title": "Auditoría de contratos (planeada)",
       "f1Desc": "Planeado: revisión formal de terceros de toda la lógica en la cadena. Hoy: revisión de código del equipo, tests en CI, un reporte interno en docs/audits, y el ValidatorSetManager revisado contra el código de referencia de Ava Labs. No es una auditoría formal.",
       "f2Title": "Revisión de cifrado",
-      "f2Desc": "Planeado (Fase 2): revisión de la capa de cifrado cuando exista el soporte de eERC (Encrypted ERC). Hoy no existen circuitos de conocimiento cero.",
+      "f2Desc": "En pausa (Fase 2): eERC (Encrypted ERC) depende de la curva BN254, que la Ethereum Foundation recomienda tratar como insegura. La capa de cifrado no está construida y hoy ningún contrato de KUMPLY usa pruebas de conocimiento cero.",
       "f3Title": "Reporte de vulnerabilidades",
       "f3Desc": "Planeado después de la auditoría: un programa público de recompensas. Mientras tanto, repórtalas en privado en la pestaña Security de GitHub o a hello@kumply.xyz."
     }

@@ -500,7 +500,7 @@
       "f1Title": "Smart contract audit (planned)",
       "f1Desc": "Planned: formal third-party review of all on-chain logic. Today: team code review, tests in CI, an internal report in docs/audits, and the ValidatorSetManager reviewed against Ava Labs' reference code. Not a formal audit.",
       "f2Title": "Encryption review",
-      "f2Desc": "Planned (Phase 2): review of the encryption layer once eERC (Encrypted ERC) support is built. No zero-knowledge circuits exist today.",
+      "f2Desc": "On hold (Phase 2): eERC (Encrypted ERC) relies on the BN254 curve, which the Ethereum Foundation advises treating as insecure. The encryption layer is not built, and no KUMPLY contract uses zero-knowledge proofs today.",
       "f3Title": "Reporting vulnerabilities",
       "f3Desc": "Planned after the audit: a public bug bounty. Until then, report vulnerabilities privately through GitHub's Security tab or to hello@kumply.xyz."
     }
