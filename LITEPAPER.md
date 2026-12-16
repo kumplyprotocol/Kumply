@@ -112,7 +112,7 @@ That combination is the design goal: an L1 whose **security** is gated by on-cha
    └─────────────────────────────────────────────────────┘
 ```
 
-**Post-quantum signatures (Fuji only, December 2026).** After an attestation is issued on Fuji, the issuer also publishes an ML-DSA-65 signature (NIST FIPS 204) over that record in `PqKeyRegistry`, where its public key is registered. The signature is checked in the browser or with the SDK, not on-chain: C-Chain has no native ML-DSA verification. It adds no personal data; every signed field is already public in `AttestationStore`.
+**Post-quantum signatures (Fuji only, December 2026).** After an attestation is issued on Fuji, the issuer also publishes an ML-DSA-65 signature (NIST FIPS 204) over that record in `PqKeyRegistry`, where its public key is registered. The signature is checked in the browser or with the SDK, not on-chain: C-Chain has no native ML-DSA verification. It adds no personal data; every signed field is already public in `AttestationStore`. On 14 December 2026 the author of Ava Labs' proposed ML-DSA precompile merged one of these Fuji signatures into its test vectors ([ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335)), on his work branch; the precompile is experimental and not active on any network.
 
 **Standards compliance verified by 110 unit tests:**
 

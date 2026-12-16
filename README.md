@@ -145,6 +145,10 @@ The same audit, over three passes, also verified and filed real gaps upstream in
 
 Also checked, with nothing genuine to report: `kyc-aml-integration`, `subnet-governance`, `security`, `audit`, `contract-verification`, `viem`, OpenZeppelin `contracts`, and `ava-labs/precompile-evm`. "Nothing found" was treated as a valid, honest result throughout, not a gap to force-fill.
 
+**Post-quantum signature, checked in Ava Labs' own tests (14 December 2026).** Ava Labs is developing a proposed ML-DSA precompile for the EVM. Its author merged two signatures made with our TypeScript library (`@noble/post-quantum`) into the precompile's test vectors: [ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335), merge commit [`1521175`](https://github.com/ava-labs/libevm/commit/1521175495a240e4e010e15bf869c97ac0d05c6f). One is a real KUMPLY attestation signature, published on Fuji in [`0x371ba0ed...`](https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f). He [wrote](https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959): "I'm really glad to see that it works with an independent code base."
+
+What this does not mean: it was merged into the author's work branch, not libevm's main branch. The precompile is experimental and not active on any Avalanche network. Our post-quantum signatures are a Fuji demo, and they protect the attestation record, not the wallet. It is a code contribution, not an Ava Labs audit or endorsement of KUMPLY. Writeup: [kumply.xyz/blog](https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile).
+
 Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/avalanche-ecosystem-audit-2026-08-17.md). AI-assistance disclosure: [docs/AI-USAGE.md](docs/AI-USAGE.md).
 
 ## 📖 Documentation
@@ -166,7 +170,7 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 ### Links
 
 - Website: [kumply.xyz](https://kumply.xyz). Docs: [kumply.xyz/docs](https://kumply.xyz/docs). Developers: [kumply.xyz/developers](https://kumply.xyz/developers). Tiers: [kumply.xyz/tiers](https://kumply.xyz/tiers)
-- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (latest 1.5.0: `isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
+- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (latest 1.7.0: `isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
 - CLI on npm: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli). MCP server on npm: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
 - X: [@kumplyavax](https://x.com/kumplyavax)
 
