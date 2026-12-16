@@ -65,6 +65,10 @@ jobs:
       - name: Run SDK tests
         run: pnpm --filter @kumply/sdk test
 
+      - name: Test private credential example (issuer and policy)
+        working-directory: examples/private-credential
+        run: npm test
+
   # ── CLI + MCP server: build + test (read-only wrappers over the SDK)
   cli-mcp:
     name: CLI and MCP
