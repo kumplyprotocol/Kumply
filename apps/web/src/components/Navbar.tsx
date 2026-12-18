@@ -35,6 +35,15 @@ function MoonIcon() {
   );
 }
 
+function GlobeIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+  );
+}
+
 export function Navbar() {
   const { network, setNetwork } = useKumplyNetwork();
   const t = useTranslations("Nav");
@@ -48,10 +57,13 @@ export function Navbar() {
 
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [openGroup, setOpenGroup] = useState<GroupKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accordion, setAccordion] = useState<GroupKey | null>(null);
+  const [prefsOpen, setPrefsOpen] = useState(false);
+  const prefsRef = useRef<HTMLDivElement>(null);
+  const prefsBtnRef = useRef<HTMLButtonElement>(null);
 
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -86,13 +98,17 @@ export function Navbar() {
   useEffect(() => {
     setOpenGroup(null);
     setMobileOpen(false);
+    setPrefsOpen(false);
   }, [pathname]);
 
   // Escape closes the open submenu (focus back on its button) or the mobile panel.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (openGroup) {
+      if (prefsOpen) {
+        prefsBtnRef.current?.focus();
+        setPrefsOpen(false);
+      } else if (openGroup) {
         triggerRefs.current[openGroup]?.focus();
         setOpenGroup(null);
       } else if (mobileOpen) {
@@ -101,6 +117,7 @@ export function Navbar() {
     };
     const onDown = (e: MouseEvent) => {
       if (openGroup && navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
+      if (prefsOpen && prefsRef.current && !prefsRef.current.contains(e.target as Node)) setPrefsOpen(false);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
@@ -108,7 +125,7 @@ export function Navbar() {
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
     };
-  }, [openGroup, mobileOpen]);
+  }, [openGroup, mobileOpen, prefsOpen]);
 
   // Mobile panel: body does not scroll behind it; focus moves in on open and back to the button
   // on close. The panel is inert while closed, so keyboard and screen readers never reach it.
@@ -183,6 +200,16 @@ export function Navbar() {
     </div>
   );
 
+  const themeSeg = () => (
+    <div className="kn-seg" role="group" aria-label={t("theme")}>
+      {(["light", "dark"] as const).map((th) => (
+        <button key={th} type="button" className={`kn-seg__btn ${theme === th ? "kn-seg__btn--on" : ""}`} aria-pressed={mounted ? theme === th : undefined} onClick={() => applyTheme(th)}>
+          {th === "light" ? <SunIcon /> : <MoonIcon />} {th === "light" ? tOld("themeLight") : tOld("themeDark")}
+        </button>
+      ))}
+    </div>
+  );
+
   const groupActive = (key: GroupKey) => NAV_GROUPS.find((g) => g.key === key)!.items.some((i) => isCurrent(pathname, i.href));
 
   return (
@@ -190,7 +217,8 @@ export function Navbar() {
       <nav ref={navRef} aria-label={t("mainNav")} className={`kn ${scrolled || mobileOpen ? "kn--solid" : ""}`}>
         <div className="kn__inner">
           <Link href="/" className="kn__logo" aria-label="KUMPLY">
-            <img src={theme === "dark" ? "/branding-kumply/svg/kumply-icon-on-dark.svg" : "/branding-kumply/svg/kumply-icon.svg"} alt="" width={30} height={30} />
+            <img className="kn__mark kn__mark--light" src="/branding-kumply/svg/kumply-icon.svg" alt="" width={30} height={30} />
+            <img className="kn__mark kn__mark--dark" src="/branding-kumply/svg/kumply-icon-on-dark.svg" alt="" width={30} height={30} />
             <span className="kn__brand">KUMPLY</span>
           </Link>
 
@@ -217,7 +245,9 @@ export function Navbar() {
                       {t(g.key)} <Chevron />
                     </button>
                     <div id={`kn-dd-${g.key}`} className={`kn-dd ${openGroup === g.key ? "kn-dd--open" : ""}`}>
-                      <ul className={`kn-dd__list ${g.items.length > 6 ? "kn-dd__list--2col" : ""}`}>
+                      <div className="kn-dd__inner">
+                      <p className="kn-dd__title" aria-hidden="true">{t(g.key)}</p>
+                      <ul className="kn-dd__list">
                         {g.items.map((i) => (
                           <li key={i.key + i.href}>
                             <Link href={i.href} className="kn-dd__item" aria-current={isCurrent(pathname, i.href) ? "page" : undefined} onClick={() => setOpenGroup(null)}>
@@ -227,6 +257,7 @@ export function Navbar() {
                           </li>
                         ))}
                       </ul>
+                      </div>
                     </div>
                   </div>
                 </li>
@@ -240,10 +271,23 @@ export function Navbar() {
 
             <div className="kn__tools">
               {networkSeg()}
-              {langSeg()}
-              <button type="button" className="kn-icon" onClick={() => applyTheme(theme === "dark" ? "light" : "dark")} aria-label={t("toggleTheme")}>
-                {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-              </button>
+              <div ref={prefsRef} className="kn-prefs">
+                <button
+                  ref={prefsBtnRef}
+                  type="button"
+                  className="kn-icon kn-icon--wide"
+                  aria-expanded={prefsOpen}
+                  aria-controls="kn-prefs"
+                  aria-label={`${t("language")}, ${t("theme")}`}
+                  onClick={() => setPrefsOpen((o) => !o)}
+                >
+                  <GlobeIcon /> <span lang={locale}>{locale.toUpperCase()}</span>
+                </button>
+                <div id="kn-prefs" className={`kn-prefs__panel ${prefsOpen ? "kn-prefs__panel--open" : ""}`} hidden={!prefsOpen}>
+                  <div className="kn-prefs__row"><span>{t("language")}</span>{langSeg()}</div>
+                  <div className="kn-prefs__row"><span>{t("theme")}</span>{themeSeg()}</div>
+                </div>
+              </div>
               <Link href="/verify" className="btn btn-primary kn-cta" title={ctaTitle}>
                 {t("cta")}
               </Link>
@@ -311,13 +355,7 @@ export function Navbar() {
             <div className="kn-mobile__row"><span>{t("language")}</span>{langSeg()}</div>
             <div className="kn-mobile__row">
               <span>{t("theme")}</span>
-              <div className="kn-seg" role="group" aria-label={t("theme")}>
-                {(["light", "dark"] as const).map((th) => (
-                  <button key={th} type="button" className={`kn-seg__btn ${theme === th ? "kn-seg__btn--on" : ""}`} aria-pressed={theme === th} onClick={() => applyTheme(th)}>
-                    {th === "light" ? <SunIcon /> : <MoonIcon />} {th === "light" ? tOld("themeLight") : tOld("themeDark")}
-                  </button>
-                ))}
-              </div>
+              {themeSeg()}
             </div>
           </div>
 
@@ -336,21 +374,25 @@ export function Navbar() {
   );
 }
 
-// Breakpoint: the full bar needs about 1180px in Spanish (measured), so it shows from 1280px up
-// and the panel takes over below. Heights are 64px everywhere; .page pads by the same amount.
+// Breakpoint: the full bar shows from 1024px up. Language and theme live in one small menu (the
+// globe), and between 1024 and 1179px the wordmark and paddings tighten so the Spanish bar fits.
+// Below 1024 the full-screen panel takes over. Heights are 64px everywhere; .page pads the same.
+// Submenus open as a full-width band under the bar. The bar is solid, never blurred glass.
 const NAV_CSS = `
 .kn { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 100; display: flex; align-items: center;
   background: transparent; border-bottom: 1px solid transparent;
   transition: background-color 0.25s cubic-bezier(0.2,0.8,0.2,1), border-color 0.25s, box-shadow 0.25s; }
-.kn--solid { background: var(--bg-navbar-scrolled); border-bottom-color: var(--border); box-shadow: var(--shadow-navbar);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.kn--solid { background: var(--bg-primary); border-bottom-color: var(--border); }
 .kn__inner { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .kn__logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; flex-shrink: 0; }
 .kn__logo:hover { text-decoration: none; }
+.kn__mark--dark { display: none; }
+[data-theme="dark"] .kn__mark--dark { display: block; }
+[data-theme="dark"] .kn__mark--light { display: none; }
 .kn__brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
 .kn__desktop { display: none; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; min-width: 0; }
 .kn__menus { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0 0 0 0.75rem; padding: 0; }
-.kn-group { position: relative; }
+.kn-group { position: static; }
 .kn-trigger { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer;
   font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); padding: 0.5rem 0.7rem; border-radius: 8px;
   text-decoration: none; transition: color 0.15s, background-color 0.15s; }
@@ -358,13 +400,15 @@ const NAV_CSS = `
 .kn-trigger--active { color: var(--text-primary); }
 .kn-chevron { transition: transform 0.15s; }
 .kn-trigger[aria-expanded="true"] .kn-chevron, .kn-acc__btn[aria-expanded="true"] .kn-chevron { transform: rotate(180deg); }
-.kn-dd { display: none; position: absolute; top: calc(100% + 6px); left: -0.5rem; z-index: 101; padding: 0.5rem;
-  background: var(--bg-mobile-menu); border: 1px solid var(--border-hover); border-radius: 12px; box-shadow: var(--shadow-lg); }
-.kn-dd::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* hover bridge */
-.kn-dd--open { display: block; animation: knIn 0.15s cubic-bezier(0.2,0.8,0.2,1); }
-@keyframes knIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.kn-dd__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 290px; gap: 0.1rem; }
-.kn-dd__list--2col { grid-template-columns: 270px 270px; }
+.kn-dd { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 101;
+  background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border-hover);
+  box-shadow: 0 16px 32px -24px rgba(11, 27, 58, 0.35); }
+.kn-dd::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* hover bridge */
+.kn-dd--open { display: block; animation: knIn 0.25s cubic-bezier(0.2,0.8,0.2,1); }
+@keyframes knIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.kn-dd__inner { max-width: 1400px; margin: 0 auto; padding: 1.75rem 1.5rem 2rem; display: grid; grid-template-columns: 200px 1fr; gap: 2rem; }
+.kn-dd__title { margin: 0.55rem 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+.kn-dd__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem 1rem; }
 .kn-dd__item, .kn-acc__item { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.7rem; border-radius: 8px;
   text-decoration: none; transition: background-color 0.15s; }
 .kn-dd__item:hover, .kn-dd__item:focus-visible, .kn-acc__item:hover { background: var(--bg-card-hover); text-decoration: none; }
@@ -380,11 +424,21 @@ const NAV_CSS = `
 .kn-seg__btn--on { background: var(--bg-card-hover); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-hover); }
 .kn-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .kn-dot--test { background: var(--warning); }
-.kn-dot--main { background: var(--success); }
+.kn-dot--main { background: var(--text-secondary); } /* green is kept for "verified" only */
 .kn-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px;
   border: 1px solid var(--border-hover); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; }
 .kn-icon:hover { color: var(--text-primary); }
+.kn-icon--wide { width: auto; gap: 0.35rem; padding: 0 0.65rem; font: inherit; font-size: 0.75rem; font-weight: 700; }
+.kn-prefs { position: relative; }
+.kn-prefs__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 102; min-width: 260px; padding: 0.9rem;
+  display: flex; flex-direction: column; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-hover);
+  border-radius: 12px; box-shadow: 0 16px 32px -20px rgba(11, 27, 58, 0.4); }
+.kn-prefs__panel--open { animation: knIn 0.25s cubic-bezier(0.2,0.8,0.2,1); }
+.kn-prefs__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.82rem; color: var(--text-secondary); }
 .kn-cta { padding: 0.5rem 0.95rem; font-size: 0.85rem; border-radius: 999px; white-space: nowrap; }
+/* Navy, not red, in the bar: the hero already has the red button and the red diamond. */
+.kn .kn-cta { background: var(--navy); color: #fff; }
+[data-theme="dark"] .kn .kn-cta { background: #f1f5f9; color: var(--navy); }
 .kn-connect { font: inherit; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; padding: 0.45rem 0.95rem;
   border-radius: 999px; background: transparent; color: var(--text-primary); border: 1px solid var(--border-hover); transition: background-color 0.15s; }
 [data-theme="light"] .kn-connect { color: var(--navy); border-color: var(--navy); }
@@ -414,14 +468,22 @@ const NAV_CSS = `
 .kn-mobile__actions { display: flex; flex-direction: column; gap: 0.6rem; }
 .kn-mobile__cta { width: 100%; padding: 0.8rem; border-radius: 999px; }
 .kn-mobile__note { margin: 0; font-size: 0.82rem; color: var(--text-secondary); text-align: center; }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .kn__desktop { display: flex; }
   .kn__burger, .kn-mobile { display: none; }
 }
-@media (min-width: 1280px) and (max-width: 1399px) {
-  .kn-trigger { padding: 0.5rem 0.5rem; font-size: 0.86rem; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .kn__inner { padding: 0 1.25rem; gap: 0.75rem; }
+  .kn__menus { margin-left: 0.25rem; }
+  .kn-trigger { padding: 0.45rem 0.45rem; font-size: 0.86rem; }
   .kn__tools { gap: 0.35rem; }
   .kn-seg__btn { padding: 0.3rem 0.5rem; }
+  .kn-cta, .kn-connect { padding: 0.45rem 0.75rem; font-size: 0.82rem; }
+  .kn-dd__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kn-dd__inner { grid-template-columns: 160px 1fr; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .kn__brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 480px) {
   .kn__inner { padding: 0 1rem; }
