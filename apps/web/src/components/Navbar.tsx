@@ -433,6 +433,7 @@ const NAV_CSS = `
 .kn-prefs__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 102; min-width: 260px; padding: 0.9rem;
   display: flex; flex-direction: column; gap: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-hover);
   border-radius: 12px; box-shadow: 0 16px 32px -20px rgba(11, 27, 58, 0.4); }
+.kn-prefs__panel[hidden] { display: none; } /* display:flex above would otherwise beat the hidden attribute */
 .kn-prefs__panel--open { animation: knIn 0.25s cubic-bezier(0.2,0.8,0.2,1); }
 .kn-prefs__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.82rem; color: var(--text-secondary); }
 .kn-cta { padding: 0.5rem 0.95rem; font-size: 0.85rem; border-radius: 999px; white-space: nowrap; }
