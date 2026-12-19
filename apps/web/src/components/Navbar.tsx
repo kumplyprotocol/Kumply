@@ -288,6 +288,18 @@ export function Navbar() {
                   <div className="kn-prefs__row"><span>{t("theme")}</span>{themeSeg()}</div>
                 </div>
               </div>
+              {/* Light/dark switch in the bar, as on the current site. Both icons render and CSS
+                  picks one from data-theme, so server and client markup match. */}
+              <button
+                type="button"
+                className="kn-icon kn-theme"
+                aria-label={t("toggleTheme")}
+                title={t("toggleTheme")}
+                onClick={() => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light")}
+              >
+                <span className="kn-theme__sun"><SunIcon /></span>
+                <span className="kn-theme__moon"><MoonIcon /></span>
+              </button>
               <Link href="/verify" className="btn btn-primary kn-cta" title={ctaTitle}>
                 {t("cta")}
               </Link>
@@ -428,6 +440,10 @@ const NAV_CSS = `
 .kn-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px;
   border: 1px solid var(--border-hover); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; }
 .kn-icon:hover { color: var(--text-primary); }
+.kn-theme span { display: flex; }
+.kn-theme .kn-theme__moon { display: none; }
+[data-theme="light"] .kn-theme .kn-theme__sun { display: none; }
+[data-theme="light"] .kn-theme .kn-theme__moon { display: flex; }
 .kn-icon--wide { width: auto; gap: 0.35rem; padding: 0 0.65rem; font: inherit; font-size: 0.75rem; font-weight: 700; }
 .kn-prefs { position: relative; }
 .kn-prefs__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 102; min-width: 260px; padding: 0.9rem;
