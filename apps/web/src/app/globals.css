@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    KUMPLY Design System v2.0
-   Dark Mode · Glassmorphism · Avalanche Red
+   Light and dark · solid surfaces · one red accent
    Institutional-grade compliance infrastructure aesthetic
    Skills applied: frontend-design, web-design-guidelines,
    high-end-visual-design, emil-design-eng, extract-design-system
@@ -224,12 +224,10 @@ a:hover {
 }
 
 /* ──────────────────────────────────────────────────────────────
-   Glassmorphism Card
+   Card (solid surface; the blur was removed in the 18-dic redesign, it drew nothing on a flat page)
    ────────────────────────────────────────────────────────────── */
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;

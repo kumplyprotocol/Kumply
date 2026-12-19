@@ -149,7 +149,7 @@
     "badgeFuji": "KYC demos run on Fuji",
     "scanPerson": "Person · Level 2",
     "scanBusiness": "Business · KYB",
-    "scanAgent": "Agent · KYA · owner verified",
+    "scanAgent": "Agent · KYA → owner verified",
     "scanAgentSubject": "agent #374",
     "scanIllustrative": "Illustrative example",
     "scanAria": "Illustration: a wallet, an AI agent and a company are checked in turn, and each shows the kind of KUMPLY credential it holds."
@@ -219,7 +219,10 @@
     "partner3Badge": "Registered on Fuji, not activated",
     "partner1Badge": "Network",
     "partner2Badge": "Identity provider",
-    "contractsFujiNote": "Full KYC, KYB and KYA demo flow"
+    "contractsFujiNote": "Full KYC, KYB and KYA demo flow",
+    "levelsPeople": "Levels for people",
+    "levelsCategories": "Separate categories",
+    "levelsOnchain": "Each credential on-chain is public: the address, the level, the issue and expiry dates, and who verified it. The documents stay with the identity provider."
   },
   "Tiers": {
     "title": "Verification Levels",
