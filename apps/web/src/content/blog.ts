@@ -2479,7 +2479,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <h2>The contracts are real, and you can check them yourself</h2>
 
-<p>Nothing shown live is staged. <code>AttestationStore</code> is deployed and verified at <code>0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD</code> on Fuji and at <code>0xa116261Ed3a848A9E1cd34923D5A0442D1455F71</code> on Mainnet C-Chain (read-only beta, fee at zero) - both confirmed live on-chain the same week this post went up. Bring a browser and check <code>totalAttestations()</code> yourself on <a href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD" target="_blank" rel="noopener noreferrer">Snowtrace</a> before, during, or after the session.</p>
+<p>Nothing shown live is staged. <code>AttestationStore</code> is deployed and verified at <code>0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD</code> on Fuji and at <code>0xa116261Ed3a848A9E1cd34923D5A0442D1455F71</code> on Mainnet C-Chain (read-only beta, fee at zero) - both confirmed live on-chain the same week this post went up. <em>Update, December 22, 2026: the Mainnet contract was redeployed at <code>0xe796e3dF685Fd9C813948aC6f993597a198B9596</code>, with a Safe as its admin.</em> Bring a browser and check <code>totalAttestations()</code> yourself on <a href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD" target="_blank" rel="noopener noreferrer">Snowtrace</a> before, during, or after the session.</p>
 
 <div class="blog-cta">
 <a
@@ -2574,7 +2574,7 @@ const puedeOperar = await client.isAgent(address);</code></pre>
 
 <h2>Los contratos son reales, y puedes revisarlos tú mismo</h2>
 
-<p>Nada de lo que se muestra en vivo está armado. <code>AttestationStore</code> está desplegado y verificado en <code>0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD</code> en Fuji y en <code>0xa116261Ed3a848A9E1cd34923D5A0442D1455F71</code> en Mainnet C-Chain (beta de solo lectura, fee en cero) - ambos confirmados en vivo on-chain la misma semana que se publicó este post. Trae un navegador y revisa <code>totalAttestations()</code> tú mismo en <a href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD" target="_blank" rel="noopener noreferrer">Snowtrace</a> antes, durante, o después de la sesión.</p>
+<p>Nada de lo que se muestra en vivo está armado. <code>AttestationStore</code> está desplegado y verificado en <code>0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD</code> en Fuji y en <code>0xa116261Ed3a848A9E1cd34923D5A0442D1455F71</code> en Mainnet C-Chain (beta de solo lectura, fee en cero) - ambos confirmados en vivo on-chain la misma semana que se publicó este post. <em>Actualización, 22 de diciembre de 2026: el contrato de Mainnet se volvió a desplegar en <code>0xe796e3dF685Fd9C813948aC6f993597a198B9596</code>, con una Safe como administradora.</em> Trae un navegador y revisa <code>totalAttestations()</code> tú mismo en <a href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD" target="_blank" rel="noopener noreferrer">Snowtrace</a> antes, durante, o después de la sesión.</p>
 
 <div class="blog-cta">
 <a

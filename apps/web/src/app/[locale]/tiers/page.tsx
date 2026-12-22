@@ -68,23 +68,23 @@ export default function TiersPage() {
             <div className="mainnet-info__contract-item">
               <span className="contract-label">{t('mainnetStore')}:</span>
               <a 
-                href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71" 
+                href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="contract-address"
               >
-                0xa116261Ed3a848A9E1cd34923D5A0442D1455F71 ↗
+                0xe796e3dF685Fd9C813948aC6f993597a198B9596 ↗
               </a>
             </div>
             <div className="mainnet-info__contract-item">
               <span className="contract-label">{t('mainnetGate')}:</span>
               <a 
-                href="https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe" 
+                href="https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="contract-address"
               >
-                0x01BEEA13A485c7bAD58f926E345325e9e3773bEe ↗
+                0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601 ↗
               </a>
             </div>
           </div>

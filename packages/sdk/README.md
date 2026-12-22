@@ -44,8 +44,8 @@ if (await client.isPersonAtLeast("0xUserAddress", TIER.STANDARD)) {
 
 | Contract | Network | Address |
 |----------|---------|---------|
-| AttestationStore | Mainnet C-Chain | [`0xa116261Ed3a848A9E1cd34923D5A0442D1455F71`](https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71) |
-| ComplianceGate | Mainnet C-Chain | [`0x01BEEA13A485c7bAD58f926E345325e9e3773bEe`](https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe) |
+| AttestationStore | Mainnet C-Chain | [`0xe796e3dF685Fd9C813948aC6f993597a198B9596`](https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596) |
+| ComplianceGate | Mainnet C-Chain | [`0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601`](https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601) |
 | AttestationStore | Fuji Testnet | [`0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD`](https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD) |
 | ComplianceGate | Fuji Testnet | [`0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF`](https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF) |
 | KumplyValidatorSetManager | Fuji Testnet | [`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64) |

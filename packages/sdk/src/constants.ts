@@ -65,8 +65,8 @@ export const TIER = {
  */
 export const DEPLOYMENTS = {
   mainnet: {
-    attestationStore: "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71",
-    complianceGate: "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe",
+    attestationStore: "0xe796e3dF685Fd9C813948aC6f993597a198B9596",
+    complianceGate: "0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601",
   },
   fuji: {
     attestationStore: "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD",

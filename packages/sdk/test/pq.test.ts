@@ -73,7 +73,7 @@ describe('post-quantum attestation statement', () => {
       { expiresAt: 1822317241 },
       { verifier: '0x0000000000000000000000000000000000000001' },
       { subject: '0x0000000000000000000000000000000000000002' },
-      { attestationStore: '0xa116261Ed3a848A9E1cd34923D5A0442D1455F71' },
+      { attestationStore: '0xe796e3dF685Fd9C813948aC6f993597a198B9596' },
     ];
     for (const v of variants) {
       expect(pqAttestationDigest({ ...FUJI_VECTOR, ...v })).not.toBe(FUJI_VECTOR_DIGEST);

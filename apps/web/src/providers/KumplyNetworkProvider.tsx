@@ -57,8 +57,8 @@ const CONTRACT_STORE_FUJI = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const CONTRACT_GATE_FUJI = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
 
 // Published mainnet contracts (source-verified on Snowtrace). Can be overridden via env vars.
-const CONTRACT_STORE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_ATTESTATION_STORE_MAINNET || "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
-const CONTRACT_GATE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_COMPLIANCE_GATE_MAINNET || "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe";
+const CONTRACT_STORE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_ATTESTATION_STORE_MAINNET || "0xe796e3dF685Fd9C813948aC6f993597a198B9596";
+const CONTRACT_GATE_MAINNET = process.env.NEXT_PUBLIC_CONTRACT_COMPLIANCE_GATE_MAINNET || "0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601";
 
 // Fuji only — unset (null) until scripts/deploy-identity-link-registry.ts has been run
 // against Fuji and this env var is filled in. No mainnet equivalent exists yet.

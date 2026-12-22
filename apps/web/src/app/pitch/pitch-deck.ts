@@ -325,9 +325,9 @@ export const DECK_HTML = `
       <div class="cell">
         <h3>Contracts verified on both networks</h3>
         <p class="proof"><span class="label">AttestationStore · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">0xa116…5F71</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">0xe796…9596</a></p>
         <p class="proof"><span class="label">ComplianceGate · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe">0x01BE…3bEe</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601">0xDe9b…1601</a></p>
         <p class="proof"><span class="label">AttestationStore · Fuji</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD">0xa3Bc…22dD</a></p>
         <p class="proof"><span class="label">ComplianceGate · Fuji</span>
@@ -767,7 +767,7 @@ export const DECK_HTML = `
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
       <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
       <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
-      <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
+      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">Snowtrace</a>
     </div>
     <p class="legal">
       The AVALANCHE® and AVAX® trademarks are owned by Ava Labs, Inc. KUMPLY is an independent project -
@@ -896,9 +896,9 @@ export const DECK_HTML_ES = `
       <div class="cell">
         <h3>Contratos verificados en ambas redes</h3>
         <p class="proof"><span class="label">AttestationStore · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">0xa116…5F71</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">0xe796…9596</a></p>
         <p class="proof"><span class="label">ComplianceGate · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe">0x01BE…3bEe</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601">0xDe9b…1601</a></p>
         <p class="proof"><span class="label">AttestationStore · Fuji</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD">0xa3Bc…22dD</a></p>
         <p class="proof"><span class="label">ComplianceGate · Fuji</span>
@@ -1345,7 +1345,7 @@ export const DECK_HTML_ES = `
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
       <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
       <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
-      <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
+      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">Snowtrace</a>
     </div>
     <p class="legal">
       Las marcas AVALANCHE® y AVAX® son propiedad de Ava Labs, Inc. KUMPLY es un proyecto independiente -

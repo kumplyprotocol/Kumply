@@ -25,7 +25,7 @@ import { ethers, network } from "hardhat";
  */
 
 const STORE: Record<string, string> = {
-  avalanche: "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71",
+  avalanche: "0xe796e3dF685Fd9C813948aC6f993597a198B9596",
   fuji: "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD",
 };
 
