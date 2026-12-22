@@ -115,6 +115,7 @@ kumply/
 ├── apps/
 │   ├── api/            # @kumply/api — Express API (Sumsub token proxy + webhook)
 │   └── web/            # Next.js 16 frontend — kumply.xyz (EN/ES via next-intl)
+├── examples/           # Experiments: private credential · Safe with a post-quantum owner
 └── docs/diagrams/      # Architecture diagrams (Mermaid)
 ```
 
@@ -147,7 +148,9 @@ Also checked, with nothing genuine to report: `kyc-aml-integration`, `subnet-gov
 
 **Post-quantum signature, checked in Ava Labs' own tests (14 December 2026).** Ava Labs is developing a proposed ML-DSA precompile for the EVM. Its author merged two signatures made with our TypeScript library (`@noble/post-quantum`) into the precompile's test vectors: [ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335), merge commit [`1521175`](https://github.com/ava-labs/libevm/commit/1521175495a240e4e010e15bf869c97ac0d05c6f). One is a real KUMPLY attestation signature, published on Fuji in [`0x371ba0ed...`](https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f). He [wrote](https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959): "I'm really glad to see that it works with an independent code base."
 
-What this does not mean: it was merged into the author's work branch, not libevm's main branch. The precompile is experimental and not active on any Avalanche network. Our post-quantum signatures are a Fuji demo, and they protect the attestation record, not the wallet. It is a code contribution, not an Ava Labs audit or endorsement of KUMPLY. Writeup: [kumply.xyz/blog](https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile).
+What this does not mean: it was merged into the author's work branch, not libevm's main branch. The precompile is experimental and not active on C-Chain or Fuji. Our post-quantum signatures are a Fuji demo, and they protect the attestation record, not the wallet. It is a code contribution, not an Ava Labs audit or endorsement of KUMPLY. Writeup: [kumply.xyz/blog](https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile).
+
+**Attestations issued by a Safe with a post-quantum owner (22 December 2026).** We deployed `AttestationStore`, unchanged, on the test L1 of [Quill](https://quill.avalanche.com), Ava Labs' post-quantum signing for Safe multisigs. A Safe that needs an ordinary signature and an ML-DSA-87 signature issued an attestation ([`0x9cd4e3a3...`](https://explorer.quill.avalanche.com/tx/0x9cd4e3a310104c3503dd7384a9020b960229cb500e373d230429da93d355451a)) and revoked it. In simulated calls, the Safe refuses it without the ML-DSA signature. Transactions, limits and a read-only check anyone can run: [examples/quill-safe](examples/quill-safe). This is our own test with a random address as the subject. Our contracts on C-Chain and Fuji are not administered this way today, C-Chain has no native ML-DSA verification yet, and Ava Labs did not take part.
 
 Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/avalanche-ecosystem-audit-2026-08-17.md). AI-assistance disclosure: [docs/AI-USAGE.md](docs/AI-USAGE.md).
 
