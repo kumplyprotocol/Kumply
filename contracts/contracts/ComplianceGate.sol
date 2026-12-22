@@ -24,6 +24,8 @@ contract ComplianceGate {
     error InsufficientTier();
     /// @notice Thrown when caller is not the admin
     error NotAdmin();
+    /// @notice Thrown when caller is not the proposed admin
+    error NotPendingAdmin();
     /// @notice Thrown when an invalid tier is provided
     error InvalidRequiredTier();
     /// @notice Thrown when a fee is due and msg.value is not exactly that fee
@@ -44,12 +46,21 @@ contract ComplianceGate {
     /// @notice The admin address that can update the required tier
     address public admin;
 
+    /// @notice The address proposed as the next admin, zero if none
+    address public pendingAdmin;
+
     // ──────────────────────────────────────────────────────────────────
     //  Events
     // ──────────────────────────────────────────────────────────────────
 
     /// @notice Emitted when the required tier is updated
     event RequiredTierUpdated(uint32 oldTier, uint32 newTier);
+
+    /// @notice Emitted when the admin proposes a new admin (zero cancels the proposal)
+    event AdminTransferProposed(address indexed admin, address indexed pendingAdmin);
+
+    /// @notice Emitted when the proposed admin accepts
+    event AdminTransferred(address indexed oldAdmin, address indexed newAdmin);
 
     /// @notice Emitted when a protected action is executed successfully
     event ProtectedActionExecuted(address indexed caller, uint32 tier);
@@ -131,5 +142,22 @@ contract ComplianceGate {
         uint32 oldTier = requiredTier;
         requiredTier = _newTier;
         emit RequiredTierUpdated(oldTier, _newTier);
+    }
+
+    /// @notice Proposes a new admin. Nothing changes until that address calls acceptAdmin.
+    /// @dev Two steps, so a wrong address or a multisig that cannot act never becomes admin.
+    /// @param _newAdmin The proposed admin, or zero to cancel the current proposal
+    function proposeAdmin(address _newAdmin) external onlyAdmin {
+        pendingAdmin = _newAdmin;
+        emit AdminTransferProposed(admin, _newAdmin);
+    }
+
+    /// @notice The proposed admin accepts and becomes the admin
+    function acceptAdmin() external {
+        if (msg.sender != pendingAdmin) revert NotPendingAdmin();
+        address oldAdmin = admin;
+        admin = msg.sender;
+        pendingAdmin = address(0);
+        emit AdminTransferred(oldAdmin, msg.sender);
     }
 }
