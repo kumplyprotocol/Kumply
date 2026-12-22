@@ -1,0 +1,17 @@
+{
+  "name": "kumply-quill-safe-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test on the Quill demo L1: an AttestationStore run by a Safe with a post-quantum owner. Read-only checker.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.13"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

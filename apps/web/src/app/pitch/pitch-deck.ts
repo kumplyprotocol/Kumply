@@ -440,7 +440,7 @@ export const DECK_HTML = `
         accredited markets, qualified lending - without migrating anything.</p>
       </div>
     </div>
-    <p class="note"><strong>Update, December 7 and 14, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
+    <p class="note"><strong>Update, December 7, 14 and 22, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
       also publishes an ML-DSA-65 (NIST FIPS 204) signature over the attestation record, under an issuer key registered
       first in <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 checks it with
       <code>checkPqAttestation(wallet)</code>. Ava Labs engineers have since published a proof-of-concept ML-DSA precompile
@@ -449,8 +449,10 @@ export const DECK_HTML = `
       On December 14 the PR author merged our Fuji signature into the precompile's test suite as a cross-implementation
       vector (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); its comment reads "A KUMPLY attestation signature published on Avalanche Fuji", and he <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">wrote</a>: "I'm really glad to see that it works with an independent code base." It sits on his
       work branch and reaches libevm's main branch only if the precompile does. The precompile
-      is experimental and not enabled on any network; our signatures are a testnet demo and protect the attestation
-      record, not the wallet. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
+      is experimental and not enabled on C-Chain or Fuji; our signatures are a testnet demo and protect the attestation
+      record, not the wallet. On December 22, on the test L1 of Quill, Ava Labs' post-quantum signing for Safe multisigs,
+      a Safe that needs an ordinary and an ML-DSA-87 signature issued and revoked an attestation on our unchanged
+      contract (<a href="https://github.com/kumplyprotocol/Kumply/tree/main/examples/quill-safe" target="_blank" rel="noopener noreferrer">our own test, with its limits</a>); our live contracts are not run this way today. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
   <!-- 07 · KYA -->
@@ -1010,7 +1012,7 @@ export const DECK_HTML_ES = `
         mercados acreditados, lending calificado - sin migrar nada.</p>
       </div>
     </div>
-    <p class="note"><strong>Actualización, 7 y 14 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
+    <p class="note"><strong>Actualización, 7, 14 y 22 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
       cada emisión también publica una firma ML-DSA-65 (NIST FIPS 204) sobre el registro de la attestation, con una llave
       del emisor registrada antes en <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 la verifica con
       <code>checkPqAttestation(wallet)</code>. Después, ingenieros de Ava Labs publicaron una prueba de concepto de un
@@ -1019,8 +1021,11 @@ export const DECK_HTML_ES = `
       corren contra él con 0 fallas. El 14 de diciembre el autor del PR mergeó nuestra firma de Fuji a la suite de pruebas del
       precompile como vector de otra implementación (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); su comentario dice "A KUMPLY attestation signature
       published on Avalanche Fuji", y él <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">escribió</a>: "I'm really glad to see that it works with an independent code base" (le da mucho gusto ver que funciona con una base de código independiente). Está en su rama de trabajo y llega a la rama principal de libevm solo si el
-      precompile llega. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
-      demo en testnet y protegen el registro de la attestation, no la wallet. Detalle completo:
+      precompile llega. El precompile es experimental y no está activo en C-Chain ni en Fuji; nuestras firmas son una
+      demo en testnet y protegen el registro de la attestation, no la wallet. El 22 de diciembre, en la L1 de pruebas de
+      Quill, la firma post-cuántica de Ava Labs para multifirmas de Safe, una Safe que necesita una firma común y una
+      ML-DSA-87 emitió y revocó una attestation en nuestro contrato sin cambios (<a href="https://github.com/kumplyprotocol/Kumply/tree/main/examples/quill-safe" target="_blank" rel="noopener noreferrer">prueba nuestra, con sus límites</a>);
+      nuestros contratos en vivo no se manejan así hoy. Detalle completo:
       <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
