@@ -216,7 +216,7 @@ The weakest part of this project is unproven demand (§1.1), so closing it is th
 - **Code:** monorepo with pnpm workspaces - contracts, SDK, API, web - full test suite (contracts, SDK, API), CI on every push (GitHub Actions, 4 parallel jobs).
 - **Go-to-market:** targeting Mexican digital banks, venture funds and LatAm enterprises. No commercial agreements are signed to date; a partner is named only with their written permission.
 - **Open source:** Apache 2.0 licensed (express patent grant, no trademark license), public GitHub, no proprietary lock-in.
-- **Public commitment:** admin roles on the deployed contracts move to a 3-of-5 multisig before any fee is activated on Mainnet C-Chain (part of M3's cold-key treasury); KMP mainnet genesis defined by community governance; quarterly treasury transparency reports starting Q4 2026.
+- **Public commitment:** admin roles on the deployed contracts move to a 3-of-5 multisig before any fee is activated on Mainnet C-Chain (part of M3's cold-key treasury). As a first step, since 22 December 2026 the admin of the two mainnet contracts is a Safe that needs 2 signatures out of 3; KMP mainnet genesis defined by community governance; quarterly treasury transparency reports starting Q4 2026.
 
 ## 9. Grant Programs & Funding Asks
 
@@ -245,8 +245,9 @@ Four structural moats:
 |---|---|
 | **Live demo** | https://kumply.xyz/verify |
 | **Repository** | https://github.com/kumplyprotocol/Kumply |
-| **Mainnet AttestationStore** (C-Chain, beta) | https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71 |
-| **Mainnet ComplianceGate** (C-Chain, beta) | https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe |
+| **Mainnet AttestationStore** (C-Chain, beta) | https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596 |
+| **Mainnet ComplianceGate** (C-Chain, beta) | https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601 |
+| **Safe, admin of both mainnet contracts** (2 of 3) | https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50 |
 | **Snowtrace AttestationStore** | https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD |
 | **Snowtrace ComplianceGate** | https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF |
 | **Snowtrace ValidatorSetManager** | https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64 |

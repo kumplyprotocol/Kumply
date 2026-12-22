@@ -94,8 +94,8 @@ export default async function Home() {
               note: h('contractsBeta'),
               accent: 'var(--success)',
               base: 'https://snowtrace.io/address',
-              store: '0xa116261Ed3a848A9E1cd34923D5A0442D1455F71',
-              gate: '0x01BEEA13A485c7bAD58f926E345325e9e3773bEe',
+              store: '0xe796e3dF685Fd9C813948aC6f993597a198B9596',
+              gate: '0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601',
             },
             {
               testnet: true,

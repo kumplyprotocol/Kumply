@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 - 2026-12-22
+
+### Changed
+- `DEPLOYMENTS.mainnet` points to the contracts redeployed on Avalanche C-Chain, whose admin is a Safe that needs 2 signatures out of 3: `attestationStore` `0xe796e3dF685Fd9C813948aC6f993597a198B9596`, `complianceGate` `0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601`. The earlier mainnet contracts never held an attestation. Fuji is unchanged.
+
 ## 1.7.0 - 2026-12-05
 
 ### Added

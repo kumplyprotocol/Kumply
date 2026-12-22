@@ -22,8 +22,11 @@ The read layer is live on mainnet. `verificationFee` is currently **0**, so comp
 
 | Contract | Address |
 |---|---|
-| AttestationStore | [`0xa116261Ed3a848A9E1cd34923D5A0442D1455F71`](https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71) |
-| ComplianceGate | [`0x01BEEA13A485c7bAD58f926E345325e9e3773bEe`](https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe) |
+| AttestationStore | [`0xe796e3dF685Fd9C813948aC6f993597a198B9596`](https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596) |
+| ComplianceGate | [`0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601`](https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601) |
+| Safe (admin of both) | [`0xc57b3A291e84FA0274d5A037836E7641AEe6dB50`](https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50) |
+
+Redeployed on 22 December 2026. The admin of both contracts is now a Safe that needs 2 signatures out of 3, instead of a single key, and a change to the verification fee waits 7 days before it can apply. The key that deployed them holds no role, and nobody can issue on mainnet until the Safe adds a verifier. This is a first step, not yet the 3-of-5 multisig the litepaper commits to before any fee is turned on. The earlier contracts (`0xa116261Ed3a848A9E1cd34923D5A0442D1455F71` and `0x01BEEA13A485c7bAD58f926E345325e9e3773bEe`) never held an attestation and are no longer used.
 
 ### Fuji Testnet
 
@@ -173,7 +176,7 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 ### Links
 
 - Website: [kumply.xyz](https://kumply.xyz). Docs: [kumply.xyz/docs](https://kumply.xyz/docs). Developers: [kumply.xyz/developers](https://kumply.xyz/developers). Tiers: [kumply.xyz/tiers](https://kumply.xyz/tiers)
-- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (latest 1.7.0: `isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
+- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (`isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
 - CLI on npm: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli). MCP server on npm: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
 - X: [@kumplyavax](https://x.com/kumplyavax)
 
@@ -304,7 +307,7 @@ This project is licensed under the **Apache License 2.0** — see [LICENSE](LICE
 
 Apache 2.0 was chosen over MIT deliberately: it carries an express patent grant (important for institutional adopters integrating a compliance primitive) and explicitly does not license trademarks.
 
-> **Note on already-deployed contracts:** the contracts currently live on Fuji and Mainnet C-Chain were compiled and verified on Snowtrace under MIT, and remain verified as such. The license change affects only the Solidity `SPDX` identifier, which lives in contract metadata — it does not alter executable logic (verified: recompiling changes only the 86-byte CBOR metadata trailer, 99.24% of the bytecode is byte-identical). The next deployment will carry Apache 2.0 end to end.
+> **Note on already-deployed contracts:** the contracts on Fuji deployed before the license change were compiled and verified on Snowtrace under MIT, and remain verified as such. The license change affects only the Solidity `SPDX` identifier, which lives in contract metadata — it does not alter executable logic (verified: recompiling changes only the 86-byte CBOR metadata trailer, 99.24% of the bytecode is byte-identical). The Mainnet C-Chain contracts redeployed on 22 December 2026 carry Apache 2.0.
 
 ---
 
