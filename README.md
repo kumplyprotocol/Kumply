@@ -28,6 +28,16 @@ The read layer is live on mainnet. `verificationFee` is currently **0**, so comp
 
 Redeployed on 22 December 2026. The admin of both contracts is now a Safe that needs 2 signatures out of 3, instead of a single key, and a change to the verification fee waits 7 days before it can apply. The key that deployed them holds no role, and nobody can issue on mainnet until the Safe adds a verifier. This is a first step, not yet the 3-of-5 multisig the litepaper commits to before any fee is turned on. The earlier contracts (`0xa116261Ed3a848A9E1cd34923D5A0442D1455F71` and `0x01BEEA13A485c7bAD58f926E345325e9e3773bEe`) never held an attestation and are no longer used.
 
+The transactions, all sent by the KUMPLY team:
+
+| Step | Transaction |
+|---|---|
+| Deploy `AttestationStore`, with the Safe as admin | [`0x6eb629a6…3a00`](https://snowtrace.io/tx/0x6eb629a664f1ef5f48dcaf691dff10f258143745aff4c701f199bae878823a00) |
+| Deploy `ComplianceGate` | [`0xd4d21f31…3a1c`](https://snowtrace.io/tx/0xd4d21f31940c0fa803fd14d1128ccce7fa49119f8d4e833043c6fe825c5c3a1c) |
+| Propose the Safe as admin of the gate | [`0x74dc8b77…7ea6`](https://snowtrace.io/tx/0x74dc8b7767fa09fe24dfbedf3cb8ccdb90124d4d69361d84b89f4702ab687ea6) |
+| The Safe accepts (`acceptAdmin`) | [`0x34b292c4…03d8`](https://snowtrace.io/tx/0x34b292c4d74b8a781fdc204e39448b80d07a0a302cfababe0efd352b035903d8) |
+| The Safe pauses and resumes the store, as a test | [`0xfcd834a7…2c2e`](https://snowtrace.io/tx/0xfcd834a765e3826b1cf79ea4200e622e18a4c065b5fe314750264fe408782c2e) |
+
 ### Fuji Testnet
 
 Full read/write environment — this is where the KYC flow at [kumply.xyz/verify](https://kumply.xyz/verify) issues attestations.
