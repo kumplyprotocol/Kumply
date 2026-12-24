@@ -148,6 +148,50 @@ export const ATTESTATION_STORE_ABI = [
     type: "function",
   },
 
+  // ── Read: capped fee with 7 days of notice (mainnet deployment; not on Fuji) ──
+  {
+    inputs: [],
+    name: "MAX_VERIFICATION_FEE",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "FEE_CHANGE_DELAY",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "pendingVerificationFee",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "pendingFeeEffectiveAt",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "totalFeesWithdrawn",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "withdrawableFees",
+    outputs: [{ name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+
   // ── Write: verifier actions ───────────────────────────────────────────
   {
     inputs: [
@@ -181,6 +225,29 @@ export const ATTESTATION_STORE_ABI = [
   },
 
   // ── Write: admin fee management ───────────────────────────────────────
+  // Mainnet: a change is proposed, waits FEE_CHANGE_DELAY and is then applied by anyone.
+  {
+    inputs: [{ name: "_fee", type: "uint256" }],
+    name: "proposeVerificationFee",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "applyVerificationFee",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "cancelVerificationFeeChange",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  // Fuji only: the older one-step setter. The mainnet contract does not have it.
   {
     inputs: [{ name: "_fee", type: "uint256" }],
     name: "setVerificationFee",
@@ -258,6 +325,24 @@ export const ATTESTATION_STORE_ABI = [
   {
     anonymous: false,
     inputs: [
+      { indexed: false, name: "currentFee", type: "uint256" },
+      { indexed: false, name: "newFee", type: "uint256" },
+      { indexed: false, name: "effectiveAt", type: "uint256" },
+    ],
+    name: "VerificationFeeChangeProposed",
+    type: "event",
+  },
+  {
+    anonymous: false,
+    inputs: [
+      { indexed: false, name: "cancelledFee", type: "uint256" },
+    ],
+    name: "VerificationFeeChangeCancelled",
+    type: "event",
+  },
+  {
+    anonymous: false,
+    inputs: [
       { indexed: true, name: "caller", type: "address" },
       { indexed: false, name: "subscribed", type: "bool" },
     ],
@@ -282,6 +367,13 @@ export const ATTESTATION_STORE_ABI = [
     name: "EercTokenUpdated",
     type: "event",
   },
+
+  // ── Errors: fees ──────────────────────────────────────────────────────
+  { inputs: [{ name: "expected", type: "uint256" }, { name: "sent", type: "uint256" }], name: "IncorrectFee", type: "error" },
+  { inputs: [{ name: "fee", type: "uint256" }, { name: "max", type: "uint256" }], name: "FeeAboveMax", type: "error" },
+  { inputs: [{ name: "effectiveAt", type: "uint256" }], name: "FeeChangeNotReady", type: "error" },
+  { inputs: [], name: "NoPendingFeeChange", type: "error" },
+  { inputs: [], name: "NoFeesToWithdraw", type: "error" },
 ] as const;
 
 /** ABI for IdentityLinkRegistry contract (Fuji only) */

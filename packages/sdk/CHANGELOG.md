@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.2
+
+### Fixed
+- `ATTESTATION_STORE_ABI` matches the contract deployed on mainnet since 1.7.1, where a read fee is capped and takes 7 days to change. Added `proposeVerificationFee`, `applyVerificationFee`, `cancelVerificationFeeChange`, `MAX_VERIFICATION_FEE`, `FEE_CHANGE_DELAY`, `pendingVerificationFee`, `pendingFeeEffectiveAt`, `totalFeesWithdrawn`, `withdrawableFees` and their two events, which exist only on mainnet, plus the fee errors.
+- `setVerificationFee` stays in the ABI for the Fuji deployment, which still has it. Mainnet does not.
+- The README said mainnet attestations were issued manually. None has been issued there.
+
+No change to `KumplyClient`: every read works the same on both networks.
+
 ## 1.7.1 - 2026-12-22
 
 ### Changed
