@@ -393,7 +393,7 @@ export const DECK_HTML = `
       <div class="flow-step">
         <span class="step-label">3 · Compose</span>
         <h3>Anyone verifies free</h3>
-        <p><code>verify(address)</code> from any contract or the SDK (cross-L1 via ICM is planned, M4). Sub-second, no API keys.</p>
+        <p><code>verify(address)</code> from any contract or the SDK (cross-L1 via ICM is planned). Sub-second, no API keys.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">4 · Enforce</span>
@@ -431,8 +431,8 @@ export const DECK_HTML = `
         chainId 43210, 2-second blocks, KMP gas token, deployer allow-list gated by KYB.</p>
       </div>
       <div class="cell">
-        <h3>ICM: a network-wide primitive (planned, M4)</h3>
-        <p>Planned (M4): attestations propagated to other Avalanche L1s via Interchain Messaging, so that
+        <h3>ICM: a network-wide primitive (planned)</h3>
+        <p>Planned, after this grant: attestations propagated to other Avalanche L1s via Interchain Messaging, so that
         one verification could serve the whole ecosystem, not one chain. Not shipped yet.</p>
       </div>
       <div class="cell">
@@ -514,7 +514,7 @@ export const DECK_HTML = `
     <p class="lede" style="margin-top: 1.5rem;">
       <strong>Software-only by design:</strong> non-custodial, no fiat rails, no tradable token sale.
       KMP is the L1 gas token, not an investment product. This posture is designed to keep KUMPLY outside
-      regulated financial classifications - a written Mexican legal opinion is planned within M3, before any fee is activated on mainnet.
+      regulated financial classifications - a written Mexican legal opinion is planned within M2, before the first real verification and before any fee is activated on mainnet.
     </p>
   </section>
 
@@ -530,7 +530,7 @@ export const DECK_HTML = `
       evidence of committed demand. Converting it into named design partners - Avalanche builders and startups,
       KUMPLY's actual near-term buyer, not necessarily a regulated institution - is milestone M0: scoped, dated,
       and costed at zero on slide 11. The 2 pilot integrators M0 is scoped to confirm (one technical pilot has run so far, see the September 30 update
-      below) are the candidates for M4's pilot integrations - one proof-of-concept pipeline, not two separate asks.
+      below) are the candidates for M3's integrations - one pipeline, not two separate asks.
       We would rather show you the gap than have you find it.</p>
     <p class="note"><strong>Update, September 24 and October 2, 2026:</strong> the gap above just narrowed by a real data point, not
       a projection. A live KYA technical workshop with Team1 LatAm ended with <strong>13 on-chain attestations issued on the night
@@ -657,10 +657,10 @@ export const DECK_HTML = `
         <thead><tr><th>Milestone</th><th>Deliverable</th><th>Weeks</th><th>Budget</th></tr></thead>
         <tbody>
           <tr><td>M0</td><td>Demand validation - 5 structured interviews with Avalanche L1 operators, payment platforms, and KYC providers serving LatAm. Deliverable: a published findings document with attributable quotes, plus either 2 confirmed pilot integrators (Avalanche builders/startups, not necessarily regulated institutions) or a documented decision to re-target the ICP. Runs whether or not this grant is funded, and is not a disbursement gate - M1 starts in parallel in week 1</td><td class="num">1–2</td><td class="num">$0</td></tr>
-          <tr><td>M1</td><td>Security &amp; quality hardening of AttestationStore + ComplianceGate: static analysis (Slither/Aderyn), fuzz + invariant test suite, expanded edge-case coverage, failure detection and alerting on the attestation-issuance path, and a published threat-model report - findings fixed, all in-repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
-          <tr><td>M2</td><td>Mexican legal entity incorporated (a hard prerequisite: Sumsub's production tier requires one), then Sumsub production activated and the first real KYC attestations issued on-chain end-to-end. Includes a ring-fenced reserve for Tier-4 KYB provisioning, which M4's validator gating depends on</td><td class="num">2–6</td><td class="num">$3,000</td></tr>
-          <tr><td>M3</td><td>Issuance fee activation on Mainnet C-Chain (reads stay free) - the free read layer is already live and verified on mainnet (self-funded); this milestone adds a written Mexican fintech legal opinion, trademark registration with IMPI, migrates admin/treasury to cold-key ops, enables fees post-hardening, and ships the SDK mainnet release on npm</td><td class="num">6–9</td><td class="num">$2,000</td></tr>
-          <tr><td>M4</td><td>KUMPLY L1 validator activation on Fuji; ICM integration for cross-L1 attestation reads; 2 pilot integrations generating mainnet activity</td><td class="num">9–12</td><td class="num">$3,000</td></tr>
+          <tr><td>M1</td><td>Security hardening of AttestationStore + ComplianceGate: static analysis (Slither/Aderyn), fuzz + invariant tests in CI, and an alert when an attestation fails to issue. <strong>Proof:</strong> a public threat-model report with every finding fixed or explained, all in the repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
+          <tr><td>M2</td><td>Ready for real people: Mexican company, full privacy notice, written legal opinion, Sumsub in production. No real person is verified before the privacy notice and the opinion are in place. <strong>Proof:</strong> the first real KYC attestation on Mainnet C-Chain, with its transaction</td><td class="num">1–7</td><td class="num">$3,000</td></tr>
+          <tr><td>M3</td><td>2 projects outside our team check KUMPLY in their live product, at least 1 of them on mainnet. The September pilot on Fuji does not count by itself. <strong>Proof:</strong> their public link and transactions from wallets that are not ours</td><td class="num">4–9</td><td class="num">$2,000</td></tr>
+          <tr><td>M4</td><td>Real use: 4 integrated projects in total and 25 real people verified on mainnet, none of them from our team. <strong>Proof:</strong> on-chain attestations and a public results report, including what did not work</td><td class="num">8–12</td><td class="num">$3,000</td></tr>
         </tbody>
       </table>
     </div>
@@ -669,11 +669,11 @@ export const DECK_HTML = `
       multi-chain agentic-payments platform live on Avalanche among other networks - closed with a clear "not yet":
       no real funds at stake today, revisit once third parties can publish paid agents on the platform. Itself a real M0 finding, not a setback. What is still missing, as of December 24, 2026: the findings document is not
       published yet, and one of the two pilot integrators is still to be confirmed. Weeks in the table are counted from approval.</p>
-    <p class="note"><strong>Update, December 24, 2026: part of M3 is already done, self-funded.</strong> On December 22 the admin of both
-      mainnet contracts moved from a single key to a <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe that needs 2 of 3 signatures</a>, and
-      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> on npm already points to the
-      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">current mainnet contracts</a>. What M3 still has to deliver: the written legal opinion, the IMPI trademark
-      registration, the treasury setup and turning on the issuance fee. We flag it so you can weigh M3 with the facts as they are today.</p>
+    <p class="note"><strong>Plan updated on December 24, 2026: same ask, same 12 weeks, clearer proof.</strong> We reviewed our own
+      milestones the way a grant reviewer would and changed three things. The legal opinion moved from M3 to M2, so it comes
+      before the first real verification. M3 and M4 now pay for projects and people using KUMPLY. L1 activation, ICM, the
+      issuance fee, the trademark and business verification (KYB) are out of this grant: they stay on our roadmap, and we take
+      them up when an integrator needs them.</p>
     <p class="note"><strong>M1 is not theoretical - here is one we found while preparing this application.</strong>
       A verified identity check failed to produce its on-chain credential. The cause: Fuji's public RPC
       intermittently returned a gas estimate of ~9.3&times;10<sup>15</sup>, far above the block limit, so issuance reverted
@@ -681,46 +681,25 @@ export const DECK_HTML = `
       wasn't the bad estimate - it was that the failure was <strong>silent</strong>. That is precisely the class of work
       M1 funds: not just static analysis, but detection and alerting so a dropped attestation surfaces immediately
       instead of looking like a hung spinner.</p>
-    <p class="note"><strong>Where the dollars actually go.</strong> M0 costs nothing but sequencing - it is the first thing
-      we do, because the weakest part of this application is unproven demand and we would rather resolve that in week two
-      than discover it in month six. Everything after it is hard costs, itemised against
-      <strong>Sumsub's published rates (checked December 24, 2026)</strong>: Basic is $149/month minimum at $1.35 per
-      verification, Compliance $299/month at $1.85. <strong>M2's $3,000 breaks down as ~$900 for six months of Sumsub
-      Basic, ~$1,000 to incorporate the Mexican entity, and ~$1,100 ring-fenced against the pending Enterprise
-      quote for Tier-4 KYB.</strong> That reserve is deliberate rather than padding: KYB is the gate on validator
-      registration, so M4 cannot be delivered as written if Tier-4 provisioning is unfunded - and Enterprise pricing
-      is the one line we genuinely cannot forecast. If the quote lands lower, the balance moves to M1's
-      security work, with your approval; if it lands higher, we re-scope rather than overrun. At our volume the Basic
-      monthly floor already covers ~110 verifications, so no separate per-check line is needed.
-      We start on Basic rather than Compliance deliberately: the delta is AML screening. Whether any AML obligation
-      applies to KUMPLY itself is part of the written legal opinion in M3; until then we upgrade the month a customer requires it, not
-      before. Six months of runway, not twelve, because this is a twelve-week programme and we would rather put the
-      money into security than pre-buy a subscription for a product still proving demand. Tier-4 <strong>KYB is Enterprise-only
-      and quoted per customer; that quote is pending</strong>, and we will re-scope against it rather than pad now.
-      Unlike the recurring identity-verification and hardening costs this grant is designed to cover, M2's $1,000
-      incorporation fee is a one-time cost we can self-fund if needed - it would come out of runway we'd rather put
-      elsewhere, delaying other non-critical spend, not blocking the milestone.
-      M3 covers the written Mexican fintech legal opinion, IMPI trademark registration, and cold-key
-      treasury setup before any fee is switched on. If the legal opinion or IMPI trademark costs turn out not to be
-      grant-eligible, that portion of M3 gets reassigned to extending M1's security scope instead - the milestone
-      still delivers, just with more hardening and less paperwork. <strong>M4</strong> covers a year of dedicated validator node hosting
-      alongside the ICM work and two pilot integrations.
-      <strong>M1 is $2,000</strong>, up from our first draft, because its scope grew: on top of the open-source tooling
-      (Slither, Aderyn, fuzzing) and the published threat model, it now funds failure detection and alerting on the
-      issuance path - the gap the incident above exposed.</p>
-    <p class="note"><strong>Sized for discretion.</strong> Milestones are independently scoped, so the plan degrades gracefully
-      if funded below the full ask: <strong>$5,000</strong> delivers M1–M2 (hardened contracts, incorporated entity, real
-      production verifications), <strong>$7,000</strong> adds mainnet fee activation and the legal opinion, and the full
-      <strong>$10,000</strong> completes L1 activation and pilot integrations. Note where the money is <em>not</em>
-      concentrated: identity-verification vendor costs are roughly <strong>20% of the total ask</strong>, and over half
-      of that is the KYB reserve, which moves to security work if it is not needed. The rest is
-      security work, a legal entity and opinion, and infrastructure that keeps a compliance L1 running. What this
-      budget deliberately does
-      <strong>not</strong> include: a formal third-party audit of the L1
-      validator manager, scoped for Retro9000 / Accelerator funding once mainnet usage proves demand. Nothing this grant
-      puts on mainnet custodies user funds. <strong>Already shipped self-funded before this application</strong> - and not
-      billed to it: the mainnet C-Chain launch of the non-custodial core (verified on Snowtrace), the full test suite with CI,
-      the published SDK on npm, and the live dashboard/demo at kumply.xyz.</p>
+    <p class="note"><strong>Where the dollars actually go.</strong> M0 costs nothing and we do it first, because unproven demand is
+      the weakest part of this application. <strong>M1, M3 and M4 pay for our engineering time</strong>: hardening, helping each team
+      integrate, and running the service while people use it. <strong>M2 pays for outside costs</strong>: ~$900 for six months of Sumsub Basic
+      ($149/month minimum at $1.35 per verification, Sumsub's published rates, checked December 24, 2026) and ~$2,100 for the
+      company, the privacy notice and the legal opinion. Those quotes are still pending. If they come in lower, the balance moves to
+      security work, with your approval; if they come in higher, we tell you before spending and adjust the scope with you.
+      The Sumsub monthly minimum already covers about 110 verifications, well above the 25 people in M4.
+      Whether any anti-money-laundering obligation applies to KUMPLY itself is part of the legal opinion.</p>
+    <p class="note"><strong>What could delay us.</strong> The company, the legal opinion and Sumsub's review depend on third parties, so they
+      start in week 1. If one of them slips, the M3 integrations keep moving on Fuji, we say so in public, and the second half of the grant waits.</p>
+    <p class="note"><strong>Two halves, so you risk less.</strong> We suggest $5,000 at the start, because the outside costs in M2 come first, and the other $5,000 only when the
+      M3 and M4 proofs are public: $2,000 and $3,000. Paying milestone by milestone also works for us. <strong>$5,000</strong> covers M1 and M2: hardened contracts and
+      the first real verification. <strong>$7,000</strong> adds two live integrations. <strong>$10,000</strong> takes it to four integrated projects and 25
+      verified people.</p>
+    <p class="note"><strong>What this budget does not include:</strong> a third-party audit. During M1 we will request quotes through the
+      <a href="https://build.avax.network/audits" target="_blank" rel="noopener noreferrer">Avalanche audit program</a>, which is free, so that the next step has a real price. Nothing this grant puts on
+      mainnet custodies user funds. <strong>Already shipped and self-funded, not billed here:</strong> the mainnet contracts, managed since
+      December 22 by a <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe that needs 2 of 3 signatures</a>; the test suite with CI;
+      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> on npm, pointing to the <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">current mainnet contracts</a>; and the live dashboard and demo.</p>
     <p class="note"><strong>Also self-funded before this application: our own review against the real Avalanche source, not just docs.</strong> Not a third-party audit.
       Checking KumplyValidatorSetManager against ava-labs/icm-contracts directly found a critical bug in our own contract that would have
       permanently blocked L1 activation - fixed, redeployed, and re-verified on Fuji. The same pass filed 3 real
@@ -745,12 +724,12 @@ export const DECK_HTML = `
       <span class="slide-num">12 / 12</span>
     </div>
     <h2>Fund the bridge from beta to production.</h2>
-    <p class="lede"><strong>We ask for $10,000 over 12 weeks, paid by milestone:</strong> M1 $2,000, M2 $3,000, M3 $2,000 and M4 $3,000. M0 costs nothing.</p>
+    <p class="lede"><strong>We ask for $10,000 over 12 weeks, in two halves:</strong> M1 $2,000, M2 $3,000, M3 $2,000 and M4 $3,000. M0 costs nothing.</p>
     <p class="lede" style="margin-top: 1rem;">
       KUMPLY is already built, tested, and live on Mainnet C-Chain as a free read-only beta - we shipped
       that ourselves. Two things stand between this beta and real production verifications, and a bootstrapped two-person team cannot pay for both on its own: <strong>production identity-verification costs</strong>
-      and a <strong>disciplined security-hardening pass</strong> before fees go live on the mainnet core. That is the first $5,000 (M1 and M2). The rest pays for the legal opinion,
-      the trademark and fee activation (M3), then L1 activation, ICM and two pilot integrations (M4).
+      and a <strong>disciplined security-hardening pass</strong> before the first real person is verified. That is the first $5,000 (M1 and M2). The other $5,000 pays for use:
+      two projects live with KUMPLY (M3), then four projects and 25 real people verified on mainnet (M4). That second half is paid only when its proof is public.
     </p>
     <div class="grid cols-2">
       <div class="cell">
@@ -973,7 +952,7 @@ export const DECK_HTML_ES = `
       <div class="flow-step">
         <span class="step-label">3 · Componer</span>
         <h3>Cualquiera verifica gratis</h3>
-        <p><code>verify(address)</code> desde cualquier contrato o el SDK (cross-L1 vía ICM está planeado, M4). Menos de un segundo, sin API keys.</p>
+        <p><code>verify(address)</code> desde cualquier contrato o el SDK (cross-L1 vía ICM está planeado). Menos de un segundo, sin API keys.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">4 · Exigir</span>
@@ -1012,8 +991,8 @@ export const DECK_HTML_ES = `
         chainId 43210, bloques de 2 segundos, token de gas KMP, allow-list de deployers con gating KYB.</p>
       </div>
       <div class="cell">
-        <h3>ICM: una primitiva de toda la red (planeado, M4)</h3>
-        <p>Planeado (M4): attestations propagadas a otras L1 de Avalanche vía Interchain Messaging, para que
+        <h3>ICM: una primitiva de toda la red (planeado)</h3>
+        <p>Planeado, después de este grant: attestations propagadas a otras L1 de Avalanche vía Interchain Messaging, para que
         una sola verificación pudiera servir a todo el ecosistema, no a una sola cadena. Todavía no implementado.</p>
       </div>
       <div class="cell">
@@ -1097,7 +1076,7 @@ export const DECK_HTML_ES = `
     <p class="lede" style="margin-top: 1.5rem;">
       <strong>Software-only por diseño:</strong> no custodial, sin rieles fiat, sin venta de token negociable.
       KMP es el token de gas de la L1, no un producto de inversión. Esta postura está diseñada para mantener a KUMPLY fuera de clasificaciones
-      financieras reguladas - una opinión legal mexicana por escrito está planeada dentro de M3, antes de activar cualquier comisión en mainnet.
+      financieras reguladas - una opinión legal mexicana por escrito está planeada dentro de M2, antes de la primera verificación real y de activar cualquier comisión en mainnet.
     </p>
   </section>
 
@@ -1113,7 +1092,7 @@ export const DECK_HTML_ES = `
       evidencia de demanda comprometida. Convertirlo en design partners nombrados - builders y startups de Avalanche,
       el comprador real de corto plazo de KUMPLY, no necesariamente una institución regulada - es el milestone M0: acotado, con fecha,
       y con costo cero en la diapositiva 11. Los 2 integradores piloto que M0 está diseñado para confirmar (hasta hoy se ha corrido un piloto técnico, ver la
-      actualización del 30 de septiembre más abajo) son los candidatos para las integraciones piloto de M4 - un solo pipeline de proof-of-concept, no dos pedidos separados.
+      actualización del 30 de septiembre más abajo) son los candidatos para las integraciones de M3 - un solo pipeline, no dos pedidos separados.
       Preferimos mostrarte el hueco antes de que lo encuentres tú.</p>
     <p class="note"><strong>Actualización, 24 de septiembre y 2 de octubre de 2026:</strong> el hueco de arriba se acaba de reducir con
       un dato real, no una proyección. Un workshop técnico en vivo sobre KYA con Team1 LatAm cerró con
@@ -1244,10 +1223,10 @@ export const DECK_HTML_ES = `
         <thead><tr><th>Milestone</th><th>Entregable</th><th>Semanas</th><th>Presupuesto</th></tr></thead>
         <tbody>
           <tr><td>M0</td><td>Validación de demanda - 5 entrevistas estructuradas con operadores de L1 de Avalanche, plataformas de pago y proveedores de KYC sirviendo a LatAm. Entregable: un documento de hallazgos publicado con citas atribuibles, más 2 integradores piloto confirmados (builders/startups de Avalanche, no necesariamente instituciones reguladas) o una decisión documentada de re-enfocar el ICP. Corre haya o no grant, y no es un gate de desembolso - M1 arranca en paralelo en la semana 1</td><td class="num">1–2</td><td class="num">$0</td></tr>
-          <tr><td>M1</td><td>Hardening de seguridad y calidad de AttestationStore + ComplianceGate: análisis estático (Slither/Aderyn), suite de fuzz + invariant tests, cobertura ampliada de edge cases, detección de fallos y alertas en el path de emisión, y un threat-model report publicado - hallazgos corregidos, todo en el repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
-          <tr><td>M2</td><td>Entidad legal mexicana incorporada (prerrequisito duro: el tier de producción de Sumsub lo requiere), luego activación de producción de Sumsub y las primeras attestations KYC reales emitidas on-chain de punta a punta. Incluye una reserva acotada para el aprovisionamiento de KYB Tier-4, del que depende el gating de validadores de M4</td><td class="num">2–6</td><td class="num">$3,000</td></tr>
-          <tr><td>M3</td><td>Activación de comisiones de emisión en Mainnet C-Chain (las lecturas siguen gratis) - la capa de lectura gratis ya está en vivo y verificada en mainnet (autofinanciada); este milestone agrega una opinión legal fintech mexicana por escrito, registro de marca ante el IMPI, migra admin/treasury a operación con cold-key, activa comisiones tras el hardening, y libera el release del SDK para mainnet en npm</td><td class="num">6–9</td><td class="num">$2,000</td></tr>
-          <tr><td>M4</td><td>Activación de validador de la L1 de KUMPLY en Fuji; integración de ICM para lecturas de attestation cross-L1; 2 integraciones piloto generando actividad en mainnet</td><td class="num">9–12</td><td class="num">$3,000</td></tr>
+          <tr><td>M1</td><td>Hardening de seguridad de AttestationStore + ComplianceGate: análisis estático (Slither/Aderyn), pruebas de fuzz + invariantes en CI, y una alerta cuando una attestation no se logra emitir. <strong>Prueba:</strong> un reporte público de threat model con cada hallazgo corregido o explicado, todo en el repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
+          <tr><td>M2</td><td>Listos para personas reales: empresa en México, aviso de privacidad completo, opinión legal por escrito y Sumsub en producción. No se verifica a ninguna persona real antes de tener el aviso de privacidad y la opinión. <strong>Prueba:</strong> la primera attestation KYC real en Mainnet C-Chain, con su transacción</td><td class="num">1–7</td><td class="num">$3,000</td></tr>
+          <tr><td>M3</td><td>2 proyectos ajenos al equipo revisan KUMPLY en su producto en vivo, al menos 1 en mainnet. El piloto de septiembre en Fuji no cuenta por sí solo. <strong>Prueba:</strong> su enlace público y transacciones desde wallets que no son nuestras</td><td class="num">4–9</td><td class="num">$2,000</td></tr>
+          <tr><td>M4</td><td>Uso real: 4 proyectos integrados en total y 25 personas reales verificadas en mainnet, ninguna del equipo. <strong>Prueba:</strong> attestations on-chain y un reporte público de resultados, incluido lo que no funcionó</td><td class="num">8–12</td><td class="num">$3,000</td></tr>
         </tbody>
       </table>
     </div>
@@ -1257,11 +1236,11 @@ export const DECK_HTML_ES = `
       "todavía no": sin fondos reales en juego hoy, revisar cuando terceros puedan publicar agentes pagados en la
       plataforma. Eso en sí es un hallazgo real de M0, no un tropiezo. Lo que falta al 24 de diciembre de 2026: el documento de hallazgos no se
       ha publicado y uno de los dos integradores piloto está por confirmarse. Las semanas de la tabla se cuentan desde la aprobación.</p>
-    <p class="note"><strong>Actualización, 24 de diciembre de 2026: parte de M3 ya está hecha, con fondos propios.</strong> El 22 de diciembre el admin de los
-      dos contratos de mainnet pasó de una sola llave a una <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe que necesita 2 de 3 firmas</a>, y
-      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> en npm ya apunta a los
-      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">contratos actuales de mainnet</a>. Lo que M3 todavía tiene que entregar: la opinión legal por escrito, el registro de marca ante el
-      IMPI, la configuración de treasury y encender la comisión de emisión. Lo decimos para que puedas pesar M3 con los hechos de hoy.</p>
+    <p class="note"><strong>Plan actualizado el 24 de diciembre de 2026: mismo monto, mismas 12 semanas, pruebas más claras.</strong> Revisamos
+      nuestros milestones como lo haría quien evalúa un grant y cambiamos tres cosas. La opinión legal pasó de M3 a M2, para que llegue
+      antes de la primera verificación real. M3 y M4 ahora pagan por proyectos y personas que usan KUMPLY. La activación de la L1, ICM, la
+      comisión de emisión, la marca y la verificación de empresas (KYB) quedan fuera de este grant: siguen en nuestro roadmap y las
+      retomamos cuando un integrador las necesite.</p>
     <p class="note"><strong>M1 no es teórico - aquí hay uno que encontramos mientras preparábamos esta aplicación.</strong>
       Una verificación de identidad aprobada no logró producir su credencial on-chain. La causa: el RPC público de Fuji
       devolvió intermitentemente una estimación de gas de ~9.3&times;10<sup>15</sup>, muy por encima del límite de bloque, así que la emisión revirtió
@@ -1269,46 +1248,25 @@ export const DECK_HTML_ES = `
       no fue la mala estimación - fue que el fallo era <strong>silencioso</strong>. Ese es exactamente el tipo de trabajo que
       financia M1: no solo análisis estático, sino detección y alertas para que una attestation perdida aparezca de inmediato
       en vez de parecer un spinner colgado.</p>
-    <p class="note"><strong>A dónde va realmente el dinero.</strong> M0 no cuesta nada salvo secuenciación - es lo primero que
-      hacemos, porque la parte más débil de esta aplicación es la demanda no comprobada y preferimos resolverla en la semana dos
-      que descubrirla en el mes seis. Todo lo que sigue son costos duros, desglosados contra las
-      <strong>tarifas publicadas de Sumsub (revisadas el 24 de diciembre de 2026)</strong>: Basic es $149/mes mínimo a $1.35 por
-      verificación, Compliance $299/mes a $1.85. <strong>Los $3,000 de M2 se desglosan en ~$900 para seis meses de Sumsub
-      Basic, ~$1,000 para incorporar la entidad mexicana, y ~$1,100 acotados contra la cotización pendiente de Enterprise
-      para KYB Tier-4.</strong> Esa reserva es deliberada, no relleno: KYB es el gate para el registro de validadores, así que
-      M4 no se puede entregar tal como está diseñado si el aprovisionamiento de Tier-4 no está financiado - y el precio de Enterprise
-      es la única línea que genuinamente no podemos pronosticar. Si la cotización sale más baja, el saldo pasa al trabajo de
-      seguridad de M1, con tu aprobación; si sale más alta, re-acotamos el alcance en vez de sobrepasarnos. A nuestro volumen, el piso mensual
-      de Basic ya cubre ~110 verificaciones, así que no hace falta una línea aparte por consulta.
-      Empezamos en Basic y no en Compliance a propósito: la diferencia es la revisión antilavado. Si a KUMPLY le aplica
-      alguna obligación antilavado es parte de la opinión legal por escrito de M3; mientras tanto, subimos de plan el mes en que un cliente lo pida, no antes. Seis meses de
-      runway, no doce, porque este es un programa de doce semanas y preferimos poner ese dinero en seguridad que prepagar una
-      suscripción para un producto que todavía está probando demanda. El KYB Tier-4 es <strong>solo Enterprise y se cotiza
-      por cliente; esa cotización está pendiente</strong>, y re-acotaremos contra ella en vez de rellenar ahora.
-      A diferencia de los costos recurrentes de verificación de identidad y hardening que este grant está diseñado
-      para cubrir, los $1,000 de incorporación en M2 son un gasto único que podemos autofinanciar si hace falta -
-      saldría de runway que preferiríamos usar en otra cosa, retrasando gasto no crítico, no bloqueando el milestone.
-      M3 cubre la opinión legal fintech mexicana por escrito, el registro de marca ante el IMPI, y la configuración
-      de treasury con cold-key antes de activar cualquier comisión. Si la opinión legal o el registro de marca ante
-      el IMPI resultan no ser elegibles para el grant, esa porción de M3 se reasigna a extender el alcance de
-      seguridad de M1 - el milestone se sigue entregando, solo con más hardening y menos papeleo. <strong>M4</strong> cubre un año de hosting dedicado del nodo
-      validador junto con el trabajo de ICM y dos integraciones piloto.
-      <strong>M1 es $2,000</strong>, más que nuestro primer borrador, porque su alcance creció: además del tooling open-source
-      (Slither, Aderyn, fuzzing) y el threat model publicado, ahora financia detección y alertas de fallos en el
-      path de emisión - el hueco que expuso el incidente de arriba.</p>
-    <p class="note"><strong>Diseñado para discreción.</strong> Los milestones están acotados de forma independiente, así que el plan se degrada con gracia
-      si se financia por debajo del pedido completo: <strong>$5,000</strong> entrega M1–M2 (contratos endurecidos, entidad incorporada, verificaciones
-      reales de producción), <strong>$7,000</strong> agrega activación de comisiones en mainnet y la opinión legal, y el
-      <strong>$10,000</strong> completo completa la activación de la L1 e integraciones piloto. Nota dónde el dinero <em>no</em> se
-      concentra: los costos del proveedor de verificación de identidad son aproximadamente el <strong>20% del pedido total</strong>, y más de la mitad
-      de eso es la reserva de KYB, que pasa a trabajo de seguridad si no hace falta. El resto es
-      trabajo de seguridad, una entidad legal y su opinión, e infraestructura que mantiene corriendo una L1 de compliance. Lo que este
-      presupuesto deliberadamente
-      <strong>no</strong> incluye: una auditoría formal de terceros del gestor de validadores de la L1,
-      acotada para financiamiento de Retro9000 / Accelerator una vez que el uso en mainnet demuestre demanda. Nada de lo que financia este grant
-      pone fondos de usuarios bajo custodia en mainnet. <strong>Ya enviado y autofinanciado antes de esta aplicación</strong> - y no
-      facturado a ella: el lanzamiento en Mainnet C-Chain del núcleo no-custodial (verificado en Snowtrace), la suite completa de tests con CI,
-      el SDK publicado en npm, y el dashboard/demo en vivo en kumply.xyz.</p>
+    <p class="note"><strong>A dónde va realmente el dinero.</strong> M0 no cuesta nada y lo hacemos primero, porque la demanda no comprobada es
+      la parte más débil de esta aplicación. <strong>M1, M3 y M4 pagan nuestro tiempo de ingeniería</strong>: el hardening, ayudar a cada equipo a
+      integrarse y operar el servicio mientras la gente lo usa. <strong>M2 paga costos externos</strong>: ~$900 por seis meses de Sumsub Basic
+      ($149/mes mínimo a $1.35 por verificación, tarifas publicadas de Sumsub, revisadas el 24 de diciembre de 2026) y ~$2,100 para la
+      empresa, el aviso de privacidad y la opinión legal. Esas cotizaciones siguen pendientes. Si salen más bajas, el saldo pasa a trabajo de
+      seguridad, con tu aprobación; si salen más altas, te avisamos antes de gastar y ajustamos el alcance contigo.
+      El mínimo mensual de Sumsub ya cubre unas 110 verificaciones, muy por encima de las 25 personas de M4.
+      Si a KUMPLY le aplica alguna obligación antilavado es parte de la opinión legal.</p>
+    <p class="note"><strong>Qué nos puede retrasar.</strong> La empresa, la opinión legal y la revisión de Sumsub dependen de terceros, así que
+      empiezan en la semana 1. Si una se atrasa, las integraciones de M3 siguen avanzando en Fuji, lo decimos en público, y la segunda mitad del grant espera.</p>
+    <p class="note"><strong>Dos mitades, para que arriesgues menos.</strong> Sugerimos $5,000 al inicio, porque los costos externos de M2 van primero, y los otros $5,000 solo cuando las
+      pruebas de M3 y M4 sean públicas: $2,000 y $3,000. También nos funciona que paguen milestone por milestone. <strong>$5,000</strong> cubren M1 y M2: contratos endurecidos y
+      la primera verificación real. <strong>$7,000</strong> agregan dos integraciones en vivo. <strong>$10,000</strong> lo llevan a cuatro proyectos integrados y 25
+      personas verificadas.</p>
+    <p class="note"><strong>Lo que este presupuesto no incluye:</strong> una auditoría de terceros. Durante M1 pediremos cotizaciones en el
+      <a href="https://build.avax.network/audits" target="_blank" rel="noopener noreferrer">programa de auditorías de Avalanche</a>, que es gratis, para que el siguiente paso tenga un precio real. Nada de lo que financia este grant pone
+      fondos de usuarios bajo custodia en mainnet. <strong>Ya enviado y autofinanciado, sin cobrarlo aquí:</strong> los contratos de mainnet, administrados desde el
+      22 de diciembre por una <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe que necesita 2 de 3 firmas</a>; la suite de pruebas con CI;
+      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> en npm, que apunta a los <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">contratos actuales de mainnet</a>; y el dashboard y la demo en vivo.</p>
     <p class="note"><strong>También autofinanciado antes de esta aplicación: una revisión nuestra contra el código fuente real de Avalanche, no solo la documentación.</strong> No es una auditoría de terceros.
       Revisar KumplyValidatorSetManager directamente contra ava-labs/icm-contracts encontró un bug crítico en nuestro propio contrato que hubiera
       bloqueado permanentemente la activación de la L1 - corregido, redesplegado, y re-verificado en Fuji. El mismo proceso reportó 3 bugs
@@ -1333,12 +1291,12 @@ export const DECK_HTML_ES = `
       <span class="slide-num">12 / 12</span>
     </div>
     <h2>Financia el puente de beta a producción.</h2>
-    <p class="lede"><strong>Pedimos $10,000 para 12 semanas, pagados por milestone:</strong> M1 $2,000, M2 $3,000, M3 $2,000 y M4 $3,000. M0 no cuesta nada.</p>
+    <p class="lede"><strong>Pedimos $10,000 para 12 semanas, en dos mitades:</strong> M1 $2,000, M2 $3,000, M3 $2,000 y M4 $3,000. M0 no cuesta nada.</p>
     <p class="lede" style="margin-top: 1rem;">
       KUMPLY ya está construido, probado, y en vivo en Mainnet C-Chain como beta gratuita de solo lectura - eso lo
       enviamos nosotros mismos. Dos cosas separan esta beta de las verificaciones reales de producción, y un equipo de dos personas autofinanciado no puede pagar ambas por su cuenta: <strong>los costos de verificación de identidad en producción</strong>
-      y un <strong>proceso disciplinado de hardening de seguridad</strong> antes de que las comisiones se activen en el núcleo de mainnet. Esos son los primeros $5,000 (M1 y M2). El resto paga la opinión legal,
-      la marca y la activación de comisiones (M3), y después la activación de la L1, ICM y dos integraciones piloto (M4).
+      y un <strong>proceso disciplinado de hardening de seguridad</strong> antes de verificar a la primera persona real. Esos son los primeros $5,000 (M1 y M2). Los otros $5,000 pagan por uso:
+      dos proyectos en vivo con KUMPLY (M3), y después cuatro proyectos y 25 personas reales verificadas en mainnet (M4). Esa segunda mitad se paga solo cuando su prueba es pública.
     </p>
     <div class="grid cols-2">
       <div class="cell">
