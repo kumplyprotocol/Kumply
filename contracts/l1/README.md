@@ -1,6 +1,6 @@
 # KUMPLY Compliance L1 — Configuration
 
-This folder contains everything needed to spin up the **KUMPLY Compliance L1** on the Avalanche network using Avalanche CLI. All files conform to **ACP-77** (Reinventing Subnets) and **ACP-99** (ValidatorSetManager).
+This folder holds the genesis, configuration and node image of the **KUMPLY Compliance L1**. The design follows **ACP-77** (Reinventing Subnets) and **ACP-99** (ValidatorSetManager).
 
 > **Status:** Chain registered on Fuji · not activated · no validators
 
@@ -15,7 +15,9 @@ This folder contains everything needed to spin up the **KUMPLY Compliance L1** o
 | `genesis.json` | Subnet-EVM genesis state — chain ID, fee config, allocations, Warp config | [Subnet-EVM docs](https://build.avax.network/docs/nodes/chain-configs/avalanche-l1s/subnet-evm) |
 | `l1-config.json` | KUMPLY-specific L1 metadata — validator set, consensus, compliance hooks | [L1 configs](https://build.avax.network/docs/nodes/chain-configs/avalanche-l1s/avalanche-l1-configs) |
 | `subnet-config.json` | Per-chain runtime config for AvalancheGo validators | [Chain configs](https://build.avax.network/docs/nodes/chain-configs/primary-network/c-chain) |
-| `../scripts/deploy-l1.sh` | One-shot deployment script (Avalanche CLI) | [Avalanche CLI](https://build.avax.network/docs/tooling/avalanche-sdk/interchain/getting-started) |
+| `../scripts/deploy-l1.sh` | Script used with Avalanche CLI in May 2026. The step that reads the IDs is broken: see the note inside it | [Avalanche CLI source](https://github.com/ava-labs/avalanche-cli) |
+| `.deployment/` | What was registered on Fuji: IDs, and the genesis without comments | |
+| `node/` | Validator node image | [node/README.md](node/README.md) |
 | `../scripts/deploy-validator-manager.ts` | Hardhat script to deploy `KumplyValidatorSetManager.sol` | [ACP-99](https://build.avax.network/docs/acps/99-validatorsetmanager-contract) |
 
 ---
@@ -25,7 +27,7 @@ This folder contains everything needed to spin up the **KUMPLY Compliance L1** o
 - **Name:** KUMPLY Compliance L1
 - **Symbol:** KMP
 - **Chain ID:** 43210. This is the genesis registered on Fuji (see `.deployment/deployment.json`). The mainnet genesis is redefined by governance before launch (see the [litepaper roadmap](../../LITEPAPER.md)).
-- **VM:** Subnet-EVM v0.7.0
+- **VM:** Subnet-EVM. The config was written for v0.7.0; the node image was tested with v0.8.0
 - **Gas token:** KMP
 - **Consensus:** Snowman (k=20, β=15, ACP-77 compliant)
 - **Block time:** 2s target
@@ -36,30 +38,34 @@ This folder contains everything needed to spin up the **KUMPLY Compliance L1** o
 
 ### Why these parameters?
 
-1. **Quorum 67%** in `warpConfig` — required for Avalanche Warp Messages to the P-Chain (ACP-77 §"Validator manager contracts" minimum).
-2. **`contractDeployerAllowList` enabled** — only KYB-verified institutions can deploy contracts on the L1 (resolved off-chain at chain bootstrap by Hardhat deploy script).
+1. **Quorum 67%** in `warpConfig` — the share of stake that must sign a Warp message before this chain accepts it. The P-Chain applies the same 67% to the messages it receives (ACP-77).
+2. **`contractDeployerAllowList` enabled** — only KYB-verified institutions can deploy contracts on the L1. KYB is checked off-chain and an admin adds each address to the list; the genesis starts with one admin, the KUMPLY deployer.
 3. **`txAllowList` disabled** — any wallet can transact (we don't gate at the network level; gating happens at the application level via `ComplianceGate.sol`).
 4. **PoA validator set** — initially run by KUMPLY Protocol, with KYB-verified institutional validators onboarding into open slots. PoS migration via ACP-99 ValidatorManager contract upgrade path is supported.
-5. **`requirePrimaryNetworkSigners: true`** — ACP-77 requirement so the L1 can use the Primary Network's Warp signature aggregation.
+5. **`requirePrimaryNetworkSigners: true`** — Warp messages that come from the C-Chain are checked against the Primary Network's validators, not only this L1's own set. It is our choice, not an ACP-77 requirement; messages from the P-Chain do not need it.
 
 ---
 
 ## Deployment flow
 
+**Done on Fuji.** The chain was registered on 17 May 2026 with Avalanche CLI, and `KumplyValidatorSetManager` is deployed on C-Chain. The IDs are in `.deployment/deployment.json`.
+
 ```bash
-# 1) Create the L1 on Fuji testnet
+# How they were created. Do not run this again for the same chain.
 avalanche blockchain create kumply-l1 --evm --genesis ./genesis.json
 avalanche blockchain deploy kumply-l1 --testnet
-
-# 2) Capture SubnetID from output, then deploy the ValidatorSetManager on C-Chain
-pnpm hardhat run scripts/deploy-validator-manager.ts --network fuji
-
-# 3) Subscribe the manager to the P-Chain via Warp
-# (handled automatically by Avalanche CLI when validators register)
-
-# 4) Have institutional validators register via initiateValidatorRegistration()
-#    Each validator MUST hold a valid Tier-4 (KYB) attestation in AttestationStore
+pnpm --filter @kumply/contracts exec hardhat run scripts/deploy-validator-manager.ts --network fuji
 ```
+
+**Still to do, in this order:**
+
+1. Update the node image to the AvalancheGo version Fuji requires on that day.
+2. Redeploy the manager from the current source, which requires exactly Tier 4.
+3. Convert the subnet to an L1 with `ConvertSubnetToL1Tx`, pointing the P-Chain at the new manager.
+4. Call `initializeValidatorSet` on the manager with the P-Chain's answer.
+5. Validators register with `initiateValidatorRegistration()`. Each one needs a valid Tier 4 (KYB) attestation.
+
+> Avalanche's documentation now covers these P-Chain operations with [Platform CLI](https://build.avax.network/docs/tooling/platform-cli) (checked 24 December 2026). Check the commands there before step 3.
 
 ---
 

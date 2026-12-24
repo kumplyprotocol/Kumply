@@ -14,7 +14,7 @@ KUMPLY provides non-custodial, on-chain identity verification (KYC/KYB/KYA) for 
 
 ## 🌐 Live Contracts
 
-All contracts are deployed and verified. The full test suite (contracts, SDK, CLI, MCP, API and site) runs on every push.
+All contracts are deployed and verified. The full test suite (contracts, SDK, CLI, MCP, API and site) runs on every pull request and every push to `main`.
 
 ### Mainnet C-Chain (read-only beta)
 
@@ -134,7 +134,10 @@ kumply/
 
 ## 🧪 Tests
 
+Build the SDK once first: the API and the site import it.
+
 ```bash
+pnpm --filter @kumply/sdk build        # needed once after pnpm install
 pnpm test                              # everything
 pnpm --filter @kumply/contracts test   # Hardhat + Chai
 pnpm --filter @kumply/sdk test         # Vitest
@@ -164,7 +167,7 @@ The same review, over three passes, also verified and filed real gaps upstream i
 
 Also checked, with nothing genuine to report: `kyc-aml-integration`, `subnet-governance`, `security`, `audit`, `contract-verification`, `viem`, OpenZeppelin `contracts`, and `ava-labs/precompile-evm`. "Nothing found" was treated as a valid, honest result throughout, not a gap to force-fill.
 
-**Post-quantum signature, checked in Ava Labs' own tests (14 December 2026).** Ava Labs is developing a proposed ML-DSA precompile for the EVM. Its author merged two signatures made with our TypeScript library (`@noble/post-quantum`) into the precompile's test vectors: [ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335), merge commit [`1521175`](https://github.com/ava-labs/libevm/commit/1521175495a240e4e010e15bf869c97ac0d05c6f). One is a real KUMPLY attestation signature, published on Fuji in [`0x371ba0ed...`](https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f). He [wrote](https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959): "I'm really glad to see that it works with an independent code base."
+**Post-quantum signature, checked in Ava Labs' own tests (14 December 2026).** Ava Labs is developing a proposed ML-DSA precompile for the EVM. Its author merged two signatures made with our TypeScript library (`@noble/post-quantum`) into the precompile's test vectors: [ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335), merge commit [`1521175`](https://github.com/ava-labs/libevm/commit/1521175495a240e4e010e15bf869c97ac0d05c6f). One is a real KUMPLY attestation signature, published on Fuji in [`0x371ba0ed...`](https://testnet.snowtrace.io/tx/0x371ba0eda352e72c527eebf201d81d19da725ca16cb0dd02825a72a36759b68f). The author [wrote](https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959): "I'm really glad to see that it works with an independent code base."
 
 What this does not mean: it was merged into the author's work branch, not libevm's main branch. The precompile is experimental and not active on C-Chain or Fuji. Our post-quantum signatures are a Fuji demo, and they protect the attestation record, not the wallet. It is a code contribution, not an Ava Labs audit or endorsement of KUMPLY. Writeup: [kumply.xyz/blog](https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile).
 
@@ -180,12 +183,18 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 | [L1.md](L1.md) | KUMPLY Compliance L1 design and deployment path |
 | [docs/diagrams/architecture.md](docs/diagrams/architecture.md) | Mermaid architecture diagrams |
 | [contracts/l1/README.md](contracts/l1/README.md) | L1 genesis and node operation |
-| [packages/sdk/README.md](packages/sdk/README.md) | SDK API reference |
+| [contracts/l1/node/README.md](contracts/l1/node/README.md) | Validator node image and what to update before activation |
+| [packages/sdk/README.md](packages/sdk/README.md) | SDK API reference ([changelog](packages/sdk/CHANGELOG.md)) |
+| [packages/cli/README.md](packages/cli/README.md) | Command line tool: commands, options and exit codes |
+| [packages/mcp/README.md](packages/mcp/README.md) | MCP server: setup and tools |
+| [examples/quill-safe](examples/quill-safe) | Our test of a Safe with a post-quantum owner issuing an attestation |
+| [examples/private-credential](examples/private-credential) | Experiment: prove age and level without sharing them |
 | [apps/api/openapi.yaml](apps/api/openapi.yaml) | OpenAPI 3.1 spec for the REST API |
 | [kumply.xyz/llms.txt](https://kumply.xyz/llms.txt) | Summary for AI assistants: rules, snippets, addresses and links |
 | [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/avalanche-ecosystem-audit-2026-08-17.md) | Our own review of the contracts and docs against official Avalanche tooling (not a formal third-party audit) |
 | [docs/AI-USAGE.md](docs/AI-USAGE.md) | AI-assistance disclosure |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, tests, commit style, PRs |
+| [SETUP.md](SETUP.md) | Optional: Avalanche reference repos for reviews, and their licenses |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 |
 
@@ -194,7 +203,8 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 - Website: [kumply.xyz](https://kumply.xyz). Docs: [kumply.xyz/docs](https://kumply.xyz/docs). Developers: [kumply.xyz/developers](https://kumply.xyz/developers). Tiers: [kumply.xyz/tiers](https://kumply.xyz/tiers)
 - SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (`isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0, current mainnet addresses since 1.7.1; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
 - CLI on npm: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli). MCP server on npm: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
-- X: [@kumplyavax](https://x.com/kumplyavax)
+- Try it: [check a wallet](https://kumply.xyz/check), [demo](https://kumply.xyz/demo), [dashboard](https://kumply.xyz/dashboard), [network status](https://kumply.xyz/network). Grant deck: [kumply.xyz/pitch](https://kumply.xyz/pitch)
+- Contact: hello@kumply.xyz. X: [@kumplyavax](https://x.com/kumplyavax). [Discord](https://discord.gg/fuSpmPa9dc). [Telegram](https://t.me/+1X7jBa3Avb84NWU5)
 
 ## 🚀 Getting Started
 
@@ -213,19 +223,20 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 2. Install dependencies:
    ```bash
    pnpm install
+   pnpm --filter @kumply/sdk build   # the site and the API import the SDK
    ```
 
-3. Setup environment variables:
-   ```bash
-   cp .env.example .env
-   # Add your specific keys (WalletConnect ID, Sumsub credentials if running locally)
-   ```
-
-4. Run the development server:
+3. Run the site:
    ```bash
    pnpm dev
    ```
-   *The frontend will be available at `http://localhost:3000`*
+   It opens at `http://localhost:3000`. The pages that only read the chain work with no configuration.
+
+4. To work on the API, the contracts or the verification flow, set your own keys:
+   ```bash
+   cp .env.example .env              # contracts and API; never commit it
+   ```
+   The site reads its variables from `apps/web/.env.local`, not from the root `.env`: see [apps/web/README.md](apps/web/README.md).
 
 ## 🔐 For Developers: Using the Kumply SDK
 
@@ -312,10 +323,10 @@ Official Avalanche documentation and ACPs (Avalanche Community Proposals) used i
 
 ## 🤝 Program Participation
 
-KUMPLY's application to Avalanche's **Team1 Mini Grants** program went in
-through a real channel: the founding team includes an official Team1 LatAm
-collaborator. Applied, decision still pending — not claimed as an award
-here.
+We applied to the **Team1 Mini Grants** program in September 2026 and have no
+decision yet, so we do not claim it as an award. Both founders are Team1 LatAm
+members. What we asked for and how it would be spent:
+[kumply.xyz/pitch](https://kumply.xyz/pitch).
 
 ## 📄 License
 

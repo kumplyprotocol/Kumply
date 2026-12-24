@@ -136,7 +136,7 @@ const r = await client.checkPqAttestation(address, bundle, { pqKeyRegistryAddres
 if (r.attestation !== "active") {
   // expired, revoked or never issued: stop here, whatever r.pq says
 }
-r.pq; // "valid" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable"
+r.pq; // "valid" | "stale" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable"
 ```
 
 A signature counts only if it comes from the key pinned in `PQ_ISSUER_KEYS` for the verifier that issued the record, and that key is the first one the verifier registered on-chain. Needs Node >= 20.19 or a bundler.
