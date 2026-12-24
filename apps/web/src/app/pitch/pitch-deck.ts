@@ -361,6 +361,8 @@ export const DECK_HTML = `
         <h3>Interactive demo</h3>
         <p>Three scenarios (DeFi pool, RWA transfer, agent marketplace) reading demo attestations live from the Fuji contracts - no login, no wallet needed.</p>
         <p class="proof" style="margin-top: 0.6rem;"><a href="https://kumply.xyz/demo">kumply.xyz/demo</a></p>
+        <p style="margin-top: 0.6rem;">Avalanche City, our own racing game, reads KUMPLY through the SDK to show which AI drivers are verified on Fuji. It is ours, so it does not count toward M3 or M4.</p>
+        <p class="proof" style="margin-top: 0.4rem;"><a href="https://www.avalanchecity.fun/play" target="_blank" rel="noopener noreferrer">avalanchecity.fun/play</a></p>
       </div>
     </div>
     <p class="note"><strong>Honest status:</strong> the non-custodial core (AttestationStore + ComplianceGate) is live and verified on
@@ -369,7 +371,7 @@ export const DECK_HTML = `
       <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe that needs 2 of 3 signatures</a> instead of a single key, the read fee has a hard cap in the contract, and any change to it waits 7 days.
       Identity checks currently run on Sumsub's sandbox tier.
       The KUMPLY L1 is registered on Fuji, not yet activated, with no validators - live status at <a href="https://kumply.xyz/l1">kumply.xyz/l1</a>.
-      Production identity checks and mainnet fee activation are exactly what this grant funds - see slide 11.</p>
+      Production identity checks and the first real users on mainnet are what this grant funds - see slide 11.</p>
   </section>
 
   <!-- 05 · How it works -->
@@ -920,6 +922,8 @@ export const DECK_HTML_ES = `
         <h3>Demo interactivo</h3>
         <p>Tres escenarios (pool DeFi, transferencia RWA, marketplace de agentes) que leen attestations de demo en vivo desde los contratos de Fuji - sin login, sin wallet.</p>
         <p class="proof" style="margin-top: 0.6rem;"><a href="https://kumply.xyz/demo">kumply.xyz/demo</a></p>
+        <p style="margin-top: 0.6rem;">Avalanche City, nuestro propio juego de carreras, lee KUMPLY con el SDK para mostrar qué pilotos de IA están verificados en Fuji. Es nuestro, así que no cuenta para M3 ni M4.</p>
+        <p class="proof" style="margin-top: 0.4rem;"><a href="https://www.avalanchecity.fun/play" target="_blank" rel="noopener noreferrer">avalanchecity.fun/play</a></p>
       </div>
     </div>
     <p class="note"><strong>Estado honesto:</strong> el núcleo no-custodial (AttestationStore + ComplianceGate) está en vivo y verificado en
@@ -928,7 +932,7 @@ export const DECK_HTML_ES = `
       <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe que necesita 2 de 3 firmas</a> en vez de una sola llave, la comisión de lectura tiene un tope fijo en el contrato y cualquier cambio espera 7 días.
       Las verificaciones de identidad corren hoy en el tier sandbox de Sumsub.
       La L1 de KUMPLY está registrada en Fuji, todavía sin activar y sin validadores - estado en vivo en <a href="https://kumply.xyz/l1">kumply.xyz/l1</a>.
-      Verificaciones de identidad en producción y activación de comisiones en mainnet es exactamente lo que financia este grant - ver diapositiva 11.</p>
+      Las verificaciones de identidad en producción y los primeros usuarios reales en mainnet son lo que financia este grant - ver diapositiva 11.</p>
   </section>
 
   <!-- 05 · Cómo funciona -->
