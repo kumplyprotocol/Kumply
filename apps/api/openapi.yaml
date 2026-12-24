@@ -375,15 +375,15 @@ paths:
                 $ref: "#/components/schemas/AttestationResult"
               examples:
                 verified:
-                  summary: Verified user (Tier 3)
+                  summary: Verified business (Tier 4), KUMPLY's demo address on Fuji
                   value:
                     address: "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076"
                     verified: true
-                    tier: 3
-                    timestamp: 1715000000
-                    expiry: 1746536000
-                    issuedDate: "2025-05-06T14:00:00.000Z"
-                    expiryDate: "2026-05-06T14:00:00.000Z"
+                    tier: 4
+                    timestamp: 1784251281
+                    expiry: 1815787272
+                    issuedDate: "2026-07-17T01:21:21.000Z"
+                    expiryDate: "2027-07-17T01:21:12.000Z"
                 unverified:
                   summary: Unverified address
                   value:

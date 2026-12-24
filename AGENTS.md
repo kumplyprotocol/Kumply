@@ -15,7 +15,7 @@ and `.claude/commands/`, `playbooks/`) and internal planning notes are
 gitignored on purpose and kept outside this repo. Never copy content from
 them into a tracked file. If something there needs to be public, rewrite it
 for a public audience first (see `docs/AI-USAGE.md` and the README's
-"Security & Engineering Rigor" section for the pattern already used).
+"Security Reviews by the Team" section for the pattern already used).
 
 ## Solidity
 

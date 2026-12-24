@@ -17,7 +17,7 @@ We aim to acknowledge reports within 3 business days and to keep you updated unt
 ## Scope
 
 - Smart contracts in `contracts/contracts/`, including the deployments listed in the README (Fuji and Mainnet C-Chain).
-- `@kumply/sdk` on npm.
+- `@kumply/sdk`, `@kumply/cli` and `@kumply/mcp` on npm.
 - The API (`kumply-api.fly.dev`) and the site (`kumply.xyz`).
 
 Contracts on Mainnet C-Chain run as a read-only beta with `verificationFee = 0`. The deployed contracts are not upgradeable, so a fix may mean a redeploy.

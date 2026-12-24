@@ -15,8 +15,7 @@
     "deploy:fuji": "cd contracts && npx hardhat run scripts/deploy.ts --network fuji",
     "deploy:mainnet": "cd contracts && npx hardhat run scripts/deploy.ts --network avalanche",
     "verify:mainnet": "cd contracts && npx hardhat run scripts/verify-contracts.ts --network avalanche",
-    "lint": "pnpm -r lint",
-    "format": "pnpm -r format"
+    "lint": "pnpm -r lint"
   },
   "devDependencies": {
     "next": "16.2.6"
