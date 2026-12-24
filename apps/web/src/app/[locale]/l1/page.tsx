@@ -15,7 +15,7 @@ const FOUNDING_VALIDATORS = [
 const ACP_REFERENCES = [
   { id: "ACP-77",  title: "Reinventing Subnets",          href: "https://build.avax.network/docs/acps/77-reinventing-subnets" },
   { id: "ACP-99",  title: "ValidatorSetManager Contract", href: "https://build.avax.network/docs/acps/99-validatorsetmanager-contract" },
-  { id: "ACP-83",  title: "Dynamic Multidim Fees",        href: "https://build.avax.network/docs/acps/83-dynamic-multidimensional-fees" },
+  { id: "ACP-103", title: "Dynamic Fees",                 href: "https://build.avax.network/docs/acps/103-dynamic-fees" },
   { id: "ACP-30",  title: "Avalanche Warp x EVM",         href: "https://build.avax.network/docs/acps/30-avalanche-warp-x-evm" },
 ];
 
