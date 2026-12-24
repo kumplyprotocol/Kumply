@@ -689,13 +689,13 @@ export const DECK_HTML = `
       Basic, ~$1,000 to incorporate the Mexican entity, and ~$1,100 ring-fenced against the pending Enterprise
       quote for Tier-4 KYB.</strong> That reserve is deliberate rather than padding: KYB is the gate on validator
       registration, so M4 cannot be delivered as written if Tier-4 provisioning is unfunded - and Enterprise pricing
-      is the one line we genuinely cannot forecast. If the quote lands lower, the balance goes back or gets
-      reallocated with your approval; if it lands higher, we re-scope rather than overrun. At our volume the Basic
+      is the one line we genuinely cannot forecast. If the quote lands lower, the balance moves to M1's
+      security work, with your approval; if it lands higher, we re-scope rather than overrun. At our volume the Basic
       monthly floor already covers ~110 verifications, so no separate per-check line is needed.
       We start on Basic rather than Compliance deliberately: the delta is AML screening. Whether any AML obligation
       applies to KUMPLY itself is part of the written legal opinion in M3; until then we upgrade the month a customer requires it, not
-      before. Six months of runway, not twelve, because this is a twelve-week programme and we would rather return
-      unspent scope than pre-buy a subscription for a product still proving demand. Tier-4 <strong>KYB is Enterprise-only
+      before. Six months of runway, not twelve, because this is a twelve-week programme and we would rather put the
+      money into security than pre-buy a subscription for a product still proving demand. Tier-4 <strong>KYB is Enterprise-only
       and quoted per customer; that quote is pending</strong>, and we will re-scope against it rather than pad now.
       Unlike the recurring identity-verification and hardening costs this grant is designed to cover, M2's $1,000
       incorporation fee is a one-time cost we can self-fund if needed - it would come out of runway we'd rather put
@@ -713,7 +713,7 @@ export const DECK_HTML = `
       production verifications), <strong>$7,000</strong> adds mainnet fee activation and the legal opinion, and the full
       <strong>$10,000</strong> completes L1 activation and pilot integrations. Note where the money is <em>not</em>
       concentrated: identity-verification vendor costs are roughly <strong>20% of the total ask</strong>, and over half
-      of that is the returnable KYB reserve. The rest is
+      of that is the KYB reserve, which moves to security work if it is not needed. The rest is
       security work, a legal entity and opinion, and infrastructure that keeps a compliance L1 running. What this
       budget deliberately does
       <strong>not</strong> include: a formal third-party audit of the L1
@@ -1277,12 +1277,12 @@ export const DECK_HTML_ES = `
       Basic, ~$1,000 para incorporar la entidad mexicana, y ~$1,100 acotados contra la cotización pendiente de Enterprise
       para KYB Tier-4.</strong> Esa reserva es deliberada, no relleno: KYB es el gate para el registro de validadores, así que
       M4 no se puede entregar tal como está diseñado si el aprovisionamiento de Tier-4 no está financiado - y el precio de Enterprise
-      es la única línea que genuinamente no podemos pronosticar. Si la cotización sale más baja, el saldo se regresa o se
-      reasigna con tu aprobación; si sale más alta, re-acotamos el alcance en vez de sobrepasarnos. A nuestro volumen, el piso mensual
+      es la única línea que genuinamente no podemos pronosticar. Si la cotización sale más baja, el saldo pasa al trabajo de
+      seguridad de M1, con tu aprobación; si sale más alta, re-acotamos el alcance en vez de sobrepasarnos. A nuestro volumen, el piso mensual
       de Basic ya cubre ~110 verificaciones, así que no hace falta una línea aparte por consulta.
       Empezamos en Basic y no en Compliance a propósito: la diferencia es la revisión antilavado. Si a KUMPLY le aplica
       alguna obligación antilavado es parte de la opinión legal por escrito de M3; mientras tanto, subimos de plan el mes en que un cliente lo pida, no antes. Seis meses de
-      runway, no doce, porque este es un programa de doce semanas y preferimos devolver alcance sin usar que prepagar una
+      runway, no doce, porque este es un programa de doce semanas y preferimos poner ese dinero en seguridad que prepagar una
       suscripción para un producto que todavía está probando demanda. El KYB Tier-4 es <strong>solo Enterprise y se cotiza
       por cliente; esa cotización está pendiente</strong>, y re-acotaremos contra ella en vez de rellenar ahora.
       A diferencia de los costos recurrentes de verificación de identidad y hardening que este grant está diseñado
@@ -1301,7 +1301,7 @@ export const DECK_HTML_ES = `
       reales de producción), <strong>$7,000</strong> agrega activación de comisiones en mainnet y la opinión legal, y el
       <strong>$10,000</strong> completo completa la activación de la L1 e integraciones piloto. Nota dónde el dinero <em>no</em> se
       concentra: los costos del proveedor de verificación de identidad son aproximadamente el <strong>20% del pedido total</strong>, y más de la mitad
-      de eso es la reserva retornable de KYB. El resto es
+      de eso es la reserva de KYB, que pasa a trabajo de seguridad si no hace falta. El resto es
       trabajo de seguridad, una entidad legal y su opinión, e infraestructura que mantiene corriendo una L1 de compliance. Lo que este
       presupuesto deliberadamente
       <strong>no</strong> incluye: una auditoría formal de terceros del gestor de validadores de la L1,
