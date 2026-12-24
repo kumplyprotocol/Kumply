@@ -1,8 +1,8 @@
-# KUMPLY Compliance L1 — Deploy-Ready Configuration
+# KUMPLY Compliance L1 — Configuration
 
 This folder contains everything needed to spin up the **KUMPLY Compliance L1** on the Avalanche network using Avalanche CLI. All files conform to **ACP-77** (Reinventing Subnets) and **ACP-99** (ValidatorSetManager).
 
-> **Status:** Deploy-Ready · Not Yet Live · Institutional validator slots open (KYB-gated)
+> **Status:** Chain registered on Fuji · not activated · no validators
 
 > **Deployed Fuji manager predates the KYB-gating fix.** `KumplyValidatorSetManager` at [`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64) (uninitialized, 0 validators) was deployed from the earlier code. That code accepts any attestation of Tier 4 or higher, can't purge a still-valid downgrade below Tier 4, and doesn't re-check KYB on weight updates. The current source here requires exactly Tier 4 and fixes all three. The fix ships with the manager's redeploy before the L1 is activated; `attestationStore` is immutable, so there is no in-place upgrade.
 
@@ -76,9 +76,9 @@ pnpm hardhat run scripts/deploy-validator-manager.ts --network fuji
 
 The C-Chain works for **today's** attestation reads. But:
 
-1. **Validator-level compliance.** Only institutions that pass KYB can validate. The network *itself* becomes a regulated proof of identity.
-2. **Cost predictability.** Sub-cent reads for compliance lookups at institutional scale — uneconomic on the C-Chain at peak gas.
-3. **Cross-L1 ICM.** Attestations propagate to every Avalanche L1 via Warp without bridges or oracles.
-4. **Regulatory narrative.** A blockchain where every block is signed by a licensed institution is the strongest possible compliance story.
+1. **Validator-level compliance.** A validator needs a KYB attestation to register.
+2. **Cost predictability.** Fees on the L1 would not depend on C-Chain congestion.
+3. **Cross-L1 reads (planned).** Attestations could be read from other Avalanche L1s through ICM.
+4. **Known validators.** Each block would come from a company that passed KYB. That is an identity check, not a financial license.
 
 See [`../../L1.md`](../../L1.md) for the full architectural rationale and roadmap.

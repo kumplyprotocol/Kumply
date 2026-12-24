@@ -2,7 +2,7 @@
 
 **KYC, KYB, and KYA (AI agent verification) in one on-chain attestation layer for AVALANCHE®**
 
-KUMPLY provides non-custodial, on-chain identity verification (KYC/KYB/KYA) for the AVALANCHE® network. By bridging real-world regulatory compliance with DeFi anonymity, we empower institutions, exchanges, and autonomous AI agents to operate seamlessly across the C-Chain and custom AVALANCHE® L1s without compromising user privacy.
+KUMPLY provides non-custodial, on-chain identity verification (KYC/KYB/KYA) for the AVALANCHE® network. An app can ask for a verified person, business or agent before it lets a wallet act, without seeing anyone's documents.
 
 *Live on the AVALANCHE® Fuji Testnet, with a read-only beta on Mainnet C-Chain.*
 
@@ -14,11 +14,11 @@ KUMPLY provides non-custodial, on-chain identity verification (KYC/KYB/KYA) for 
 
 ## 🌐 Live Contracts
 
-All contracts are deployed and verified. The full test suite (contracts, SDK, API) runs on every push.
+All contracts are deployed and verified. The full test suite (contracts, SDK, CLI, MCP, API and site) runs on every push.
 
 ### Mainnet C-Chain (read-only beta)
 
-The read layer is live on mainnet. `verificationFee` is currently **0**, so compliance reads and the SDK are free. Paid queries are enabled in a later milestone — see the [litepaper roadmap](LITEPAPER.md#7-roadmap).
+The read layer is live on mainnet. `verificationFee` is currently **0**, so compliance reads and the SDK are free. Calling `verify()` stays free by contract design. The planned revenue is a fee for issuing an attestation, not for reading it: see the [litepaper](LITEPAPER.md#5-business-model---software-only-b2b).
 
 | Contract | Address |
 |---|---|
@@ -52,13 +52,12 @@ Full read/write environment — this is where the KYC flow at [kumply.xyz/verify
 
 ## ⚡ The Problem
 
-As DeFi scales and institutions enter the Avalanche ecosystem, a massive friction point exists: **Compliance**. 
-DApps must enforce KYC/AML laws, but forcing users to verify their identity on every single DApp destroys UX and creates dangerous data honeypots. Furthermore, the rise of Autonomous AI Agents trading on-chain brings a new question: *Who is legally responsible for this agent's actions?*
+Some apps need to know that a wallet belongs to a verified person or company. If each app runs its own check, users repeat the same process and their documents end up in many places. AI agents that act on-chain add a question: *who is behind this agent?*
 
 ## 💡 The Solution
 
 KUMPLY is a "Verify Once, Use Everywhere" protocol.
-1. Users/Businesses/Agents complete identity verification via our certified KYC provider (Sumsub).
+1. Users/Businesses/Agents complete identity verification through Sumsub, an independent identity provider.
 2. We issue an **on-chain attestation credential** to their wallet. The credential holds only `(address, tier, issue time, expiry, verifier)` and is public; revoking it removes the record from contract storage, though the issuance event stays in the chain's history. **No name or document is ever written on-chain**. Documents stay with Sumsub; KUMPLY never stores them.
 3. Avalanche Smart Contracts can check a user's compliance Tier (`1-5`) natively via our `AttestationStore` or `ComplianceGate` without touching personal data.
 
@@ -73,11 +72,11 @@ KUMPLY is a "Verify Once, Use Everywhere" protocol.
 
 ## 🏗️ Architecture
 
-KUMPLY is built entirely around the Avalanche technical stack.
+What is live and what is planned:
 
-- **Software-Only Protocol** *(shipped)*: We never store user documents. Data is processed by Sumsub, while KUMPLY exclusively handles the cryptographic on-chain proofs. No custody, no financial intermediation.
+- **Software-Only Protocol** *(shipped)*: We never store user documents. Sumsub processes them; KUMPLY only writes the on-chain record. It never holds user funds.
 - **PII-free attestations** *(shipped)*: `AttestationStore` records only tier, issue time, expiry and verifier against an address; revoking deletes the record. Reads are public and free.
-- **Avalanche L1 Interoperability via ICM** *(designed, not yet shipped)*: The architecture targets Interchain Messaging so a credential issued on C-Chain can be read from any Avalanche L1 without a bridge. `AttestationStoreL1.sol` (the ICM-mirrored reader) is planned for Q4 2026+ in the [litepaper roadmap](LITEPAPER.md) (moved from Q3 2026) — today, cross-chain reads are not yet live.
+- **Avalanche L1 Interoperability via ICM** *(designed, not yet shipped)*: The architecture targets Interchain Messaging so a credential issued on C-Chain can be read from any Avalanche L1 without a bridge. `AttestationStoreL1.sol` (the ICM-mirrored reader) is on the [litepaper roadmap](LITEPAPER.md#7-roadmap) with no date committed yet. Today, cross-chain reads are not live.
 - **Encrypted ERC (eERC)** *(Phase 2, on hold, not shipped)*: `AttestationStore` has an admin-only `setEercToken()` hook for a future link to AvaCloud's EncryptedERC. It is set to `address(0)`: attestations today are public tier records, not encrypted tokens. We put this phase on hold on 16 December 2026, because EncryptedERC proofs use the BN254 curve and the Ethereum Foundation [advises treating BN254 as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). No KUMPLY contract verifies BN254 proofs. We will review this phase again if EncryptedERC moves to another curve.
 
 > We list roadmap items explicitly as roadmap. If it says *shipped*, you can verify it on Snowtrace or in the test suite right now.
@@ -89,13 +88,13 @@ We are building an Avalanche L1 where validators must hold a KUMPLY attestation 
 **Live status:** [kumply.xyz/l1](https://kumply.xyz/l1) | **Design:** [L1.md](L1.md) | **Genesis and node operation:** [contracts/l1/README.md](contracts/l1/README.md) | **Manager source:** [KumplyValidatorSetManager.sol](contracts/contracts/KumplyValidatorSetManager.sol)
 
 - **Validator Architecture (ACP-77 + ACP-99)**: Uses `KumplyValidatorSetManager.sol` to require a valid attestation of Tier 4 (KYB) or higher as a prerequisite for registering a validator.
-- **Sub-Cent Compliance Reads**: Predictable, near-zero fees for compliance lookups at institutional scale.
+- **Own Gas Token** *(planned)*: fees on the L1 would not depend on C-Chain congestion.
 - **Cross-L1 via Warp + ICM** *(planned, not shipped)*: Attestations would propagate natively without bridges or third-party trust assumptions.
 - **Permissionless Validator Purge**: If a validator's attestation expires or is revoked, anyone can call `disableExpiredValidator()` to start its removal, no admin needed. It is not automatic: someone has to make the call.
 
 ### L1 Network Details (Fuji — chain registered, validator activation pending)
 - **Network Name:** KUMPLY Compliance L1
-- **RPC URL:** `https://subnets.avax.network/2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b/rpc` (not serving until activation; it answers HTTP 405 today)
+- **RPC URL:** `https://subnets.avax.network/2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b/rpc` (does not serve the chain until activation)
 - **Chain ID:** `43210`
 - **Currency Symbol:** `KMP`
 - **Subnet ID:** [`2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST`](https://subnets-test.avax.network/subnets/2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST)
@@ -121,6 +120,7 @@ pnpm workspaces. Each package is independently testable and CI-gated.
 kumply/
 ├── contracts/          # @kumply/contracts — Solidity 0.8.28 + Hardhat
 │   ├── contracts/      #   AttestationStore · ComplianceGate · KumplyValidatorSetManager
+│   │                   #   IdentityLinkRegistry · PqKeyRegistry
 │   └── l1/             #   KUMPLY Compliance L1: genesis, ACP-77 config, validator node
 ├── packages/sdk/       # @kumply/sdk — TypeScript SDK (viem-based), published to npm
 ├── packages/cli/       # @kumply/cli - read-only command line tool, published to npm
@@ -135,19 +135,24 @@ kumply/
 ## 🧪 Tests
 
 ```bash
-pnpm test                              # everything: contracts, SDK, API
+pnpm test                              # everything
 pnpm --filter @kumply/contracts test   # Hardhat + Chai
 pnpm --filter @kumply/sdk test         # Vitest
+pnpm --filter @kumply/cli test         # Vitest
+pnpm --filter @kumply/mcp test         # Vitest
 pnpm --filter @kumply/api test         # Vitest + Supertest
+pnpm --filter web test                 # Vitest
 ```
 
-Contract coverage includes roles and access control, pausability, the five tiers, revocation and expiry, the fee/subscription billing paths, and a bit-exact Avalanche-codec round-trip for the ACP-99 Warp payloads.
+There are more than 400 tests. Contract coverage includes roles and access control, pausability, the five tiers, revocation and expiry, the fee/subscription billing paths, and a bit-exact Avalanche-codec round-trip for the ACP-99 Warp payloads.
 
-## 🔍 Security & Engineering Rigor
+## 🔍 Security Reviews by the Team
 
-Before attempting to activate KUMPLY's L1 on Fuji, we audited `KumplyValidatorSetManager` against the real source of [ava-labs/icm-contracts](https://github.com/ava-labs/icm-contracts) , not just its documentation. We found that our port of `ValidatorMessages.computeConversionID` was missing the 4-byte length prefix the real P-Chain wire format requires: the hash it computed would never have matched the conversionID the network actually signs, so `initializeValidatorSet` would have reverted every time. The existing 27 tests didn't catch this because the Warp mock reimplemented the same error as the contract. Fixed, redeployed, and re-verified on Fuji ([`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64)), with a test that now exercises the real P-Chain format.
+These are our own reviews, not a third-party audit. A formal audit is planned.
 
-The same audit, over three passes, also verified and filed real gaps upstream in AVAXSKILLS (a community skills package for Avalanche), none of them KUMPLY's own bugs:
+Before attempting to activate KUMPLY's L1 on Fuji, we compared `KumplyValidatorSetManager` with the real source of [ava-labs/icm-contracts](https://github.com/ava-labs/icm-contracts), not just its documentation. We found that our port of `ValidatorMessages.computeConversionID` was missing the 4-byte length prefix the real P-Chain wire format requires: the hash it computed would never have matched the conversionID the network actually signs, so `initializeValidatorSet` would have reverted every time. The existing 27 tests didn't catch this because the Warp mock reimplemented the same error as the contract. Fixed, redeployed, and re-verified on Fuji ([`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64)), with a test that now exercises the real P-Chain format.
+
+The same review, over three passes, also verified and filed real gaps upstream in AVAXSKILLS (a community skills package for Avalanche), none of them KUMPLY's own bugs:
 
 | Where | What | Status |
 |---|---|---|
@@ -176,7 +181,8 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 | [docs/diagrams/architecture.md](docs/diagrams/architecture.md) | Mermaid architecture diagrams |
 | [contracts/l1/README.md](contracts/l1/README.md) | L1 genesis and node operation |
 | [packages/sdk/README.md](packages/sdk/README.md) | SDK API reference |
-| [apps/api/openapi.yaml](apps/api/openapi.yaml) | OpenAPI 3.0 spec for the REST API |
+| [apps/api/openapi.yaml](apps/api/openapi.yaml) | OpenAPI 3.1 spec for the REST API |
+| [kumply.xyz/llms.txt](https://kumply.xyz/llms.txt) | Summary for AI assistants: rules, snippets, addresses and links |
 | [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/avalanche-ecosystem-audit-2026-08-17.md) | Our own review of the contracts and docs against official Avalanche tooling (not a formal third-party audit) |
 | [docs/AI-USAGE.md](docs/AI-USAGE.md) | AI-assistance disclosure |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, tests, commit style, PRs |
@@ -186,7 +192,7 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 ### Links
 
 - Website: [kumply.xyz](https://kumply.xyz). Docs: [kumply.xyz/docs](https://kumply.xyz/docs). Developers: [kumply.xyz/developers](https://kumply.xyz/developers). Tiers: [kumply.xyz/tiers](https://kumply.xyz/tiers)
-- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (`isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
+- SDK on npm: [`@kumply/sdk`](https://www.npmjs.com/package/@kumply/sdk) (`isPersonAtLeast` / `isBusiness` / `isAgent` since 1.3.0, the pure `meetsTierRequirement` helper since 1.4.0, multi-address identity linking on Fuji since 1.5.0, post-quantum signature check on Fuji since 1.7.0, current mainnet addresses since 1.7.1; tiers 1-3 are a ladder for people, 4 and 5 are separate categories)
 - CLI on npm: [`@kumply/cli`](https://www.npmjs.com/package/@kumply/cli). MCP server on npm: [`@kumply/mcp`](https://www.npmjs.com/package/@kumply/mcp), listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply)
 - X: [@kumplyavax](https://x.com/kumplyavax)
 
@@ -223,7 +229,7 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 
 ## 🔐 For Developers: Using the Kumply SDK
 
-Integrating KUMPLY into your DApp is incredibly simple:
+Install the package and check a wallet:
 
 ```bash
 pnpm add @kumply/sdk    # or npm / yarn
@@ -246,7 +252,7 @@ if (await client.isPersonAtLeast('0xUserAddress', TIER.STANDARD)) {
 }
 ```
 
-Reads are free while `verificationFee` is 0. For production, swap in `network: 'mainnet'` with `DEPLOYMENTS.mainnet.attestationStore` (read-only beta: mainnet attestations are issued manually for now).
+Reads are free while `verificationFee` is 0. For production, swap in `network: 'mainnet'` with `DEPLOYMENTS.mainnet.attestationStore` (read-only beta: no attestations have been issued on mainnet yet, so every check there returns not verified).
 
 Or enforce it directly in your Solidity contracts:
 
@@ -274,11 +280,11 @@ contract MyDeFiVault {
 }
 ```
 
-**About the deployed `ComplianceGate`.** The `ComplianceGate` contracts in the tables above (Fuji and Mainnet C-Chain) check `tier >= requiredTier` with `requiredTier = 2`. That is the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. They are immutable. A category-aware gate is planned for mainnet hardening.
+**About the deployed `ComplianceGate`.** The `ComplianceGate` contracts in the tables above (Fuji and Mainnet C-Chain) check `tier >= requiredTier` with `requiredTier = 2`. That is the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. Their code cannot be changed; the admin can only change the number. A category-aware gate is planned for mainnet hardening.
 
 ## 📜 Compliance & Brand Alignment
 
-KUMPLY rigorously adheres to the May 2026 Ava Labs Trademark Usage Policy and AVALANCHE® ecosystem guidelines:
+How we apply the Ava Labs Trademark Usage Policy (May 2026) and our own rules:
 
 - ✅ Uses **AVALANCHE®** and **AVAX®** as adjectives (never as nouns or verbs)
 - ✅ Uses the official **"AVALANCHE® L1"** nomenclature (not "Subnets")
@@ -286,20 +292,20 @@ KUMPLY rigorously adheres to the May 2026 Ava Labs Trademark Usage Policy and AV
 - ⏸️ **eERC** (Encrypted ERC) is on hold and not active. See the note in the feature list above
 - ✅ Categorizes autonomous actors as **"AI Agents"** with KYA verification
 - ✅ Follows **responsible disclosure** practices for security vulnerabilities
-- ✅ Operates as **Software-Only** infrastructure — non-custodial, no financial intermediation
+- ✅ Designed to operate as **software only**: non-custodial, it never holds user funds. A formal legal opinion is planned before any fee is activated on mainnet
 - ✅ Published under the **Apache License 2.0** — permissive, with an explicit patent grant and no trademark license
 
 ## 📚 Official Avalanche Resources & References
 
-The architecture and implementation of KUMPLY were built strictly following the official Avalanche documentation and ACPs (Avalanche Community Proposals):
+Official Avalanche documentation and ACPs (Avalanche Community Proposals) used in the design:
 
 - **Architecture & Ecosystem:** [Avalanche Network](https://www.avax.network/), [Developer Hub](https://www.avax.network/build/developer-hub), [Primary Network & Consensus](https://build.avax.network/docs/primary-network/avalanche-consensus)
 - **Nodes & Validation:** [Run a Node](https://build.avax.network/docs/nodes/run-a-node), [Staking for Institutions](https://build.avax.network/docs/primary-network/validate/staking-for-finance-professionals), [Subnet-EVM Configs](https://build.avax.network/docs/nodes/chain-configs/avalanche-l1s/subnet-evm)
-- **Avalanche L1s (Subnets):** [L1 Nodes](https://build.avax.network/docs/nodes/run-a-node/avalanche-l1-nodes), [L1 Architecture](https://build.avax.network/docs/nodes/architecture)
+- **Avalanche L1s:** [L1 Nodes](https://build.avax.network/docs/nodes/run-a-node/avalanche-l1-nodes), [L1 Architecture](https://build.avax.network/docs/nodes/architecture)
 - **Interoperability (ICM/Warp):** [Avalanche Interchain Messaging](https://build.avax.network/docs/tooling/avalanche-sdk/interchain/icm), [Warp Building & Parsing](https://build.avax.network/docs/tooling/avalanche-sdk/interchain/warp)
 - **Data API:** [Avalanche Data API](https://build.avax.network/docs/api-reference/data-api)
 - **Smart Contract Verification:** [Verify on Snowtrace](https://build.avax.network/docs/primary-network/verify-contract/snowtrace), [Hardhat Integration](https://build.avax.network/docs/primary-network/verify-contract/hardhat)
-- **Implemented ACPs:** 
+- **ACPs used:** 
   - [ACP-99: ValidatorSetManager Contract](https://build.avax.network/docs/acps/99-validatorsetmanager-contract)
   - [ACP-77: Reinventing Subnets](https://build.avax.network/docs/acps/77-reinventing-subnets)
   - [ACP-30: Avalanche Warp X EVM](https://build.avax.network/docs/acps/30-avalanche-warp-x-evm)
