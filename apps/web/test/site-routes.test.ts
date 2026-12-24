@@ -70,6 +70,15 @@ describe("llms.txt", () => {
     }
     expect(txt).not.toContain("undefined");
   });
+
+  it("links every indexable page and blog post, once each", () => {
+    const urls = [...llmsTxt().matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]);
+    expect(new Set(urls).size).toBe(urls.length);
+    // The home page is the summary itself, /blog is listed post by post and /pitch is a slide deck.
+    const skip = ["/", "/blog", "/pitch"];
+    const expected = indexableRoutes().map((r) => r.path).filter((p) => !skip.includes(p));
+    expect(expected.filter((p) => !urls.includes(`https://kumply.xyz${p}`))).toEqual([]);
+  });
 });
 
 describe("robots.txt", () => {

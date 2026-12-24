@@ -2,10 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { DEPLOYMENTS } from "@kumply/sdk";
+import { MAINNET_ADMIN_SAFE } from "@/lib/mainnet-safe";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 
-/** Safe that admins both mainnet contracts since the 22-Dec-2026 deployment. */
-const MAINNET_ADMIN_SAFE = "0xc57b3A291e84FA0274d5A037836E7641AEe6dB50";
 const PQ_KEY_REGISTRY_FUJI = "0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87";
 const FUJI_VERIFIER = process.env.NEXT_PUBLIC_VERIFIER_ADDRESS || "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076";
 
