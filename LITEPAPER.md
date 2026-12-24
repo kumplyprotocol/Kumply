@@ -1,17 +1,17 @@
 # KUMPLY - Institutional Compliance Infrastructure for Avalanche
 
-**Litepaper · v1.1 · May 2026**
+**Litepaper · v1.2 · first published May 2026, updated 24 December 2026**
 
-> One-line: KUMPLY is the on-chain identity and compliance layer for institutional Web3, built natively on Avalanche. We provide KYC, KYB, and KYA (Know Your Agent) attestations as a public good for DApps, plus a dedicated Compliance L1 where every validator is a verified institution.
+> One-line: KUMPLY writes KYC, KYB and KYA (Know Your Agent) attestations on Avalanche, so an app can ask for a verified person, business or agent before it lets a wallet act. Reading them is free. A Compliance L1, whose validators would need a KYB attestation, is planned.
 
 | | |
 |---|---|
 | **Category** | Identity · Enterprise · Infrastructure |
 | **Network** | Avalanche (C-Chain + dedicated L1, ACP-77/99 compliant) |
-| **Stage** | Fuji testnet deployed · Mainnet C-Chain read-only beta live (query fee = 0) · full mainnet Q4 2026 |
-| **Tests passing** | 164 (110 contracts · 37 SDK · 17 API) |
+| **Stage** | Fuji testnet deployed · Mainnet C-Chain read-only beta live, with no attestations issued there yet · issuance on mainnet planned, no date committed |
+| **Tests** | More than 400, passing in CI (186 for the contracts) |
 | **Repo** | https://github.com/kumplyprotocol/Kumply |
-| **Live** | https://kumply.xyz (institutional landing + KYC flow) |
+| **Live** | https://kumply.xyz (site, documentation and the demo KYC flow on Fuji) |
 
 ---
 
@@ -21,7 +21,7 @@ LatAm financial institutions face a structural blocker to adopting Web3: **regul
 
 Today the workarounds are all bad:
 
-- **Off-chain whitelists** (e.g. Polygon ID, Worldcoin) - sit outside the chain, require trust in a centralized issuer, and don't compose with smart contracts.
+- **Off-chain whitelists** - sit outside the chain, require trust in a centralized issuer, and don't compose with smart contracts.
 - **Per-DApp KYC** - every protocol re-onboards the same user, fragmenting compliance data and creating duplicate AML risk for institutions.
 - **Wrapped permissioned chains** (e.g. Quorum, Hyperledger) - break composability with the wider DeFi ecosystem and lock institutions into walled gardens.
 
@@ -33,7 +33,7 @@ We state this plainly, because a grant reader will find it anyway: **KUMPLY is p
 
 What we can point to that is not our own claim:
 
-- **Regulatory.** LFPDPPP places the liability on whoever holds the documents. This is the obligation our own legal review identified as binding on us (see `LEGAL_REVIEW_BRIEF.md`), and it is the same obligation every integrator inherits today.
+- **Regulatory.** LFPDPPP places the liability on whoever holds the documents. We read it as applying to us and to any integrator that keeps documents. That is our own reading of the law; a written legal opinion is still pending.
 - **Ecosystem.** Avalanche's LatAm Institutional Hackathon (May 2026) was organized around institutional challenges defined by **Arkangeles** and **Bankaool**, with Legal & Compliance mentorship from Ledger Leaders Week. That is the ecosystem sourcing institutional deployment paths for this region - a signal that belongs to Avalanche, not to us. *(KUMPLY participated; we did not place.)*
 - **Cost structure.** Per-DApp KYC re-charges the same verification for the same user at every protocol they touch. The unit cost is knowable from public identity-provider pricing, and it repeats. That repetition is the market.
 
@@ -41,10 +41,10 @@ Converting this into named design partners is a dated deliverable, not an assump
 
 ## 2. The Solution
 
-KUMPLY is a **two-layer compliance primitive on Avalanche**:
+KUMPLY has **two layers on Avalanche**, one live and one planned:
 
 ### Layer 1 - AttestationStore on C-Chain (live, deployed)
-A smart contract that stores cryptographically signed KYC/KYB/KYA attestations on Avalanche C-Chain. Each attestation is a tuple `(address, tier, expiry, issuer)`. Five tiers map to real-world verification depth:
+A smart contract that stores KYC/KYB/KYA attestations on Avalanche C-Chain, written by an authorized verifier. Each attestation is a tuple `(address, tier, issue time, expiry, issuer)`. Five tiers map to real-world verification depth:
 
 | Tier | Type | Use Case |
 |---|---|---|
@@ -52,11 +52,13 @@ A smart contract that stores cryptographically signed KYC/KYB/KYA attestations o
 | 2 | Standard KYC | Stablecoin payments, peer-to-peer transfers |
 | 3 | Enhanced KYC | Lending, derivatives, tokenized assets |
 | 4 | Business / KYB | Institutional accounts, validators |
-| 5 | Agent / KYA | Autonomous AI agents and bots (new in 2026) |
+| 5 | Agent / KYA | Autonomous AI agents and bots |
 
-DApps consume attestations through a **gateway pattern**: a `ComplianceGate` contract enforces a minimum tier before allowing protected actions, with two billing modes - `pay-per-use` (per-call fee in AVAX) and SaaS subscription (off-chain billed, on-chain exempt). Reading is free for public verification; writing only by KUMPLY's `VERIFIER_ROLE` (initially the protocol; later expanded to additional registered verifiers).
+Tiers 1 to 3 are a ladder for people. Tier 4 (business) and Tier 5 (agent) are separate categories, not higher levels.
 
-### Layer 2 - KUMPLY Compliance L1 (deploy-ready)
+DApps call `verify()` and compare the tier by category. That read is free. The sample `ComplianceGate` contract enforces a minimum tier before a protected action; the deployed ones still use the old single ladder, so a business or an agent passes them too. `AttestationStore` also has an optional paid read, `checkCompliance()`, whose fee is 0 today. Only an address with `VERIFIER_ROLE` can write. On Fuji that is KUMPLY's verifier; on mainnet nobody holds the role yet.
+
+### Layer 2 - KUMPLY Compliance L1 (planned, chain registered on Fuji)
 A dedicated Avalanche L1 (Subnet-EVM, chainId 43210), not activated yet. Once activated it is designed to be **open to all 5 tiers as users**, with KYB gating only at the security layer:
 
 | Role on the L1 | Tier requirement | Why |
@@ -68,7 +70,7 @@ A dedicated Avalanche L1 (Subnet-EVM, chainId 43210), not activated yet. Once ac
 
 The validator set is governed by `KumplyValidatorSetManager.sol`, our ACP-99-compliant ValidatorSetManager that requires an attestation of Tier 4 (KYB) or higher on validator registration and lets anyone permissionlessly purge a validator whose attestation expired or was revoked (not automatic: someone has to call it). A fix that restricts registration to exactly Tier 4 is already in the code and ships with the manager's redeploy before the L1 is activated. The L1 is not activated yet. DApps deployed on the L1 would use tier-aware `ComplianceGate` contracts to admit Tier-1 retail users into peer-to-peer flows, Tier-3 enhanced-KYC users into lending markets, Tier-4 institutional accounts into qualified pools, and Tier-5 autonomous agents into agentic DeFi.
 
-That combination is the design goal: an L1 whose **security** is gated by on-chain compliance attestations *and* whose **applications** can tier-gate user actions without forcing the network into a permissioned walled garden. Avalanche's Evergreen Subnets already permission validators at the chain level; KUMPLY does it with attestations checked in contract code. Once activated, banks, regulated enterprises, and licensed money transmitters could run validators with cryptographic assurance that every counterparty in the consensus set is verified - while individual users at every tier transact freely.
+That combination is the design goal: an L1 whose **security** is gated by on-chain compliance attestations *and* whose **applications** can tier-gate user actions without forcing the network into a permissioned walled garden. Avalanche's Evergreen L1s already permission validators at the chain level; KUMPLY's design does it with attestations checked in contract code. Once activated, a company could run a validator knowing that every other validator had to show a KYB attestation when it registered, while users at every tier transact freely.
 
 ## 3. Architecture
 
@@ -105,33 +107,33 @@ That combination is the design goal: an L1 whose **security** is gated by on-cha
                          │ RegisterL1ValidatorTx
                          ▼
    ┌─────────────────────────────────────────────────────┐
-   │          KUMPLY Compliance L1  (Subnet-EVM)         │
+   │     KUMPLY Compliance L1  (Subnet-EVM, planned)     │
    │   KYB-only validators & deployers · open transact   │
    │   Tier-aware ComplianceGate on every L1 DApp        │
-   │   KMP gas · ICM-mirrored AttestationStore (Q3 '26)  │
+   │   KMP gas · ICM-mirrored AttestationStore (planned) │
    └─────────────────────────────────────────────────────┘
 ```
 
 **Post-quantum signatures (Fuji only, December 2026).** After an attestation is issued on Fuji, the issuer also publishes an ML-DSA-65 signature (NIST FIPS 204) over that record in `PqKeyRegistry`, where its public key is registered. The signature is checked in the browser or with the SDK, not on-chain: C-Chain has no native ML-DSA verification. It adds no personal data; every signed field is already public in `AttestationStore`. On 14 December 2026 the author of Ava Labs' proposed ML-DSA precompile merged one of these Fuji signatures into its test vectors ([ava-labs/libevm#335](https://github.com/ava-labs/libevm/pull/335)), on his work branch; the precompile is experimental and not active on C-Chain or Fuji. On 22 December 2026 we tested the other side, who may issue: on the test L1 of [Quill](https://quill.avalanche.com), Ava Labs' post-quantum signing for Safe multisigs, a Safe that needs an ordinary and an ML-DSA-87 signature issued and revoked an attestation on an unchanged `AttestationStore` ([test and limits](examples/quill-safe)). It is our own test; the live contracts are not administered this way today.
 
-**Standards compliance verified by 110 unit tests:**
+**Standards the design follows.** The contract tests cover ACP-99 and the Avalanche codec:
 
 - **ACP-30** - Avalanche Warp × EVM (WarpMessenger precompile at `0x05`)
 - **ACP-77** - Reinventing Subnets (continuous fee L1 validators)
 - **ACP-99** - ValidatorSetManager contract (two-phase init/complete flow)
-- **ACP-103** - Dynamic multidimensional fees (roadmap, post-launch)
+- **ACP-103** - Dynamic fees on the P-Chain (roadmap, after the L1 is activated)
 - **Avalanche codec** - bit-exact `RegisterL1ValidatorMessage`, `L1ValidatorRegistrationMessage`, `L1ValidatorWeightMessage`, `SubnetToL1ConversionMessage` (re-implemented in the test harness for round-trip validation)
 
 ## 4. Why This Matters for Avalanche
 
-KUMPLY closes the critical institutional adoption gap **and** opens a new primitive - verified autonomous agents - that doesn't exist anywhere else in the L1 ecosystem.
+What KUMPLY adds, and what is still only a design:
 
 1. **🤖 KYA - Know Your Agent** - Tier 5 is designed to verify autonomous AI agents and bots before they touch capital on-chain. As agentic DeFi grows (LangChain-style on-chain agents, autonomous market makers, AI portfolio managers), protocols need a way to distinguish trusted, bounded agents from anonymous scripts. KUMPLY's focus is agent verification tied to a KYB-verified owner, inside the same attestation system as KYC and KYB. Section 4.1 below details the design.
-2. **A deployment vehicle regulated entities can actually operate** - a KYB-gated L1 lets a bank or licensed enterprise run infrastructure with cryptographic assurance about every counterparty in the consensus set, without straddling an unclear regulatory perimeter. This is designed against the regulatory constraints described in §1, not against requirements gathered from named institutions - we have not yet run that discovery, and M0 (§7.1) is where we do.
-3. **Open to retail users, not just institutions** - The L1 is a full home for the 5-tier compliance spectrum. Retail KYC users (Tiers 1–3) can transact freely; institutional accounts (Tier 4) can deploy contracts and validate; agents (Tier 5) can operate within bounded budgets. Compliance composes at the application layer via `ComplianceGate`, not by walling off the chain.
-4. **Composable with existing Avalanche DeFi** - `ComplianceGate` integrates as a 3-line dependency for any C-Chain DApp wanting tiered users (Trader Joe institutional pools, GMX accredited markets, Benqi qualified lending).
-5. **Cross-L1 attestation propagation via ICM** - Tier proofs issued on C-Chain propagate to any other Avalanche L1 via Interchain Messaging, making KUMPLY a network-wide identity primitive, not a single-chain product.
-6. **First production use case for ACP-99** - Our open-source implementation is one of the earliest live integrations of the ValidatorSetManager standard, useful as reference for other institutional L1 builders.
+2. **A network with known validators (planned)** - the KYB-gated L1, once activated, is meant to let a company run infrastructure where every validator showed a KYB attestation. This is designed against the regulatory constraints described in §1, not against requirements gathered from named institutions - we have not yet run that discovery, and M0 (§7.1) is where we do.
+3. **Open to retail users, not just institutions** - In the L1 design, verified people (Tiers 1–3) transact freely, businesses (Tier 4) can deploy contracts and validate, and agents (Tier 5) operate within declared limits. Compliance composes at the application layer via `ComplianceGate`, not by walling off the chain.
+4. **Composable with existing Avalanche DeFi** - a C-Chain contract can call `verify()` and set its own rule in a few lines, for example a pool only for verified companies or a lending market only for verified people.
+5. **Cross-L1 reads via ICM (planned)** - the goal is that an attestation issued on C-Chain can be read from another Avalanche L1 through Interchain Messaging. It is not built yet.
+6. **An open-source ACP-99 manager** - `KumplyValidatorSetManager.sol` is public and tested, and other L1 builders can reuse it. It is deployed on Fuji, not initialized, and has no validators.
 
 ### 4.1 KYA - Know Your Agent (Tier 5)
 
@@ -154,15 +156,15 @@ DApps gate agent actions through an extended `ComplianceGate`:
 require(agentRegistry.canExecute(msg.sender, action, value), "AGENT_BOUND_EXCEEDED");
 ```
 
-This unlocks **agentic DeFi with safety rails**: an autonomous market-making bot operates within its declared limits; if it deviates, the owner's KYB attestation gives counterparties legal recourse. No anonymous-LLM rug pulls. No "AI did it" legal voids.
+The goal is agents with declared limits: a market-making bot would operate inside them, and counterparties would know which verified business stands behind it. The attestation identifies that business; it does not decide who is legally liable.
 
-**Why this lands on Avalanche specifically:** Avalanche's sub-second finality and low fees make it the natural home for high-frequency agentic transactions. ACP-77 L1s let us run a chain optimized for agent throughput separately from the broader institutional chain.
+**Why this lands on Avalanche specifically:** Avalanche's sub-second finality and low fees suit agents that transact often. An ACP-77 L1 would let us run a chain optimized for agent throughput separately from the broader institutional chain.
 
 **Tier 5 exists in `AttestationStore.sol` today, and the KYC webhook maps a Sumsub level named `agent-kya` to it; that level is not configured in Sumsub yet.** The `AgentRegistry.sol` extension is planned, with no date committed yet.
 
 ## 5. Business Model - Software-Only, B2B
 
-KUMPLY operates as **infrastructure software**, not a financial institution. We do not custody funds, do not facilitate fiat/crypto exchange, do not issue tradable assets.
+KUMPLY is designed to operate as **infrastructure software**, not as a financial institution. We do not custody funds, exchange fiat or crypto, or sell any token. A formal legal opinion is planned before any fee is activated on mainnet.
 
 **Free reads. Verification is the product.** Integrators call `verify()` for free, with no subscription, on Fuji and Mainnet C-Chain. It is a view function that never touches the fee settings, so reads are free by contract design, not only by policy. Revenue sits on the issuance side:
 
@@ -179,13 +181,12 @@ Why issuance and not reads: the identity-provider check is the real cost, and it
 
 KMP is the **native gas token of the KUMPLY Compliance L1**. Its role is strictly utility - paying for computation and storage on the L1. KMP is not:
 
-- not a security under LMV (Mexico) or US securities law analysis
-- not e-money under applicable regulations
+- not designed as a security or as e-money; its legal classification is pending a written legal opinion
 - not staked for validator rewards (validators are paid in AVAX via ACP-77 continuous fees on P-Chain)
 - not listed on any DEX, AMM, or CEX
 - not sold to the public
 
-Testnet (Fuji) genesis allocation: **1,000,000,000 KMP, 100% to the KUMPLY operator wallet** for testnet faucet, demo grants, and validator gas top-ups. **Mainnet allocation is explicitly deferred** until: (a) on-chain traction is demonstrated, (b) institutional validator agreements are formalized, and (c) a written Mexican legal counsel opinion confirms the software-only positioning. This commitment is embedded as on-chain documentation in `genesis.json` itself.
+Testnet (Fuji) genesis allocation: **1,000,000,000 KMP, 100% to the KUMPLY operator wallet** for testnet faucet, demo grants, and validator gas top-ups. **Mainnet allocation is explicitly deferred** until: (a) on-chain traction is demonstrated, (b) institutional validator agreements are formalized, and (c) there is a written Mexican legal opinion on the software-only design. This commitment is embedded as on-chain documentation in `genesis.json` itself.
 
 ## 7. Roadmap
 
@@ -195,9 +196,10 @@ Testnet (Fuji) genesis allocation: **1,000,000,000 KMP, 100% to the KUMPLY opera
 | **Q2 2026** | ACP-99 ValidatorSetManager refactor · 110 contract tests passing · litepaper published | ✅ Done |
 | **Q2 2026** | KUMPLY Compliance L1 chain registered on Fuji (validator activation pending) · Sumsub integration end-to-end · institutional demo presented | ✅ Done |
 | **Q3 2026** | Mainnet C-Chain read-only beta: `AttestationStore` + `ComplianceGate` deployed with query fee = 0, free SDK reads | ✅ Done |
-| **Q4 2026+** (moved from Q3 2026) | Mexican legal written opinion · corporate structure final · T&Cs published · smart-contract audit (Code4rena or OpenZeppelin) · Verifier-as-a-Service program · **AttestationStoreL1.sol** (ICM-mirrored attestation read on the L1, sub-second tier lookups for L1-native DApps) · **AgentRegistry.sol** (KYA Tier-5 extension with model fingerprint, behavior bounds, liveness oracle) · agentic-DeFi pilot DApp | 📋 Planned |
-| **Q4 2026** | Full mainnet: issuance fees enabled on C-Chain (reads stay free) · KUMPLY L1 mainnet (KMP genesis re-defined by governance) · first three institutional validators · live attestations for a first institutional partner's customers · live KYA attestations for at least one autonomous-agent DeFi protocol on the L1 · cross-L1 attestation propagation demo across 3 Avalanche L1s | 📋 Planned |
-| **Q1 2027** | Multi-jurisdiction tier expansion (Colombia, Brazil, Chile) · stablecoin partnership · ICTT KMP↔AVAX bridge (if governance approves) | 📋 Planned |
+| **Q4 2026** | Mainnet contracts redeployed with a 2-of-3 Safe as admin and a capped read fee that waits 7 days (22 December) · post-quantum issuer signatures on Fuji · CLI and MCP server published · terms of service and regulatory position published | ✅ Done |
+| **2027, no date committed** (moved from 2026) | Written Mexican legal opinion · corporate structure final · full privacy notice · third-party smart-contract audit · Verifier-as-a-Service program · **AttestationStoreL1.sol** (ICM-mirrored attestation read on the L1, sub-second tier lookups for L1-native DApps) · **AgentRegistry.sol** (KYA Tier-5 extension with model fingerprint, behavior bounds, liveness oracle) · agentic-DeFi pilot DApp | 📋 Planned |
+| **After that, no date committed** | Full mainnet: issuance fees enabled on C-Chain (reads stay free) · KUMPLY L1 mainnet (KMP genesis re-defined by governance) · first three institutional validators · live attestations for a first institutional partner's customers · live KYA attestations for at least one autonomous-agent DeFi protocol on the L1 · cross-L1 attestation propagation demo across 3 Avalanche L1s | 📋 Planned |
+| **Later** | Multi-jurisdiction tier expansion (Colombia, Brazil, Chile) · stablecoin partnership · ICTT KMP↔AVAX bridge (if governance approves) | 📋 Planned |
 
 ### 7.1 M0 - Demand validation (weeks 1–2, $0)
 
@@ -213,10 +215,10 @@ The weakest part of this project is unproven demand (§1.1), so closing it is th
 
 - **Two co-founders.** Giovanny Amador - Engineering Lead: smart contracts, L1, SDK and infrastructure (authorship visible in the public commit history); also a hackathon winner outside Avalanche - ETH Uruguay 2025, 1st place at ETH Mexico Monterrey (Creator Economies track), 3rd place Arbitrum Innovation track. Monserrat Mendoza - Dev Lead: frontend UX/UI and backend developer; also a hackathon winner outside Avalanche - ETH Uruguay 2025. Both are Team1 Network Collaborators (accepted July 2026).
 - **Bus factor.** Most shipped code still runs through one founder today (Giovanny - every commit attributable to him, verifiable in the repo's public history). Monse has now shipped a real fix here too (commit `49177e0`, address validation before `readContract`) - a second contributor is real, just not yet at parity. An outside contributor (not on the team) has also had three pull requests merged, each closing a "good first issue": [an ESLint fix](https://github.com/kumplyprotocol/Kumply/pull/24), [removal of an unused config file and image](https://github.com/kumplyprotocol/Kumply/pull/25) and a pure `meetsTierRequirement()` helper in the SDK, with tests, that follows the tier rule ([PR #26](https://github.com/kumplyprotocol/Kumply/pull/26)). That is one outside contributor with three PRs, not a contributor community.
-- **Code:** monorepo with pnpm workspaces - contracts, SDK, API, web - full test suite (contracts, SDK, API), CI on every push (GitHub Actions, 4 parallel jobs).
+- **Code:** monorepo with pnpm workspaces - contracts, SDK, CLI, MCP server, API, site - full test suite, CI on every push (GitHub Actions, 5 jobs).
 - **Go-to-market:** targeting Mexican digital banks, venture funds and LatAm enterprises. No commercial agreements are signed to date; a partner is named only with their written permission.
 - **Open source:** Apache 2.0 licensed (express patent grant, no trademark license), public GitHub, no proprietary lock-in.
-- **Public commitment:** admin roles on the deployed contracts move to a 3-of-5 multisig before any fee is activated on Mainnet C-Chain (part of M3's cold-key treasury). As a first step, since 22 December 2026 the admin of the two mainnet contracts is a Safe that needs 2 signatures out of 3; KMP mainnet genesis defined by community governance; quarterly treasury transparency reports starting Q4 2026.
+- **Public commitment:** admin roles on the deployed contracts move to a 3-of-5 multisig before any fee is activated on Mainnet C-Chain (part of M3's cold-key treasury). As a first step, since 22 December 2026 the admin of the two mainnet contracts is a Safe that needs 2 signatures out of 3; KMP mainnet genesis defined by community governance; quarterly treasury transparency reports once a fee is active.
 
 ## 9. Grant Programs & Funding Asks
 
@@ -230,14 +232,14 @@ We are applying to:
 
 Capital efficiency is core: reads are view calls that any Avalanche RPC serves, so KUMPLY's operating cost scales with issuance, which is also where revenue sits.
 
-## 10. Why We Win
+## 10. What Sets Us Apart
 
-Four structural moats:
+Four bets, none proven yet:
 
 1. **KYA tied to accountable owners.** Agent identity is an active space: Kite AI's Agent Passport runs on its own Avalanche L1, and DIF's KYA-OS covers related ground for MCP agents. KUMPLY's focus is narrower: agent verification tied to a KYB-verified owner, inside one attestation system shared with KYC and KYB. The Tier-5 attestation exists in `AttestationStore.sol` today; the `AgentRegistry.sol` extension and the reference DApp integration are next (no date committed yet).
-2. **Network effects on compliance data.** Every additional institution that trusts KUMPLY attestations makes the next institution's onboarding decision easier. Once a first Mexican digital bank integrates, every other Mexican bank evaluating Web3 inherits a de-facto standard. Same dynamic for KYA: once a major agentic DeFi protocol requires KUMPLY Tier 5, every competing agent must register.
-3. **Regulatory positioning that scales.** The software-only design - no custody, no exchange, no transmission of funds - is intended to keep KUMPLY outside regulated financial activity, and is architected to replicate jurisdiction-by-jurisdiction across LatAm without re-engineering. A written Mexican legal opinion is still pending; we make no legal determination ahead of it.
-4. **Native ACP-99 implementation as the reference.** Other institutional L1s on Avalanche will need a KYB-gated ValidatorSetManager. Our open-source implementation becomes the canonical pattern, with KUMPLY positioned as the identity layer they integrate against.
+2. **Network effects on compliance data.** Every additional institution that trusts KUMPLY attestations makes the next institution's onboarding decision easier. If one integrator accepts an attestation, the next one can reuse it without asking the user for documents again. The same would hold for agents. We have no production integrators today.
+3. **A software-only design.** The software-only design - no custody, no exchange, no transmission of funds - is intended to keep KUMPLY outside regulated financial activity, and to be reviewed country by country as we expand. A written Mexican legal opinion is still pending; we make no legal determination ahead of it.
+4. **An open-source ACP-99 manager with a KYB check.** Other L1s that want known validators can reuse ours instead of writing their own.
 
 ## 11. Resources
 
@@ -253,11 +255,13 @@ Four structural moats:
 | **Snowtrace ValidatorSetManager** | https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64 |
 | **L1 Subnet ID** | `2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST` |
 | **L1 Blockchain ID** | `2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b` |
-| **L1 RPC URL** | `https://subnets.avax.network/2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b/rpc` |
-| **Tests CI status** | All passing in CI (contracts, SDK, API), 4 parallel jobs |
+| **L1 RPC URL** | None yet: available after activation |
+| **IdentityLinkRegistry** (Fuji) | https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc |
+| **PqKeyRegistry** (Fuji) | https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87 |
+| **Tests CI status** | https://github.com/kumplyprotocol/Kumply/actions |
 | **Twitter / X** | [@kumplyavax](https://x.com/kumplyavax) |
 | **Contact** | hello@kumply.xyz |
 
 ---
 
-**Disclaimers.** This litepaper is informational. KUMPLY is independent and not endorsed by Ava Labs, Inc. AVALANCHE® is a trademark of Ava Labs, Inc. KMP is the L1's gas token and is not offered for sale, not an investment instrument, not a security under any jurisdiction's analysis we are aware of. No representation is made about future market value. Forward-looking statements (roadmap, partnerships, traction) are subject to change. Regulatory analysis pending written counsel opinion before mainnet.
+**Disclaimers.** This litepaper is informational. KUMPLY is independent and not endorsed by Ava Labs, Inc. AVALANCHE® is a trademark of Ava Labs, Inc. KMP is the L1's gas token and is not offered for sale and is not meant as an investment. No representation is made about future market value. Forward-looking statements (roadmap, partnerships, traction) are subject to change. Regulatory analysis pending written counsel opinion before mainnet.

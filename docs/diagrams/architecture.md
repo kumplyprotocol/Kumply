@@ -19,28 +19,30 @@ flowchart TB
     end
 
     subgraph CChain["🔗 Avalanche C-Chain"]
-        AS[AttestationStore.sol<br/>5 tiers · pausable · pay-to-read]
-        CG[ComplianceGate.sol<br/>SaaS sub OR pay-per-use]
+        AS[AttestationStore.sol<br/>5 tiers · pausable · free verify]
+        CG[ComplianceGate.sol<br/>minimum tier before an action]
         VSM[KumplyValidatorSetManager.sol<br/>ACP-99 · KYB gate]
         PQR[PqKeyRegistry.sol<br/>Fuji only · issuer ML-DSA-65 key + signatures]
+        ILR[IdentityLinkRegistry.sol<br/>Fuji only · several wallets, one identity]
     end
 
     subgraph PChain["⚙️  Avalanche P-Chain"]
         PC[ConvertSubnetToL1Tx<br/>RegisterL1ValidatorTx<br/>ACP-77 continuous fees]
     end
 
-    subgraph L1["🏛  KUMPLY Compliance L1"]
+    subgraph L1["🏛  KUMPLY Compliance L1 (planned, not activated)"]
         L1V[Validators<br/>Tier-4 KYB only]
         L1D[Deployers<br/>Tier-4 KYB only]
         L1T[Transactors<br/>any tier 0-5]
-        ASL1[AttestationStoreL1<br/>ICM-mirrored · Q3 2026]
-        AR[AgentRegistry<br/>KYA Tier-5 · Q3 2026]
+        ASL1[AttestationStoreL1<br/>ICM-mirrored · planned]
+        AR[AgentRegistry<br/>KYA Tier-5 · planned]
     end
 
     U -->|launch KYC flow| SUMSUB
     SUMSUB -->|webhook| WEBHOOK
     WEBHOOK -->|issueAttestation| AS
     WEBHOOK -.->|publishSignature, Fuji| PQR
+    WEBHOOK -.->|linkAddress, Fuji| ILR
     U -->|verify counterparty| CG
     CG -->|verify| AS
     VSM -->|verify msg.sender| AS
@@ -55,6 +57,7 @@ flowchart TB
     style VSM fill:#1a472a,stroke:#22c55e,color:#fff
     style CG fill:#1a472a,stroke:#22c55e,color:#fff
     style PQR fill:#1a472a,stroke:#22c55e,color:#fff
+    style ILR fill:#1a472a,stroke:#22c55e,color:#fff
     style ASL1 fill:#374151,stroke:#9ca3af,color:#fff,stroke-dasharray: 5 5
     style AR fill:#374151,stroke:#9ca3af,color:#fff,stroke-dasharray: 5 5
 ```
@@ -101,7 +104,9 @@ sequenceDiagram
 
 ---
 
-## 3. 5-tier compliance spectrum
+## 3. The five tiers
+
+Tiers 1 to 3 are a ladder for people. Tier 4 (business) and Tier 5 (agent) are separate categories.
 
 ```mermaid
 flowchart LR
@@ -109,10 +114,10 @@ flowchart LR
     T2[Tier 2<br/>Standard KYC<br/>P2P, stablecoin pay]
     T3[Tier 3<br/>Enhanced KYC<br/>Lending, RWAs]
     T4[Tier 4<br/>KYB · Business<br/>Institutional accounts<br/>Validators · Deployers]
-    T5[Tier 5<br/>🤖 KYA · Agent<br/>Autonomous AI bots<br/>UNIQUE to KUMPLY]
+    T5[Tier 5<br/>🤖 KYA · Agent<br/>Autonomous AI bots]
 
-    T1 --> T2 --> T3 --> T4
-    T4 -.->|owner attests<br/>responsibility for| T5
+    T1 --> T2 --> T3
+    T4 -.->|verified owner of| T5
 
     style T5 fill:#dc2626,stroke:#fca5a5,color:#fff
     style T4 fill:#1a472a,stroke:#22c55e,color:#fff
@@ -120,15 +125,17 @@ flowchart LR
 
 ---
 
-## 4. KYA — Know Your Agent (Tier 5)
+## 4. KYA — Know Your Agent (Tier 5), planned design
+
+Today only the tier exists on-chain. `AgentRegistry.sol` is not built.
 
 > **Terminology note:** "KYA" is KUMPLY's own tier name, unrelated to [KYA-OS](https://github.com/decentralized-identity/kya-os-mcp), the DIF-governed identity protocol for MCP agents — same acronym, different standard.
 
 ```mermaid
 flowchart TB
-    OWNER[👔 Tier-4 KYB Owner<br/>Digital Bank / Hedge Fund / VC]
+    OWNER[👔 Tier-4 KYB Owner<br/>a verified company]
     AGENT[🤖 Autonomous Agent<br/>EVM wallet]
-    AR[AgentRegistry.sol<br/>Q3 2026]
+    AR[AgentRegistry.sol<br/>planned]
     DAPP[DApp on KUMPLY L1]
     POOL[Liquidity Pool]
 
@@ -154,7 +161,7 @@ flowchart TB
 
 ---
 
-## 5. Cross-L1 attestation propagation (Q3 2026 roadmap)
+## 5. Cross-L1 attestation propagation (planned)
 
 ```mermaid
 flowchart LR
@@ -166,7 +173,7 @@ flowchart LR
         ASL1[AttestationStoreL1<br/>ICM mirror]
     end
 
-    subgraph OtherL1["Any other Avalanche L1<br/>e.g. DFK, Beam, Dexalot"]
+    subgraph OtherL1["Any other Avalanche L1"]
         ASOther[AttestationStoreMirror<br/>ICM mirror]
         DAppX[Institutional DApp]
     end

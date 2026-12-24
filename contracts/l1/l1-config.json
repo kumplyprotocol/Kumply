@@ -6,6 +6,7 @@
   "vm": "subnet-evm",
   "vmVersion": "v0.7.0",
   "subnetEVMVersion": "v0.7.0",
+  "_endpoints": "Planned hostnames. None of them resolves until the L1 is activated.",
   "rpcEndpoint": "https://kumply-l1.rpc.kumply.xyz/ext/bc/{blockchainID}/rpc",
   "wsEndpoint": "wss://kumply-l1.rpc.kumply.xyz/ext/bc/{blockchainID}/ws",
   "explorerUrl": "https://kumply-l1.subnets.avax.network",
