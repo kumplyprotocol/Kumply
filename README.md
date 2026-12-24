@@ -182,6 +182,7 @@ Full writeup: [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/
 | [contracts/l1/README.md](contracts/l1/README.md) | L1 genesis and node operation |
 | [packages/sdk/README.md](packages/sdk/README.md) | SDK API reference |
 | [apps/api/openapi.yaml](apps/api/openapi.yaml) | OpenAPI 3.1 spec for the REST API |
+| [kumply.xyz/llms.txt](https://kumply.xyz/llms.txt) | Summary for AI assistants: rules, snippets, addresses and links |
 | [docs/audits/avalanche-ecosystem-audit-2026-08-17.md](docs/audits/avalanche-ecosystem-audit-2026-08-17.md) | Our own review of the contracts and docs against official Avalanche tooling (not a formal third-party audit) |
 | [docs/AI-USAGE.md](docs/AI-USAGE.md) | AI-assistance disclosure |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, tests, commit style, PRs |
