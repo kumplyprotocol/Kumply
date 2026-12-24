@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -94,6 +95,8 @@ function AddressRow({ label, value, href }: { label: string; value: string; href
     </div>
   );
 }
+
+export const generateMetadata = () => pageMetadata("/docs", "docs");
 
 export default function DocsPage() {
   const t = useTranslations("Docs");
@@ -260,12 +263,17 @@ checkCompliance(address) payable → (bool, uint32)
 issueAttestation(address, uint32 tier, uint64 expiry)
 revoke(address)
 setSubscription(address gate, bool)
-setVerificationFee(uint256 wei)
+proposeVerificationFee(uint256 wei)   // capped; applies after 7 days
+applyVerificationFee()
+cancelVerificationFeeChange()
+// The Fuji deployment still has the older one-step setVerificationFee(uint256)
 
 // ComplianceGate
 protectedAction() payable
 updateRequiredTier(uint32)
 getVerificationFee() view
+proposeAdmin(address)
+acceptAdmin()
 
 // KumplyValidatorSetManager (ACP-99)
 initiateValidatorRegistration(nodeID, blsKey, balOwner, disOwner, weight)

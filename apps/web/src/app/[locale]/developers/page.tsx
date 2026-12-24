@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { useTranslations } from "next-intl";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PAYMASTER_CHECK_SOLIDITY } from "@/content/paymaster-check-snippet";
@@ -32,6 +33,8 @@ function ContractRow({ label, address, explorerBase = SNOWTRACE_BASE }: { label:
 }
 
 const PAYMASTER_POINTS = ['pmFree', 'pmSemantics', 'pmAddress', 'pmValidation', 'pmOverwrite', 'pmCounter'] as const;
+
+export const generateMetadata = () => pageMetadata("/developers", "developers");
 
 export default function DevelopersPage() {
   const t  = useTranslations('Developers');

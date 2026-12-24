@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { Link } from "@/i18n/routing";
 import { getLocale } from "next-intl/server";
 
@@ -127,6 +128,8 @@ const content = {
     linksDocs: "Documentación técnica",
   },
 };
+
+export const generateMetadata = () => pageMetadata("/build", "build");
 
 export default async function BuildPage() {
   const locale = await getLocale();

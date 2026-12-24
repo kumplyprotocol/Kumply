@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Error({
   error,
@@ -9,6 +10,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("ErrorPage");
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -34,18 +36,18 @@ export default function Error({
         </div>
 
         <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>
-          Something went wrong
+          {t("title")}
         </h1>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: 1.7 }}>
-          An unexpected error occurred. You can try again or return to the home page.
+          {t("body")}
         </p>
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button className="btn btn-primary" onClick={reset} style={{ padding: '0.8rem 1.75rem' }}>
-            Try Again
+            {t("retry")}
           </button>
           <a href="/" className="btn btn-secondary" style={{ padding: '0.8rem 1.75rem' }}>
-            Back to Home
+            {t("home")}
           </a>
         </div>
       </div>

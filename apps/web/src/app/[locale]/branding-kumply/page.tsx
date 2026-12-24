@@ -12,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("subtitle"),
     // Working page for the team and partners, not something to surface in search results.
     robots: { index: false, follow: false },
+    alternates: { canonical: "/branding-kumply" },
     openGraph: {
       title: t("title"),
       description: t("subtitle"),

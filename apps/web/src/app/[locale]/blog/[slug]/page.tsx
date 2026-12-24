@@ -32,7 +32,11 @@ export async function generateMetadata({
     title: post.title[lang],
     description: post.excerpt[lang],
     authors: [{ name: post.author.name }],
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
+      url: `/blog/${slug}`,
+      siteName: "KUMPLY",
+      locale: lang === "es" ? "es_MX" : "en_US",
       title: post.title[lang],
       description: post.excerpt[lang],
       type: "article",

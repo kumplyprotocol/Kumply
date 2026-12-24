@@ -9,6 +9,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://kumply.xyz"),
   title: "KUMPLY - Grant Pitch Deck",
+  alternates: { canonical: "/pitch" },
   description:
     "Compliance infrastructure for the Avalanche ecosystem: on-chain KYC/KYB/KYA attestations live on Fuji, a KYB-gated L1, and a milestone-scoped roadmap to mainnet.",
   icons: {

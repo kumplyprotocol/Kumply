@@ -1,5 +1,8 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { TierCard } from "@/components/TierCard";
 import { useTranslations } from "next-intl";
+
+export const generateMetadata = () => pageMetadata("/tiers", "tiers");
 
 export default function TiersPage() {
   const t = useTranslations('Tiers');

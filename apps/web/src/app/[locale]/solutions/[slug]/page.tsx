@@ -1,12 +1,19 @@
+import { slugMetadata } from "@/lib/page-metadata";
+import { SLUG_ROUTES } from "@/lib/site-routes";
 import { Link } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+
+const keys: readonly string[] = SLUG_ROUTES.solutions;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return slugMetadata("solutions", "Solutions", (await params).slug, keys);
+}
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug;
   const t = await getTranslations('Solutions');
   
-  const keys = ['kyc', 'kyb', 'kya', 'cross-l1'];
   if (!keys.includes(slug)) {
     notFound();
   }
