@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { Link } from "@/i18n/routing";
 import { getLocale } from "next-intl/server";
 
@@ -142,6 +143,8 @@ const content = {
     linksRepo: "GitHub",
   },
 };
+
+export const generateMetadata = () => pageMetadata("/hackathon", "hackathon");
 
 export default async function HackathonKitPage() {
   const locale = await getLocale();

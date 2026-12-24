@@ -21,7 +21,7 @@ const metadata = {
   name: "KUMPLY",
   description: "Institutional Identity Infrastructure",
   url: "https://kumply.xyz",
-  icons: ["https://kumply.xyz/logo.png"],
+  icons: ["https://kumply.xyz/branding-kumply/png/favicon-512.png"],
 };
 
 const networks: [AppKitNetwork, ...AppKitNetwork[]] = [avalancheFuji, avalanche];

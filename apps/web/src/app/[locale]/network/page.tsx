@@ -1,25 +1,40 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { DEPLOYMENTS } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+
+/** Safe that admins both mainnet contracts since the 22-Dec-2026 deployment. */
+const MAINNET_ADMIN_SAFE = "0xc57b3A291e84FA0274d5A037836E7641AEe6dB50";
+const PQ_KEY_REGISTRY_FUJI = "0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87";
+const FUJI_VERIFIER = process.env.NEXT_PUBLIC_VERIFIER_ADDRESS || "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076";
 
 export default function NetworkPage() {
   const t = useTranslations('Network');
   const { network, contractAddress, complianceGateAddress, rpcUrl, chainId } = useKumplyNetwork();
   
-  const verifierAddress = network === "mainnet"
-    ? "0x55a3D0a6bF61bFcE5b2526cd6e089545007aFE8D"
-    : (process.env.NEXT_PUBLIC_VERIFIER_ADDRESS || "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076");
   const snowtraceBase = network === "mainnet" 
     ? "https://snowtrace.io/address" 
     : "https://testnet.snowtrace.io/address";
   const networkLabel = network === "mainnet" ? "Avalanche Mainnet" : "Avalanche Fuji Testnet";
 
+  const rows = [
+    { label: t('attestationStore'), address: contractAddress as string },
+    { label: t('complianceGate'), address: complianceGateAddress as string },
+    ...(network === "mainnet"
+      ? [{ label: t('adminAddress'), address: MAINNET_ADMIN_SAFE }]
+      : [
+          { label: t('identityLinkRegistry'), address: DEPLOYMENTS.fuji.identityLinkRegistry as string },
+          { label: t('pqKeyRegistry'), address: PQ_KEY_REGISTRY_FUJI },
+          { label: t('verifierAddress'), address: FUJI_VERIFIER },
+        ]),
+  ];
+
   return (
     <div className="container" style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
       <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
         <h1 className="section-title">{networkLabel}</h1>
-        <p className="section-subtitle" style={{ margin: '0 auto' }}>{t('subtitle')}</p>
+        <p className="section-subtitle" style={{ margin: '0 auto' }}>{t(network === "mainnet" ? 'subtitleMainnet' : 'subtitle')}</p>
       </div>
 
       {/* Top row: Network status + faucet */}
@@ -32,7 +47,7 @@ export default function NetworkPage() {
           </h3>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0' }}>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 0', borderBottom: '1px solid var(--border)' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Status</span>
+              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{t('statusLabel')}</span>
               <span style={{ color: 'var(--success-text)', fontWeight: 600, fontSize: '0.9rem' }}>{t('online')}</span>
             </li>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 0', borderBottom: '1px solid var(--border)' }}>
@@ -44,8 +59,8 @@ export default function NetworkPage() {
               <code style={{ color: 'var(--text-primary)', fontFamily: 'monospace', fontSize: '0.75rem', wordBreak: 'break-all', textAlign: 'right' }}>{rpcUrl}</code>
             </li>
             <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 0' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Currency</span>
-              <span style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>{network === "mainnet" ? "AVAX" : "AVAX"}</span>
+              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{t('currency')}</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>AVAX</span>
             </li>
           </ul>
         </div>
@@ -87,53 +102,28 @@ export default function NetworkPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
           <div>
             <h3 style={{ color: 'var(--text-primary)', fontSize: '1rem', marginBottom: '0.25rem' }}>{t('contractsTitle')}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{t('contractsSubtitle')}</p>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{t(network === "mainnet" ? 'contractsSubtitleMainnet' : 'contractsSubtitle')}</p>
           </div>
           <span className="badge badge-success">
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor', display: 'inline-block' }}></span>
-            Live on {network === "mainnet" ? "Mainnet" : "Fuji"}
+            {t('liveOn', { network: network === "mainnet" ? "Mainnet" : "Fuji" })}
           </span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-          {/* AttestationStore */}
-          <div style={{ padding: '1rem 0', borderBottom: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('attestationStore')}</span>
-              <a href={`${snowtraceBase}/${contractAddress}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
-            </div>
-            <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{contractAddress}</code>
-          </div>
-
-          {/* ComplianceGate */}
-          <div style={{ padding: '1rem 0', borderBottom: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('complianceGate')}</span>
-              <a href={`${snowtraceBase}/${complianceGateAddress}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
-            </div>
-            <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{complianceGateAddress}</code>
-          </div>
-
-          {/* PqKeyRegistry (Fuji only) */}
-          {network !== "mainnet" && (
-            <div style={{ padding: '1rem 0', borderBottom: '1px solid var(--border)' }}>
+          {rows.map((row, i) => (
+            <div key={row.label} style={{ padding: '1rem 0', borderBottom: i < rows.length - 1 ? '1px solid var(--border)' : undefined }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('pqKeyRegistry')}</span>
-                <a href={`${snowtraceBase}/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{row.label}</span>
+                <a href={`${snowtraceBase}/${row.address}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
               </div>
-              <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87</code>
+              <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{row.address}</code>
             </div>
-          )}
-
-          {/* Verifier */}
-          <div style={{ padding: '1rem 0' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('verifierAddress')}</span>
-              <a href={`${snowtraceBase}/${verifierAddress}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8rem', color: 'var(--accent-light)' }}>{t('viewOnSnowtr')}</a>
-            </div>
-            <code style={{ fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-primary)', wordBreak: 'break-all', display: 'block', background: 'var(--bg-secondary)', padding: '0.5rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>{verifierAddress}</code>
-          </div>
+          ))}
         </div>
+        {network === "mainnet" && (
+          <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8rem', lineHeight: 1.6, marginTop: '1rem' }}>{t('mainnetAdminNote')}</p>
+        )}
       </div>
     </div>
   );

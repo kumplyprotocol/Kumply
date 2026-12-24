@@ -1,6 +1,8 @@
 import { Link } from "@/i18n/routing";
+import { getTranslations } from "next-intl/server";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("NotFound");
   return (
     <div className="container" style={{ paddingTop: '6rem', paddingBottom: '6rem', textAlign: 'center' }}>
       <div style={{ maxWidth: '480px', margin: '0 auto' }}>
@@ -18,18 +20,18 @@ export default function NotFound() {
         </div>
 
         <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>
-          Page Not Found
+          {t('title')}
         </h1>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: 1.7 }}>
-          The page you are looking for does not exist or has been moved. Let us take you back to safety.
+          {t('body')}
         </p>
 
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/" className="btn btn-primary" style={{ padding: '0.8rem 1.75rem' }}>
-            Back to Home
+            {t('home')}
           </Link>
-          <Link href="/verify" className="btn btn-secondary" style={{ padding: '0.8rem 1.75rem' }}>
-            Verify Identity
+          <Link href="/check" className="btn btn-secondary" style={{ padding: '0.8rem 1.75rem' }}>
+            {t('check')}
           </Link>
         </div>
       </div>

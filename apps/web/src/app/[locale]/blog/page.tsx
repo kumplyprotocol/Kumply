@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/routing";
 import { getTranslations, getLocale } from "next-intl/server";
+import { buildMetadata } from "@/lib/page-metadata";
 import { BLOG_POSTS } from "@/content/blog";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Blog");
-  return {
-    title: t("indexTitle"),
-    description: t("indexDescription"),
-    openGraph: {
-      title: t("indexTitle"),
-      description: t("indexDescription"),
-      type: "website",
-    },
-  };
+  return buildMetadata("/blog", t("indexTitle"), t("indexDescription"));
 }
 
 function formatDate(iso: string, locale: string) {

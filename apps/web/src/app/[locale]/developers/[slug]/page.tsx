@@ -1,11 +1,18 @@
+import { slugMetadata } from "@/lib/page-metadata";
+import { SLUG_ROUTES } from "@/lib/site-routes";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+
+const keys: readonly string[] = SLUG_ROUTES.developers;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return slugMetadata("developers", "DevelopersDocs", (await params).slug, keys);
+}
 
 export default async function DevelopersDocPage({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug;
   const t = await getTranslations('DevelopersDocs');
   
-  const keys = ['contracts', 'api'];
   if (!keys.includes(slug)) {
     notFound();
   }

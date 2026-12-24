@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useAccount, useDisconnect, useSignTypedData } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { useTranslations, useLocale } from "next-intl";
 import { tierLabel } from "@/lib/tier-labels";
-import { createPublicClient, http, parseAbiItem, isAddress } from "viem";
-import { avalancheFuji, avalanche } from "viem/chains";
+import { isAddress } from "viem";
+import { avalancheFuji } from "viem/chains";
 import { KumplyClient, ATTESTATION_STORE_ABI } from "@kumply/sdk";
+import type { AttestationSummary, RecentAttestation } from "@/lib/attestation-logs";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 import { Link } from "@/i18n/routing";
 
@@ -46,15 +47,6 @@ const TIER_COLORS: Record<number, string> = {
 };
 
 
-interface AttestationEvent {
-  subject: `0x${string}`;
-  tier: number;
-  expiry: bigint;
-  verifier: `0x${string}`;
-  txHash: `0x${string}`;
-  blockNumber: bigint;
-}
-
 interface AttestationStatus {
   verified: boolean;
   tier: number;
@@ -71,9 +63,9 @@ export default function DashboardPage() {
   const { open } = useAppKit();
   const { disconnect } = useDisconnect();
   const { signTypedDataAsync } = useSignTypedData();
-  const { network, contractAddress, identityLinkRegistryAddress, rpcUrl, capabilities } = useKumplyNetwork();
+  const { network, contractAddress, identityLinkRegistryAddress, capabilities } = useKumplyNetwork();
 
-  const [events, setEvents] = useState<AttestationEvent[]>([]);
+  const [events, setEvents] = useState<RecentAttestation[]>([]);
   const [totalAttestations, setTotalAttestations] = useState<number | null>(null);
   const [verificationFee, setVerificationFee] = useState<bigint | null>(null);
   const [totalFeesCollected, setTotalFeesCollected] = useState<bigint | null>(null);
@@ -82,7 +74,9 @@ export default function DashboardPage() {
   const [lookupResult, setLookupResult] = useState<AttestationStatus | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [lookupLoading, setLookupLoading] = useState(false);
-  const [tierStats, setTierStats] = useState<Record<number, number>>({});
+  // null = the history could not be read. It must never show as a zero.
+  const [tierStats, setTierStats] = useState<Record<number, number> | null>(null);
+  const activeNetwork = useRef(network);
 
   // ── Link another wallet (IdentityLinkRegistry, Fuji only) ──
   const [linkStep, setLinkStep] = useState<LinkWalletStep>("idle");
@@ -255,93 +249,61 @@ export default function DashboardPage() {
     setLinkStep("error");
   }
 
-  const chain = network === "mainnet" ? avalanche : avalancheFuji;
   const explorerUrl = network === "mainnet" ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
-
-  const publicClient = useMemo(
-    () =>
-      createPublicClient({
-        chain,
-        transport: http(rpcUrl),
-      }),
-    [chain, rpcUrl]
-  );
 
   const fetchDashboardData = useCallback(async () => {
     if (!contractAddress) return;
+    activeNetwork.current = network;
+    // Answers for a network the visitor already left are dropped.
+    const current = () => activeNetwork.current === network;
     setLoading(true);
-    try {
+
+    const readContract = async () => {
       const kumplyClient = new KumplyClient({ network, contractAddress });
       const [total, fee, collected] = await Promise.all([
         kumplyClient.getTotalAttestations(),
         kumplyClient.getVerificationFee(),
         kumplyClient.getTotalFeesCollected(),
       ]);
+      if (!current()) return;
       setTotalAttestations(total);
       setVerificationFee(fee);
       setTotalFeesCollected(collected);
+    };
 
-      // Read from block 0 to capture all historical attestations. Public RPCs
-      // reject unbounded ranges on C-Chain mainnet, so fall back to the most
-      // recent ~2048 blocks if the full-range query is refused.
-      const attestationEvent = parseAbiItem(
-        "event AttestationIssued(address indexed subject, uint32 tier, uint64 expiry, address indexed verifier)"
-      );
-      const startBlock = network === "mainnet" ? 90498000n : 57047000n;
-      let logs;
+    const readHistory = async () => {
       try {
-        logs = await publicClient.getLogs({
-          address: contractAddress,
-          event: attestationEvent,
-          fromBlock: startBlock,
-        });
-      } catch (err) {
-        console.warn("Log fetch failed from startBlock, trying fallback:", err);
-        const latest = await publicClient.getBlockNumber();
-        logs = await publicClient.getLogs({
-          address: contractAddress,
-          event: attestationEvent,
-          fromBlock: latest > 100000n ? latest - 100000n : 0n,
-        });
+        const res = await fetch(`/api/attestations?network=${network}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const summary = (await res.json()) as AttestationSummary;
+        if (!current()) return;
+        setTierStats(summary.byTier);
+        setEvents(summary.recent);
+      } catch (e) {
+        if (current()) {
+          setTierStats(null);
+          setEvents([]);
+        }
+        throw e;
       }
+    };
 
-      const parsed: AttestationEvent[] = logs
-        .slice(-50) // last 50 events
-        .reverse()
-        .map((log) => ({
-          subject: log.args.subject as `0x${string}`,
-          tier: Number(log.args.tier),
-          expiry: log.args.expiry as bigint,
-          verifier: log.args.verifier as `0x${string}`,
-          txHash: log.transactionHash as `0x${string}`,
-          blockNumber: log.blockNumber as bigint,
-        }));
-
-      setEvents(parsed);
-
-      // Compute tier distribution
-      const stats: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-      for (const e of parsed) {
-        stats[e.tier] = (stats[e.tier] || 0) + 1;
-      }
-      setTierStats(stats);
-    } catch (e) {
-      console.error("Dashboard fetch error:", e);
-    } finally {
-      setLoading(false);
+    for (const r of await Promise.allSettled([readContract(), readHistory()])) {
+      if (r.status === "rejected") console.error("Dashboard fetch error:", r.reason);
     }
-  }, [contractAddress, network, publicClient]);
+    if (current()) setLoading(false);
+  }, [contractAddress, network]);
 
   useEffect(() => {
     fetchDashboardData();
-    const interval = setInterval(fetchDashboardData, 30000); // refresh every 30s
+    const interval = setInterval(fetchDashboardData, 60000); // the history is cached for 60s
     return () => clearInterval(interval);
   }, [fetchDashboardData]);
 
   async function lookupWallet() {
     const addr = lookupAddress.trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) {
-      setLookupError("Invalid Ethereum address");
+      setLookupError(t("invalidAddress"));
       return;
     }
     setLookupLoading(true);
@@ -352,7 +314,7 @@ export default function DashboardPage() {
       const result = await client.verify(addr);
       setLookupResult(result);
     } catch {
-      setLookupError("Could not query the contract. Check your connection.");
+      setLookupError(t("queryError"));
     } finally {
       setLookupLoading(false);
     }
@@ -372,7 +334,7 @@ export default function DashboardPage() {
 
   function formatDate(ts: number) {
     if (!ts) return "-";
-    return new Date(ts * 1000).toLocaleDateString(undefined, {
+    return new Date(ts * 1000).toLocaleDateString(locale === "es" ? "es-MX" : "en-US", {
       year: "numeric", month: "short", day: "numeric",
     });
   }
@@ -408,7 +370,7 @@ export default function DashboardPage() {
           <div key={tier} className="glass-card" style={{ textAlign: "center", padding: "1.5rem", position: "relative" }}>
             {network === "fuji" && <span className="badge badge-warning dash-demo-tag">{t("demoTag")}</span>}
             <div style={{ fontSize: "2.5rem", fontWeight: 800, color: TIER_COLORS[tier], marginBottom: "0.25rem" }}>
-              {loading ? "-" : (tierStats[tier] ?? 0)}
+              {loading || !tierStats ? "-" : (tierStats[tier] ?? 0)}
             </div>
             <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
               {TL(tier)}
@@ -566,8 +528,8 @@ export default function DashboardPage() {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
               {[1, 2, 3, 4, 5].map((tier) => {
-                const count = tierStats[tier] || 0;
-                const total = Object.values(tierStats).reduce((a, b) => a + b, 0);
+                const count = tierStats?.[tier] ?? 0;
+                const total = Object.values(tierStats ?? {}).reduce((a, b) => a + b, 0);
                 const pct = total > 0 ? Math.round((count / total) * 100) : 0;
                 return (
                   <div key={tier}>
@@ -575,7 +537,7 @@ export default function DashboardPage() {
                       <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
                         <span style={{ color: TIER_COLORS[tier], fontWeight: 600 }}>Tier {tier}</span>: {TL(tier)}
                       </span>
-                      <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)" }}>{count} ({pct}%)</span>
+                      <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)" }}>{tierStats ? `${count} (${pct}%)` : "-"}</span>
                     </div>
                     <div style={{ height: "6px", background: "var(--bg-secondary)", borderRadius: "var(--radius-full)", overflow: "hidden" }}>
                       <div style={{ height: "100%", width: `${pct}%`, background: TIER_COLORS[tier], borderRadius: "var(--radius-full)", transition: "width 0.5s ease" }} />
@@ -747,7 +709,7 @@ export default function DashboardPage() {
             <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)" }}>{t("recentDesc")}</p>
           </div>
           <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", background: "var(--bg-secondary)", padding: "0.3rem 0.75rem", borderRadius: "var(--radius-full)", border: "1px solid var(--border)" }}>
-            Auto-refresh 30s
+            {t("autoRefresh")}
           </span>
         </div>
 
@@ -758,14 +720,14 @@ export default function DashboardPage() {
           </div>
         ) : events.length === 0 ? (
           <div style={{ textAlign: "center", padding: "3rem", color: "var(--text-tertiary)" }}>
-            <p style={{ fontSize: "0.9rem" }}>{t("noEvents")}</p>
+            <p style={{ fontSize: "0.9rem" }}>{tierStats ? t("noEvents") : t("historyError")}</p>
           </div>
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
               <thead>
                 <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                  {["Subject", "Tier", "Expires", "Tx Hash"].map((h) => (
+                  {[t("colSubject"), t("tier"), t("validUntil"), t("colTx")].map((h) => (
                     <th key={h} style={{ textAlign: "left", padding: "0.6rem 0.75rem", fontSize: "0.75rem", color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 600 }}>{h}</th>
                   ))}
                 </tr>

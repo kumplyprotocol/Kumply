@@ -7,9 +7,10 @@ import { NetworkSwitchDialog } from "@/components/NetworkSwitchDialog";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { buildMetadata } from '@/lib/page-metadata';
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -24,57 +25,26 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
-  title: {
-    default: "KUMPLY | Know who's behind the wallet, or the agent",
-    template: "%s | KUMPLY",
-  },
-  description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level. Public attestations on Avalanche® C-Chain; documents stay with the identity provider. Non-custodial.",
-  keywords: ["KYC", "KYB", "KYA", "Know Your Agent", "AI agents", "Avalanche", "C-Chain", "attestation", "verification", "Fuji", "non-custodial", "on-chain", "MCP"],
-  metadataBase: new URL("https://kumply.xyz"),
-  icons: {
-    icon: [
-      { url: "/branding-kumply/png/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/branding-kumply/png/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/branding-kumply/png/favicon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/branding-kumply/png/favicon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: "/branding-kumply/png/favicon-180.png",
-  },
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/en",
-      es: "/es",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Meta.home");
+  const title = t("title");
+  return {
+    ...(await buildMetadata("/", title, t("description"))),
+    title: { default: `KUMPLY | ${title}`, template: "%s | KUMPLY" },
+    keywords: ["KYC", "KYB", "KYA", "Know Your Agent", "AI agents", "Avalanche", "C-Chain", "attestation", "verification", "Fuji", "non-custodial", "on-chain", "MCP"],
+    metadataBase: new URL("https://kumply.xyz"),
+    icons: {
+      icon: [
+        { url: "/branding-kumply/png/favicon-16.png", sizes: "16x16", type: "image/png" },
+        { url: "/branding-kumply/png/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/branding-kumply/png/favicon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/branding-kumply/png/favicon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: "/branding-kumply/png/favicon-180.png",
     },
-  },
-  openGraph: {
-    title: "Know who's behind the wallet, or the agent",
-    description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level.",
-    type: "website",
-    locale: "en_US",
-    alternateLocale: "es_MX",
-    siteName: "KUMPLY",
-    images: [
-      {
-        url: "/branding-kumply/png/social-banner-1200x630.png",
-        width: 1200,
-        height: 630,
-        alt: "KUMPLY: verification for wallets and AI agents on the Avalanche® blockchain",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Know who's behind the wallet, or the agent",
-    description: "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level.",
-    images: ["/branding-kumply/png/social-banner-1200x630.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    robots: { index: true, follow: true },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -89,6 +59,7 @@ export default async function RootLayout({
   }
 
   const messages = await getMessages();
+  const t = await getTranslations("Layout");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -131,7 +102,7 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-link" style={{
           position: 'absolute', left: '-9999px', top: '0', zIndex: 9999,
           padding: '1rem', background: 'var(--accent)', color: '#fff', fontWeight: 700,
-        }}>Skip to main content</a>
+        }}>{t("skip")}</a>
         <NextIntlClientProvider messages={messages}>
           <Web3Provider>
             <Navbar />

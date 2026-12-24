@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
+import { DEPLOYMENTS } from "@kumply/sdk";
 
 // Founding validator slots (KYB-gated — each must hold a Tier 4 attestation)
 const FOUNDING_VALIDATORS = [
@@ -47,8 +47,6 @@ function Row({ label, value, mono = true, href }: { label: string; value: string
 
 export default function L1Page() {
   const t = useTranslations('L1');
-  const { network, contractAddress } = useKumplyNetwork();
-
   const L1_CHAIN_ID         = process.env.NEXT_PUBLIC_KUMPLY_L1_CHAIN_ID || "43210";
   const L1_NAME             = "KUMPLY Compliance L1";
   const L1_SYMBOL           = "KMP";
@@ -57,9 +55,11 @@ export default function L1Page() {
   const L1_EXPLORER         = "https://testnet.avascan.info/blockchain/p/tx/2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b";
   const SUBNET_ID           = process.env.NEXT_PUBLIC_KUMPLY_L1_SUBNET_ID || "2buHAwNvaybnQ6vQYRS4TeXizZhAo33bhpnonAJu21CKYLZoST";
   const BLOCKCHAIN_ID       = process.env.NEXT_PUBLIC_KUMPLY_L1_BLOCKCHAIN_ID || "2pyvAQK1WQ318yHtnv4ZQeL9hWeJmmgMp9MEHqpJnDYttQEL6b";
-  const VALIDATOR_SET_MANAGER = process.env.NEXT_PUBLIC_CONTRACT_VALIDATOR_SET_MANAGER || "0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64";
+  const VALIDATOR_SET_MANAGER = process.env.NEXT_PUBLIC_CONTRACT_VALIDATOR_SET_MANAGER || DEPLOYMENTS.fuji.validatorSetManager;
 
-  const snowtraceBase = network === "mainnet" ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
+  // The chain and its manager only exist on Fuji, whatever network the visitor picked.
+  const contractAddress = DEPLOYMENTS.fuji.attestationStore;
+  const snowtraceBase = "https://testnet.snowtrace.io/address";
 
   return (
     <div className="container l1-container">

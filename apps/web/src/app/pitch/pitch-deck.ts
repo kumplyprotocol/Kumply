@@ -317,7 +317,7 @@ export const DECK_HTML = `
     </div>
     <h2>Don't trust the deck. Click it.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">395</div><div class="kpi-label">automated tests, CI on every push</div></div>
+      <div class="cell"><div class="kpi">400+</div><div class="kpi-label">automated tests, CI on every push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">on-chain credential lookup</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">KYC approval → credential on-chain</div></div>
     </div>
@@ -888,7 +888,7 @@ export const DECK_HTML_ES = `
     </div>
     <h2>No confíes en el deck. Compruébalo tú mismo.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">395</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
+      <div class="cell"><div class="kpi">400+</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">consulta de credencial on-chain</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">aprobación KYC → credencial on-chain</div></div>
     </div>
