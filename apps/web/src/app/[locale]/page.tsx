@@ -393,7 +393,7 @@ export default async function Home() {
         .net__meta { font-size: 0.75rem; color: var(--text-tertiary); margin: 0 0 1rem; }
         .net__list { list-style: none; margin: 0; padding: 0; }
         .net__row { padding: 0.8rem 0; border-top: 1px solid var(--border); }
-        .net__row-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .net__row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
         .net__contract { font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
         .net__link { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
         .net__link:hover { color: var(--text-primary); }
