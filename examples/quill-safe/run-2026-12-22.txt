@@ -1,0 +1,25 @@
+$ npm run check   (node check.mjs, December 22, 2026)
+
+PASS  chain id is 204204, the Quill demo L1
+PASS  the Safe needs 2 of 2 owners, and one is the Quill Verifier
+PASS  the Safe is admin and verifier of the AttestationStore
+PASS  neither owner alone, nor the account that sent the transactions, has a role
+PASS  addVerifier: succeeded, sent by the Safe to the AttestationStore  [block 1545]
+PASS  addVerifier: carries an ML-DSA-87 signature  [4627 bytes]
+PASS  addVerifier: replayed on the block before, both signatures are accepted
+PASS  addVerifier: one byte of the ML-DSA signature changed, refused  [GS024]
+PASS  addVerifier: without the ML-DSA signature, refused  [GS020]
+PASS  issueAttestation: succeeded, sent by the Safe to the AttestationStore  [block 1546]
+PASS  issueAttestation: carries an ML-DSA-87 signature  [4627 bytes]
+PASS  issueAttestation: replayed on the block before, both signatures are accepted
+PASS  issueAttestation: one byte of the ML-DSA signature changed, refused  [GS024]
+PASS  issueAttestation: without the ML-DSA signature, refused  [GS020]
+PASS  revoke: succeeded, sent by the Safe to the AttestationStore  [block 1547]
+PASS  revoke: carries an ML-DSA-87 signature  [4627 bytes]
+PASS  revoke: replayed on the block before, both signatures are accepted
+PASS  revoke: one byte of the ML-DSA signature changed, refused  [GS024]
+PASS  revoke: without the ML-DSA signature, refused  [GS020]
+PASS  verify(subject) after issuing: true, tier 5
+PASS  verify(subject) after revoking: false
+PASS  deployed code equals this repo's AttestationStore, metadata aside
+ALL PASS

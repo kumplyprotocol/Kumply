@@ -234,6 +234,7 @@ export const DECK_HTML = `
       <span class="badge live">Live on Mainnet C-Chain · Beta</span>
       <span class="badge brand">ACP-99 · ACP-77 · ICM</span>
       <span class="badge warn">Production KYC is the next milestone</span>
+      <span class="badge brand">Ask: $10,000 · 12 weeks</span>
     </div>
     <div class="footer-links">
       <a href="https://kumply.xyz">kumply.xyz</a>
@@ -254,13 +255,11 @@ export const DECK_HTML = `
     <h2>Institutions can't answer one question on-chain: who is the counterparty?</h2>
     <p class="lede">
       A regulated entity cannot transact with an EVM address it cannot resolve. And under Mexican data-protection
-      law (LFPDPPP), every party that stores the identity documents behind that resolution carries the liability for
-      holding them. So the workarounds below don't just add friction - each one duplicates a legal exposure that
+      law (LFPDPPP), every party that decides to collect and store the identity documents behind that resolution takes on its own
+      data-protection obligations. So the workarounds below don't just add friction - each one duplicates a legal exposure that
       nobody wants. What's missing is a <strong>shared counterparty-resolution layer</strong>: a way to prove who
       is on the other side without every participant holding the underlying documents.
-      Team1's own analysis of institutional RWA adoption reaches a similar conclusion: rules "must travel with the
-      token and be automatically enforced at the protocol or smart contract level" - exactly what ComplianceGate
-      does today.
+      That is the job of a KUMPLY attestation: one check, readable by any contract.
     </p>
     <div class="grid cols-3">
       <div class="cell">
@@ -312,12 +311,12 @@ export const DECK_HTML = `
   <!-- 04 · Live proof -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">Working today - every claim clickable</span>
+      <span class="eyebrow">Working today - check it yourself</span>
       <span class="slide-num">04 / 12</span>
     </div>
     <h2>Don't trust the deck. Click it.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">395</div><div class="kpi-label">automated tests, CI on every push</div></div>
+      <div class="cell"><div class="kpi">400+</div><div class="kpi-label">automated tests, CI on every push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">on-chain credential lookup</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">KYC approval → credential on-chain</div></div>
     </div>
@@ -325,9 +324,9 @@ export const DECK_HTML = `
       <div class="cell">
         <h3>Contracts verified on both networks</h3>
         <p class="proof"><span class="label">AttestationStore · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">0xa116…5F71</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">0xe796…9596</a></p>
         <p class="proof"><span class="label">ComplianceGate · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe">0x01BE…3bEe</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601">0xDe9b…1601</a></p>
         <p class="proof"><span class="label">AttestationStore · Fuji</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD">0xa3Bc…22dD</a></p>
         <p class="proof"><span class="label">ComplianceGate · Fuji</span>
@@ -338,7 +337,7 @@ export const DECK_HTML = `
           <a class="addr" href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc">0x5853…9DAc</a></p>
         <p class="proof"><span class="label">PqKeyRegistry (Fuji)</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87">0x2Ba6…1c87</a></p>
-        <p style="margin-top: 0.6rem; font-size: 0.85em;">Read-path smoke tests run live against both deployments on every release: <strong>8/8 on mainnet, 10/10 on Fuji</strong> (incl. gate rejection/admission paths).</p>
+        <p style="margin-top: 0.6rem; font-size: 0.85em;">Read-only smoke tests against both live deployments, last run December 24, 2026: <strong>8/8 on mainnet, 10/10 on Fuji</strong> (incl. gate rejection/admission paths). Run them yourself: <a href="https://github.com/kumplyprotocol/Kumply/blob/main/contracts/scripts/smoke-test.ts" target="_blank" rel="noopener noreferrer">smoke-test.ts</a>.</p>
       </div>
       <div class="cell">
         <h3>End-to-end flow, live</h3>
@@ -351,7 +350,7 @@ export const DECK_HTML = `
           <a href="https://kumply.xyz/check">Check any wallet or agent on Fuji: kumply.xyz/check</a>
         </p>
         <p class="proof" style="margin-top: 0.4rem;">
-          <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ attestations issued on Fuji - browse them live</a>
+          <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ demo attestations issued on Fuji - browse them live</a>
         </p>
       </div>
       <div class="cell">
@@ -360,15 +359,19 @@ export const DECK_HTML = `
       </div>
       <div class="cell">
         <h3>Interactive demo</h3>
-        <p>Three scenarios (DeFi pool, RWA transfer, agent marketplace) checking real attestations on the selected network - Mainnet or Fuji - no login, no wallet needed.</p>
+        <p>Three scenarios (DeFi pool, RWA transfer, agent marketplace) reading demo attestations live from the Fuji contracts - no login, no wallet needed.</p>
         <p class="proof" style="margin-top: 0.6rem;"><a href="https://kumply.xyz/demo">kumply.xyz/demo</a></p>
+        <p style="margin-top: 0.6rem;">Avalanche City, our own racing game, reads KUMPLY through the SDK to show which AI drivers are verified on Fuji. It is ours, so it does not count toward M3 or M4.</p>
+        <p class="proof" style="margin-top: 0.4rem;"><a href="https://www.avalanchecity.fun/play" target="_blank" rel="noopener noreferrer">avalanchecity.fun/play</a></p>
       </div>
     </div>
     <p class="note"><strong>Honest status:</strong> the non-custodial core (AttestationStore + ComplianceGate) is live and verified on
-      <strong>Mainnet C-Chain</strong> as a read-only beta with fees at zero - self-funded, July 2026 - alongside the full suite on Fuji Testnet.
+      <strong>Mainnet C-Chain</strong> as a read-only beta with fees at zero and zero attestations issued so far, alongside the full suite on Fuji Testnet.
+      First deployed in July 2026 and redeployed on December 22, 2026, both self-funded: the admin is now a
+      <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe that needs 2 of 3 signatures</a> instead of a single key, the read fee has a hard cap in the contract, and any change to it waits 7 days.
       Identity checks currently run on Sumsub's sandbox tier.
       The KUMPLY L1 is registered on Fuji, not yet activated, with no validators - live status at <a href="https://kumply.xyz/l1">kumply.xyz/l1</a>.
-      Production identity checks and mainnet fee activation are exactly what this grant funds - see slide 11.</p>
+      Production identity checks and the first real users on mainnet are what this grant funds - see slide 11.</p>
   </section>
 
   <!-- 05 · How it works -->
@@ -392,7 +395,7 @@ export const DECK_HTML = `
       <div class="flow-step">
         <span class="step-label">3 · Compose</span>
         <h3>Anyone verifies free</h3>
-        <p><code>verify(address)</code> from any contract or the SDK (cross-L1 via ICM is planned, M4). Sub-second, no API keys.</p>
+        <p><code>verify(address)</code> from any contract or the SDK (cross-L1 via ICM is planned). Sub-second, no API keys.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">4 · Enforce</span>
@@ -430,17 +433,19 @@ export const DECK_HTML = `
         chainId 43210, 2-second blocks, KMP gas token, deployer allow-list gated by KYB.</p>
       </div>
       <div class="cell">
-        <h3>ICM: a network-wide primitive (planned, M4)</h3>
-        <p>Planned (M4): attestations propagated to other Avalanche L1s via Interchain Messaging, so that
+        <h3>ICM: a network-wide primitive (planned)</h3>
+        <p>Planned, after this grant: attestations propagated to other Avalanche L1s via Interchain Messaging, so that
         one verification could serve the whole ecosystem, not one chain. Not shipped yet.</p>
       </div>
       <div class="cell">
         <h3>C-Chain composability</h3>
-        <p><code>ComplianceGate</code> drops into any EVM dApp as a 3-line dependency: institutional pools,
-        accredited markets, qualified lending - without migrating anything.</p>
+        <p>Any EVM contract can call <code>verify(address)</code> in a few lines and decide what to require: a person at a given
+        tier, a business or an agent - without migrating anything. Use cases we have in mind: institutional pools, accredited
+        markets, qualified lending. The <code>ComplianceGate</code> deployed today is the simplest version: it checks a minimum tier only,
+        so a business or agent attestation also passes it.</p>
       </div>
     </div>
-    <p class="note"><strong>Update, December 7 and 14, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
+    <p class="note"><strong>Update, December 7, 14 and 22, 2026: post-quantum issuer signatures.</strong> On Fuji, issuance
       also publishes an ML-DSA-65 (NIST FIPS 204) signature over the attestation record, under an issuer key registered
       first in <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 checks it with
       <code>checkPqAttestation(wallet)</code>. Ava Labs engineers have since published a proof-of-concept ML-DSA precompile
@@ -449,8 +454,10 @@ export const DECK_HTML = `
       On December 14 the PR author merged our Fuji signature into the precompile's test suite as a cross-implementation
       vector (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); its comment reads "A KUMPLY attestation signature published on Avalanche Fuji", and he <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">wrote</a>: "I'm really glad to see that it works with an independent code base." It sits on his
       work branch and reaches libevm's main branch only if the precompile does. The precompile
-      is experimental and not enabled on any network; our signatures are a testnet demo and protect the attestation
-      record, not the wallet. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
+      is experimental and not enabled on C-Chain or Fuji; our signatures are a testnet demo and protect the attestation
+      record, not the wallet. On December 22, on the test L1 of Quill, Ava Labs' post-quantum signing for Safe multisigs,
+      a Safe that needs an ordinary and an ML-DSA-87 signature issued and revoked an attestation on our unchanged
+      contract (<a href="https://github.com/kumplyprotocol/Kumply/tree/main/examples/quill-safe" target="_blank" rel="noopener noreferrer">our own test, with its limits</a>); our live contracts are not run this way today. On December 7, @avax reposted <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">our post about the precompile test</a>; that is reach, not an endorsement. Full writeup: <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
   <!-- 07 · KYA -->
@@ -459,17 +466,17 @@ export const DECK_HTML = `
       <span class="eyebrow">Differentiator</span>
       <span class="slide-num">07 / 12</span>
     </div>
-    <h2>KYA - Know Your Agent. Agents tied to an accountable owner.</h2>
+    <h2>KYA - Know Your Agent. Agents tied to a verified owner.</h2>
     <p class="lede">
       Agentic DeFi is arriving: autonomous market makers, AI portfolio managers, on-chain agents holding real budgets.
       Every protocol will need to distinguish a <strong>trusted, bounded agent</strong> from an anonymous script -
-      and few composable on-chain rails exist for that today (Kite AI's Agent Passport on Avalanche is pseudonymous,
-      with no KYB behind it).
+      and few composable on-chain rails exist for that today (Kite AI's Agent Passport on Avalanche proves an agent belongs to a verified human, but by design the service provider
+      <a href="https://docs.avax.network/blog/kite-passport-technical-deep-dive" target="_blank" rel="noopener noreferrer">cannot learn which one</a>).
     </p>
     <div class="grid cols-3">
       <div class="cell">
         <h3>Tier 5 attestations</h3>
-        <p>Agents get an on-chain Tier 5 credential, designed to tie back to a verified owner (Tier 4 KYB) - accountability chains upward.</p>
+        <p>Agents get an on-chain Tier 5 credential, designed to tie back to a verified owner (Tier 4 KYB), so whoever deals with the agent can check who is behind it.</p>
       </div>
       <div class="cell">
         <h3>People, businesses and agents in one system</h3>
@@ -509,7 +516,7 @@ export const DECK_HTML = `
     <p class="lede" style="margin-top: 1.5rem;">
       <strong>Software-only by design:</strong> non-custodial, no fiat rails, no tradable token sale.
       KMP is the L1 gas token, not an investment product. This posture is designed to keep KUMPLY outside
-      regulated financial classifications - a written Mexican legal opinion is planned within M3, before any fee is activated on mainnet.
+      regulated financial classifications - a written Mexican legal opinion is planned within M2, before the first real verification and before any fee is activated on mainnet.
     </p>
   </section>
 
@@ -525,7 +532,7 @@ export const DECK_HTML = `
       evidence of committed demand. Converting it into named design partners - Avalanche builders and startups,
       KUMPLY's actual near-term buyer, not necessarily a regulated institution - is milestone M0: scoped, dated,
       and costed at zero on slide 11. The 2 pilot integrators M0 is scoped to confirm (one technical pilot has run so far, see the September 30 update
-      below) are the candidates for M4's pilot integrations - one proof-of-concept pipeline, not two separate asks.
+      below) are the candidates for M3's integrations - one pipeline, not two separate asks.
       We would rather show you the gap than have you find it.</p>
     <p class="note"><strong>Update, September 24 and October 2, 2026:</strong> the gap above just narrowed by a real data point, not
       a projection. A live KYA technical workshop with Team1 LatAm ended with <strong>13 on-chain attestations issued on the night
@@ -551,27 +558,27 @@ export const DECK_HTML = `
     <div class="grid cols-3">
       <div class="cell">
         <h3>Regulatory pressure</h3>
-        <p>Under LFPDPPP, every party storing identity documents carries the liability for them. Attestations put the
+        <p>Under LFPDPPP, every party that decides to collect and store identity documents takes on its own obligations for them. Attestations put the
         <em>proof</em> on-chain and leave the <em>documents</em> with one independent processor - the exposure stops duplicating.</p>
       </div>
       <div class="cell">
         <h3>The institutional standard, at scale</h3>
-        <p>ERC-3643 has tokenised <strong>$32B+ of real-world assets across 180+ jurisdictions</strong>. The SEC names
-        it in official speeches, DTCC integrated it into ComposerX, MAS builds on it in Project Guardian, and an ISO
-        process is advancing. Its architecture is the one we converged on independently: an on-chain identity registry,
+        <p>Tokeny, the company that created ERC-3643, reports <strong><a href="https://tokeny.com/erc3643/" target="_blank" rel="noopener noreferrer">$28B+ in assets tokenised</a></strong> with it.
+        The SEC Chairman named it in <a href="https://www.sec.gov/newsroom/speeches-statements/atkins-digital-finance-revolution-073125" target="_blank" rel="noopener noreferrer">a July 2025 speech</a> as an example of a standard with compliance built in, DTCC lists it among
+        <a href="https://www.ledgerinsights.com/dtcc-joins-rwa-tokenization-body-erc3643/" target="_blank" rel="noopener noreferrer">the main standards ComposerX supports</a>, and there is <a href="https://www.erc3643.org/news/iso-standardization-initiative-for-the-t-rex-erc-3643-permissioned-tokens" target="_blank" rel="noopener noreferrer">a proposal to take it to ISO</a>. Its architecture is close to ours: an on-chain identity registry,
         verified claims, trusted issuers, and a compliance check before every transfer.</p>
       </div>
       <div class="cell">
         <h3>Avalanche is already where institutions go</h3>
-        <p>Evergreen subnets embed KYC/KYB at the chain level through validator permissioning and allow-lists, and
-        Franklin Templeton and KKR have already launched tokenised funds on Avalanche. The stated appeal
-        is a chain <em>where every validator is known and KYC'd</em>. That is precisely what our L1 enforces in
-        contract code rather than by policy.</p>
+        <p>Avalanche's <a href="https://www.avax.network/about/blog/avalanche-launches-evergreen-for-institutional-blockchain-deployments" target="_blank" rel="noopener noreferrer">Evergreen L1s</a> were launched so institutions can control who uses and who validates a chain.
+        Franklin Templeton brought <a href="https://www.avax.network/about/blog/franklin-templeton-launches-tokenized-money-market-fund-benji-avalanche" target="_blank" rel="noopener noreferrer">its tokenised money market fund</a> to Avalanche in 2024, and Securitize tokenised
+        <a href="https://www.ledgerinsights.com/kkr-fund-tokenized-avalanche-public-blockchain/" target="_blank" rel="noopener noreferrer">an interest in a KKR fund</a> on it in 2022. Our L1 is designed to require a KYB attestation from every validator
+        in contract code; it is registered on Fuji and not activated yet.</p>
       </div>
       <div class="cell">
         <h3>Ecosystem signal</h3>
-        <p>Avalanche's LatAm Institutional Hackathon (May 2026) was built around challenges defined by Arkangeles and
-        Bankaool. The ecosystem is actively sourcing institutional deployment paths for this region - that demand
+        <p>Avalanche's <a href="https://build.avax.network/events/8a8ee2e9-d91d-4087-adba-c1221b72e407" target="_blank" rel="noopener noreferrer">LatAm Institutional Hackathon</a> (May 2026) was built around challenges from financial companies in the
+        region, with sessions on Arkangeles' and Bankaool's. The ecosystem is actively sourcing institutional deployment paths for this region - that demand
         signal is Avalanche's, not ours to claim.</p>
       </div>
       <div class="cell">
@@ -633,10 +640,11 @@ export const DECK_HTML = `
       every project. They join all our meetings, share ideas, and bring new perspectives to the community. They
       also post regularly about Avalanche, helping more people learn about the ecosystem and stay connected.
       Their energy and teamwork make our community stronger." Full writeup and screenshot: <a href="https://kumply.xyz/blog/team1-global-weekly-recognition" target="_blank" rel="noopener noreferrer">kumply.xyz/blog/team1-global-weekly-recognition</a>.</p>
-    <p class="note" style="margin-top: 1rem;"><strong>Bus factor, addressed:</strong> most shipped code still runs
+    <p class="note" style="margin-top: 1rem;"><strong>Bus factor, stated plainly:</strong> most shipped code still runs
       through one founder today (Giovanny - every commit attributable to him, verifiable in the repo's public
-      history). Monserrat has now shipped a real fix here too (commit <code>49177e0</code>, address validation
-      before <code>readContract</code>) - a second contributor is real, just not yet at parity. An outside contributor (not on the team) has also had three pull requests merged, each closing a "good first issue": <a href="https://github.com/kumplyprotocol/Kumply/pull/24" target="_blank" rel="noopener noreferrer">an ESLint fix</a>, <a href="https://github.com/kumplyprotocol/Kumply/pull/25" target="_blank" rel="noopener noreferrer">removal of an unused config file and image</a> and a pure <code>meetsTierRequirement()</code> helper in the SDK, with tests, that follows the tier rule (<a href="https://github.com/kumplyprotocol/Kumply/pull/26" target="_blank" rel="noopener noreferrer">PR #26</a>). That is one outside contributor with three PRs, not a contributor community.</p>
+      history). Monserrat reviews and merges: as of December 24, 2026, 63 of the 107 merged pull requests were merged from the M0nsxx account,
+      and a merge to main needs an approval from someone other than the author. On code, Monserrat has shipped one fix so far (<a href="https://github.com/kumplyprotocol/Kumply/commit/49177e0ade1c673e0267a8686f54f10b585c05ff" target="_blank" rel="noopener noreferrer">commit <code>49177e0</code></a>, address validation
+      before <code>readContract</code>) and has a <a href="https://github.com/kumplyprotocol/Kumply/pull/112" target="_blank" rel="noopener noreferrer">home page redesign</a> in review. So review and merge no longer depend on one person; writing the code still mostly does. An outside contributor (not on the team) has also had three pull requests merged, each closing a "good first issue": <a href="https://github.com/kumplyprotocol/Kumply/pull/24" target="_blank" rel="noopener noreferrer">an ESLint fix</a>, <a href="https://github.com/kumplyprotocol/Kumply/pull/25" target="_blank" rel="noopener noreferrer">removal of an unused config file and image</a> and a pure <code>meetsTierRequirement()</code> helper in the SDK, with tests, that follows the tier rule (<a href="https://github.com/kumplyprotocol/Kumply/pull/26" target="_blank" rel="noopener noreferrer">PR #26</a>). That is one outside contributor with three PRs, not a contributor community.</p>
   </section>
 
   <!-- 11 · Roadmap & funds -->
@@ -651,19 +659,23 @@ export const DECK_HTML = `
         <thead><tr><th>Milestone</th><th>Deliverable</th><th>Weeks</th><th>Budget</th></tr></thead>
         <tbody>
           <tr><td>M0</td><td>Demand validation - 5 structured interviews with Avalanche L1 operators, payment platforms, and KYC providers serving LatAm. Deliverable: a published findings document with attributable quotes, plus either 2 confirmed pilot integrators (Avalanche builders/startups, not necessarily regulated institutions) or a documented decision to re-target the ICP. Runs whether or not this grant is funded, and is not a disbursement gate - M1 starts in parallel in week 1</td><td class="num">1–2</td><td class="num">$0</td></tr>
-          <tr><td>M1</td><td>Security &amp; quality hardening of AttestationStore + ComplianceGate: static analysis (Slither/Aderyn), fuzz + invariant test suite, expanded edge-case coverage, failure detection and alerting on the attestation-issuance path, and a published threat-model report - findings fixed, all in-repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
-          <tr><td>M2</td><td>Mexican legal entity incorporated (a hard prerequisite: Sumsub's production tier requires one), then Sumsub production activated and the first real KYC attestations issued on-chain end-to-end. Includes a ring-fenced reserve for Tier-4 KYB provisioning, which M4's validator gating depends on</td><td class="num">2–6</td><td class="num">$3,000</td></tr>
-          <tr><td>M3</td><td>Issuance fee activation on Mainnet C-Chain (reads stay free) - the free read layer is already live and verified on mainnet (self-funded, July 2026); this milestone adds a written Mexican fintech legal opinion, trademark registration with IMPI, migrates admin/treasury to cold-key ops, enables fees post-hardening, and ships the SDK mainnet release on npm</td><td class="num">6–9</td><td class="num">$2,000</td></tr>
-          <tr><td>M4</td><td>KUMPLY L1 validator activation on Fuji; ICM integration for cross-L1 attestation reads; 2 pilot integrations generating mainnet activity</td><td class="num">9–12</td><td class="num">$3,000</td></tr>
+          <tr><td>M1</td><td>Security hardening of AttestationStore + ComplianceGate: static analysis (Slither/Aderyn), fuzz + invariant tests in CI, and an alert when an attestation fails to issue. <strong>Proof:</strong> a public threat-model report with every finding fixed or explained, all in the repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
+          <tr><td>M2</td><td>Ready for real people: Mexican company, full privacy notice, written legal opinion, Sumsub in production. No real person is verified before the privacy notice and the opinion are in place. <strong>Proof:</strong> the first real KYC attestation on Mainnet C-Chain, with its transaction</td><td class="num">1–7</td><td class="num">$3,000</td></tr>
+          <tr><td>M3</td><td>2 projects outside our team check KUMPLY in their live product, at least 1 of them on mainnet. The September pilot on Fuji does not count by itself. <strong>Proof:</strong> their public link and transactions from wallets that are not ours</td><td class="num">4–9</td><td class="num">$2,000</td></tr>
+          <tr><td>M4</td><td>Real use: 4 integrated projects in total and 25 real people verified on mainnet, none of them from our team. <strong>Proof:</strong> on-chain attestations and a public results report, including what did not work</td><td class="num">8–12</td><td class="num">$3,000</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note"><strong>M0 is already producing signal, not just plans.</strong> One external integrator,
-      0xgasless, has now run a technical pilot (see the September 30 update on slide 9). A separate early conversation - with
-      Fernando, founder of <a href="https://wasiai.io/" target="_blank" rel="noopener noreferrer">WasiAI</a>, a
+      0xgasless, has now run a technical pilot (see the September 30 update on slide 9). A separate early conversation - with the founder of a
       multi-chain agentic-payments platform live on Avalanche among other networks - closed with a clear "not yet":
-      no real funds at stake today, revisit once third parties can publish paid agents on the platform. Itself a
-      real M0 finding, not a setback.</p>
+      no real funds at stake today, revisit once third parties can publish paid agents on the platform. Itself a real M0 finding, not a setback. What is still missing, as of December 24, 2026: the findings document is not
+      published yet, and one of the two pilot integrators is still to be confirmed. Weeks in the table are counted from approval.</p>
+    <p class="note"><strong>Plan updated on December 24, 2026: same ask, same 12 weeks, clearer proof.</strong> We reviewed our own
+      milestones the way a grant reviewer would and changed three things. The legal opinion moved from M3 to M2, so it comes
+      before the first real verification. M3 and M4 now pay for projects and people using KUMPLY. L1 activation, ICM, the
+      issuance fee, the trademark and business verification (KYB) are out of this grant: they stay on our roadmap, and we take
+      them up when an integrator needs them.</p>
     <p class="note"><strong>M1 is not theoretical - here is one we found while preparing this application.</strong>
       A verified identity check failed to produce its on-chain credential. The cause: Fuji's public RPC
       intermittently returned a gas estimate of ~9.3&times;10<sup>15</sup>, far above the block limit, so issuance reverted
@@ -671,47 +683,26 @@ export const DECK_HTML = `
       wasn't the bad estimate - it was that the failure was <strong>silent</strong>. That is precisely the class of work
       M1 funds: not just static analysis, but detection and alerting so a dropped attestation surfaces immediately
       instead of looking like a hung spinner.</p>
-    <p class="note"><strong>Where the dollars actually go.</strong> M0 costs nothing but sequencing - it is the first thing
-      we do, because the weakest part of this application is unproven demand and we would rather resolve that in week two
-      than discover it in month six. Everything after it is hard costs, itemised against
-      <strong>Sumsub's published rates (checked August 2026)</strong>: Basic is $149/month minimum at $1.35 per
-      verification, Compliance $299/month at $1.85. <strong>M2's $3,000 breaks down as ~$900 for six months of Sumsub
-      Basic, ~$1,000 to incorporate the Mexican entity, and ~$1,100 ring-fenced against the pending Enterprise
-      quote for Tier-4 KYB.</strong> That reserve is deliberate rather than padding: KYB is the gate on validator
-      registration, so M4 cannot be delivered as written if Tier-4 provisioning is unfunded - and Enterprise pricing
-      is the one line we genuinely cannot forecast. If the quote lands lower, the balance goes back or gets
-      reallocated with your approval; if it lands higher, we re-scope rather than overrun. At our volume the Basic
-      monthly floor already covers ~110 verifications, so no separate per-check line is needed.
-      We start on Basic rather than Compliance deliberately: the delta is AML screening. Whether any AML obligation
-      applies to KUMPLY itself is part of the written legal opinion in M3; until then we upgrade the month a customer requires it, not
-      before. Six months of runway, not twelve, because this is a twelve-week programme and we would rather return
-      unspent scope than pre-buy a subscription for a product still proving demand. Tier-4 <strong>KYB is Enterprise-only
-      and quoted per customer; that quote is pending</strong>, and we will re-scope against it rather than pad now.
-      Unlike the recurring identity-verification and hardening costs this grant is designed to cover, M2's $1,000
-      incorporation fee is a one-time cost we can self-fund if needed - it would come out of runway we'd rather put
-      elsewhere, delaying other non-critical spend, not blocking the milestone.
-      M3 covers the written Mexican fintech legal opinion, IMPI trademark registration, and cold-key
-      treasury setup before any fee is switched on. If the legal opinion or IMPI trademark costs turn out not to be
-      grant-eligible, that portion of M3 gets reassigned to extending M1's security scope instead - the milestone
-      still delivers, just with more hardening and less paperwork. <strong>M4</strong> covers a year of dedicated validator node hosting
-      alongside the ICM work and two pilot integrations.
-      <strong>M1 is $2,000</strong>, up from our first draft, because its scope grew: on top of the open-source tooling
-      (Slither, Aderyn, fuzzing) and the published threat model, it now funds failure detection and alerting on the
-      issuance path - the gap the incident above exposed.</p>
-    <p class="note"><strong>Sized for discretion.</strong> Milestones are independently scoped, so the plan degrades gracefully
-      if funded below the full ask: <strong>$5,000</strong> delivers M1–M2 (hardened contracts, incorporated entity, real
-      production verifications), <strong>$7,000</strong> adds mainnet fee activation and the legal opinion, and the full
-      <strong>$10,000</strong> completes L1 activation and pilot integrations. Note where the money is <em>not</em>
-      concentrated: identity-verification vendor costs are roughly <strong>20% of the total ask</strong>, and over half
-      of that is the returnable KYB reserve. The rest is
-      security work, a legal entity and opinion, and infrastructure that keeps a compliance L1 running. What this
-      budget deliberately does
-      <strong>not</strong> include: a formal third-party audit of the L1
-      validator manager, scoped for Retro9000 / Accelerator funding once mainnet usage proves demand. Nothing this grant
-      puts on mainnet custodies user funds. <strong>Already shipped self-funded before this application</strong> - and not
-      billed to it: the mainnet C-Chain launch of the non-custodial core (verified on Snowtrace), the full test suite with CI,
-      the published SDK on npm, and the live dashboard/demo at kumply.xyz.</p>
-    <p class="note"><strong>Also self-funded before this application: an audit against the real Avalanche source, not just docs.</strong>
+    <p class="note"><strong>Where the dollars actually go.</strong> M0 costs nothing and we do it first, because unproven demand is
+      the weakest part of this application. <strong>M1, M3 and M4 pay for our engineering time</strong>: hardening, helping each team
+      integrate, and running the service while people use it. <strong>M2 pays for outside costs</strong>: ~$900 for six months of Sumsub Basic
+      ($149/month minimum at $1.35 per verification, Sumsub's published rates, checked December 24, 2026) and ~$2,100 for the
+      company, the privacy notice and the legal opinion. Those quotes are still pending. If they come in lower, the balance moves to
+      security work, with your approval; if they come in higher, we tell you before spending and adjust the scope with you.
+      The Sumsub monthly minimum already covers about 110 verifications, well above the 25 people in M4.
+      Whether any anti-money-laundering obligation applies to KUMPLY itself is part of the legal opinion.</p>
+    <p class="note"><strong>What could delay us.</strong> The company, the legal opinion and Sumsub's review depend on third parties, so they
+      start in week 1. If one of them slips, the M3 integrations keep moving on Fuji, we say so in public, and the second half of the grant waits.</p>
+    <p class="note"><strong>Two halves, so you risk less.</strong> We suggest $5,000 at the start, because the outside costs in M2 come first, and the other $5,000 only when the
+      M3 and M4 proofs are public: $2,000 and $3,000. Paying milestone by milestone also works for us. <strong>$5,000</strong> covers M1 and M2: hardened contracts and
+      the first real verification. <strong>$7,000</strong> adds two live integrations. <strong>$10,000</strong> takes it to four integrated projects and 25
+      verified people.</p>
+    <p class="note"><strong>What this budget does not include:</strong> a third-party audit. During M1 we will request quotes through the
+      <a href="https://build.avax.network/audits" target="_blank" rel="noopener noreferrer">Avalanche audit program</a>, which is free, so that the next step has a real price. Nothing this grant puts on
+      mainnet custodies user funds. <strong>Already shipped and self-funded, not billed here:</strong> the mainnet contracts, managed since
+      December 22 by a <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe that needs 2 of 3 signatures</a>; the test suite with CI;
+      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> on npm, pointing to the <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">current mainnet contracts</a>; and the live dashboard and demo.</p>
+    <p class="note"><strong>Also self-funded before this application: our own review against the real Avalanche source, not just docs.</strong> Not a third-party audit.
       Checking KumplyValidatorSetManager against ava-labs/icm-contracts directly found a critical bug in our own contract that would have
       permanently blocked L1 activation - fixed, redeployed, and re-verified on Fuji. The same pass filed 3 real
       documentation bugs upstream in the community AVAXSKILLS package
@@ -724,7 +715,7 @@ export const DECK_HTML = `
       (<a href="https://github.com/Ayomisco/avaxskills/pull/5" target="_blank" rel="noopener noreferrer">#5</a>,
       <a href="https://github.com/Ayomisco/avaxskills/pull/6" target="_blank" rel="noopener noreferrer">#6</a>,
       <a href="https://github.com/Ayomisco/avaxskills/pull/7" target="_blank" rel="noopener noreferrer">#7</a>,
-      none merged yet). Full writeup:
+      none merged as of December 24, 2026). Full writeup:
       <a href="https://github.com/kumplyprotocol/Kumply/blob/main/docs/audits/avalanche-ecosystem-audit-2026-08-17.md" target="_blank" rel="noopener noreferrer">docs/audits</a>.</p>
   </section>
 
@@ -735,12 +726,12 @@ export const DECK_HTML = `
       <span class="slide-num">12 / 12</span>
     </div>
     <h2>Fund the bridge from beta to production.</h2>
-    <p class="lede">
+    <p class="lede"><strong>We ask for $10,000 over 12 weeks, in two halves:</strong> M1 $2,000, M2 $3,000, M3 $2,000 and M4 $3,000. M0 costs nothing.</p>
+    <p class="lede" style="margin-top: 1rem;">
       KUMPLY is already built, tested, and live on Mainnet C-Chain as a free read-only beta - we shipped
-      that ourselves. What stands between this beta and real production verifications are exactly two things
-      a bootstrapped two-person team cannot self-fund: <strong>production identity-verification costs</strong>
-      and a <strong>disciplined security-hardening pass</strong> before fees go live on the mainnet core.
-      That is what this grant buys - everything else, we ship ourselves.
+      that ourselves. Two things stand between this beta and real production verifications, and a bootstrapped two-person team cannot pay for both on its own: <strong>production identity-verification costs</strong>
+      and a <strong>disciplined security-hardening pass</strong> before the first real person is verified. That is the first $5,000 (M1 and M2). The other $5,000 pays for use:
+      two projects live with KUMPLY (M3), then four projects and 25 real people verified on mainnet (M4). That second half is paid only when its proof is public.
     </p>
     <div class="grid cols-2">
       <div class="cell">
@@ -757,6 +748,7 @@ export const DECK_HTML = `
       <a href="https://discord.gg/fuSpmPa9dc">Discord</a>
       <a href="https://t.me/+1X7jBa3Avb84NWU5">Telegram</a>
       <a href="https://x.com/kumplyavax">X</a>
+      <a href="mailto:hello@kumply.xyz">hello@kumply.xyz</a>
       <a href="https://kumply.xyz/demo">Live demo</a>
       <a href="https://kumply.xyz/verify">Verification flow</a>
       <a href="https://kumply.xyz/check">Check a wallet</a>
@@ -765,7 +757,7 @@ export const DECK_HTML = `
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
       <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
       <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
-      <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
+      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">Snowtrace</a>
     </div>
     <p class="legal">
       The AVALANCHE® and AVAX® trademarks are owned by Ava Labs, Inc. KUMPLY is an independent project -
@@ -804,6 +796,7 @@ export const DECK_HTML_ES = `
       <span class="badge live">En vivo en Mainnet C-Chain · Beta</span>
       <span class="badge brand">ACP-99 · ACP-77 · ICM</span>
       <span class="badge warn">KYC de producción es el próximo milestone</span>
+      <span class="badge brand">Pedimos: $10,000 · 12 semanas</span>
     </div>
     <div class="footer-links">
       <a href="https://kumply.xyz">kumply.xyz</a>
@@ -824,12 +817,10 @@ export const DECK_HTML_ES = `
     <h2>Las instituciones no pueden responder una pregunta on-chain: ¿quién es la contraparte?</h2>
     <p class="lede">
       Una entidad regulada no puede transaccionar con una dirección EVM que no puede resolver. Y bajo la ley mexicana
-      de protección de datos (LFPDPPP), cada parte que almacena los documentos de identidad detrás de esa resolución
-      carga con la responsabilidad de conservarlos. Así que los parches de abajo no solo agregan fricción - cada uno
+      de protección de datos (LFPDPPP), cada parte que decide recabar y guardar los documentos de identidad detrás de esa resolución
+      asume sus propias obligaciones de protección de datos. Así que los parches de abajo no solo agregan fricción - cada uno
       duplica una exposición legal que nadie quiere. Lo que falta es una <strong>capa compartida de resolución de contraparte</strong>: una forma de probar quién está del otro lado sin que cada participante conserve
-      los documentos subyacentes. El propio análisis de Team1 sobre adopción institucional de RWA llega a una
-      conclusión similar: las reglas "deben viajar con el token y aplicarse automáticamente a nivel de protocolo
-      o smart contract" - exactamente lo que hace ComplianceGate hoy.
+      los documentos subyacentes. Ese es el trabajo de una attestation de KUMPLY: una verificación que cualquier contrato puede leer.
     </p>
     <div class="grid cols-3">
       <div class="cell">
@@ -881,12 +872,12 @@ export const DECK_HTML_ES = `
   <!-- 04 · Prueba en vivo -->
   <section class="slide">
     <div class="slide-head">
-      <span class="eyebrow">Funcionando hoy - cada dato es verificable con un clic</span>
+      <span class="eyebrow">Funcionando hoy - compruébalo</span>
       <span class="slide-num">04 / 12</span>
     </div>
     <h2>No confíes en el deck. Compruébalo tú mismo.</h2>
     <div class="grid cols-3">
-      <div class="cell"><div class="kpi">395</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
+      <div class="cell"><div class="kpi">400+</div><div class="kpi-label">tests automatizados, CI en cada push</div></div>
       <div class="cell"><div class="kpi">&lt; 1 s</div><div class="kpi-label">consulta de credencial on-chain</div></div>
       <div class="cell"><div class="kpi">~3 s</div><div class="kpi-label">aprobación KYC → credencial on-chain</div></div>
     </div>
@@ -894,9 +885,9 @@ export const DECK_HTML_ES = `
       <div class="cell">
         <h3>Contratos verificados en ambas redes</h3>
         <p class="proof"><span class="label">AttestationStore · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">0xa116…5F71</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">0xe796…9596</a></p>
         <p class="proof"><span class="label">ComplianceGate · Mainnet</span>
-          <a class="addr" href="https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe">0x01BE…3bEe</a></p>
+          <a class="addr" href="https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601">0xDe9b…1601</a></p>
         <p class="proof"><span class="label">AttestationStore · Fuji</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD">0xa3Bc…22dD</a></p>
         <p class="proof"><span class="label">ComplianceGate · Fuji</span>
@@ -907,7 +898,7 @@ export const DECK_HTML_ES = `
           <a class="addr" href="https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc">0x5853…9DAc</a></p>
         <p class="proof"><span class="label">PqKeyRegistry (Fuji)</span>
           <a class="addr" href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87">0x2Ba6…1c87</a></p>
-        <p style="margin-top: 0.6rem; font-size: 0.85em;">Se corren smoke tests de lectura en vivo contra ambos despliegues en cada release: <strong>8/8 en mainnet, 10/10 en Fuji</strong> (incl. rutas de rechazo/admisión del gate).</p>
+        <p style="margin-top: 0.6rem; font-size: 0.85em;">Smoke tests de solo lectura contra los dos despliegues en vivo, última corrida el 24 de diciembre de 2026: <strong>8/8 en mainnet, 10/10 en Fuji</strong> (incl. rutas de rechazo/admisión del gate). Córrelos tú: <a href="https://github.com/kumplyprotocol/Kumply/blob/main/contracts/scripts/smoke-test.ts" target="_blank" rel="noopener noreferrer">smoke-test.ts</a>.</p>
       </div>
       <div class="cell">
         <h3>Flujo end-to-end, en vivo</h3>
@@ -920,7 +911,7 @@ export const DECK_HTML_ES = `
           <a href="https://kumply.xyz/check">Revisa cualquier wallet o agente en Fuji: kumply.xyz/check</a>
         </p>
         <p class="proof" style="margin-top: 0.4rem;">
-          <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ attestations emitidas en Fuji - explóralas en vivo</a>
+          <a href="https://kumply.xyz/dashboard">__TOTAL_ATTESTATIONS__ attestations de demo emitidas en Fuji - explóralas en vivo</a>
         </p>
       </div>
       <div class="cell">
@@ -929,15 +920,19 @@ export const DECK_HTML_ES = `
       </div>
       <div class="cell">
         <h3>Demo interactivo</h3>
-        <p>Tres escenarios (pool DeFi, transferencia RWA, marketplace de agentes) que verifican attestations reales en la red seleccionada - Mainnet o Fuji - sin login, sin wallet.</p>
+        <p>Tres escenarios (pool DeFi, transferencia RWA, marketplace de agentes) que leen attestations de demo en vivo desde los contratos de Fuji - sin login, sin wallet.</p>
         <p class="proof" style="margin-top: 0.6rem;"><a href="https://kumply.xyz/demo">kumply.xyz/demo</a></p>
+        <p style="margin-top: 0.6rem;">Avalanche City, nuestro propio juego de carreras, lee KUMPLY con el SDK para mostrar qué pilotos de IA están verificados en Fuji. Es nuestro, así que no cuenta para M3 ni M4.</p>
+        <p class="proof" style="margin-top: 0.4rem;"><a href="https://www.avalanchecity.fun/play" target="_blank" rel="noopener noreferrer">avalanchecity.fun/play</a></p>
       </div>
     </div>
     <p class="note"><strong>Estado honesto:</strong> el núcleo no-custodial (AttestationStore + ComplianceGate) está en vivo y verificado en
-      <strong>Mainnet C-Chain</strong> como beta de solo lectura con comisiones en cero - autofinanciado, julio 2026 - junto con la suite completa en Fuji Testnet.
+      <strong>Mainnet C-Chain</strong> como beta de solo lectura con comisiones en cero y cero attestations emitidas hasta ahora, junto con la suite completa en Fuji Testnet.
+      Se desplegó por primera vez en julio de 2026 y de nuevo el 22 de diciembre de 2026, las dos veces con fondos propios: el admin ahora es una
+      <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe que necesita 2 de 3 firmas</a> en vez de una sola llave, la comisión de lectura tiene un tope fijo en el contrato y cualquier cambio espera 7 días.
       Las verificaciones de identidad corren hoy en el tier sandbox de Sumsub.
       La L1 de KUMPLY está registrada en Fuji, todavía sin activar y sin validadores - estado en vivo en <a href="https://kumply.xyz/l1">kumply.xyz/l1</a>.
-      Verificaciones de identidad en producción y activación de comisiones en mainnet es exactamente lo que financia este grant - ver diapositiva 11.</p>
+      Las verificaciones de identidad en producción y los primeros usuarios reales en mainnet son lo que financia este grant - ver diapositiva 11.</p>
   </section>
 
   <!-- 05 · Cómo funciona -->
@@ -961,7 +956,7 @@ export const DECK_HTML_ES = `
       <div class="flow-step">
         <span class="step-label">3 · Componer</span>
         <h3>Cualquiera verifica gratis</h3>
-        <p><code>verify(address)</code> desde cualquier contrato o el SDK (cross-L1 vía ICM está planeado, M4). Menos de un segundo, sin API keys.</p>
+        <p><code>verify(address)</code> desde cualquier contrato o el SDK (cross-L1 vía ICM está planeado). Menos de un segundo, sin API keys.</p>
       </div>
       <div class="flow-step">
         <span class="step-label">4 · Exigir</span>
@@ -1000,17 +995,19 @@ export const DECK_HTML_ES = `
         chainId 43210, bloques de 2 segundos, token de gas KMP, allow-list de deployers con gating KYB.</p>
       </div>
       <div class="cell">
-        <h3>ICM: una primitiva de toda la red (planeado, M4)</h3>
-        <p>Planeado (M4): attestations propagadas a otras L1 de Avalanche vía Interchain Messaging, para que
+        <h3>ICM: una primitiva de toda la red (planeado)</h3>
+        <p>Planeado, después de este grant: attestations propagadas a otras L1 de Avalanche vía Interchain Messaging, para que
         una sola verificación pudiera servir a todo el ecosistema, no a una sola cadena. Todavía no implementado.</p>
       </div>
       <div class="cell">
         <h3>Composabilidad en C-Chain</h3>
-        <p><code>ComplianceGate</code> se integra en cualquier dApp EVM como una dependencia de 3 líneas: pools institucionales,
-        mercados acreditados, lending calificado - sin migrar nada.</p>
+        <p>Cualquier contrato EVM puede llamar a <code>verify(address)</code> en pocas líneas y decidir qué exige: una persona de cierto
+        tier, una empresa o un agente - sin migrar nada. Casos de uso que tenemos en mente: pools institucionales, mercados
+        acreditados, lending calificado. El <code>ComplianceGate</code> desplegado hoy es la versión más simple: solo revisa un tier mínimo,
+        así que una attestation de empresa o de agente también lo pasa.</p>
       </div>
     </div>
-    <p class="note"><strong>Actualización, 7 y 14 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
+    <p class="note"><strong>Actualización, 7, 14 y 22 de diciembre de 2026: firmas post-cuánticas del emisor.</strong> En Fuji,
       cada emisión también publica una firma ML-DSA-65 (NIST FIPS 204) sobre el registro de la attestation, con una llave
       del emisor registrada antes en <a href="https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87" target="_blank" rel="noopener noreferrer">PqKeyRegistry</a>; <code>@kumply/sdk</code> 1.7.0 la verifica con
       <code>checkPqAttestation(wallet)</code>. Después, ingenieros de Ava Labs publicaron una prueba de concepto de un
@@ -1019,8 +1016,11 @@ export const DECK_HTML_ES = `
       corren contra él con 0 fallas. El 14 de diciembre el autor del PR mergeó nuestra firma de Fuji a la suite de pruebas del
       precompile como vector de otra implementación (<a href="https://github.com/ava-labs/libevm/pull/335" target="_blank" rel="noopener noreferrer">ava-labs/libevm #335</a>); su comentario dice "A KUMPLY attestation signature
       published on Avalanche Fuji", y él <a href="https://github.com/ava-labs/libevm/pull/335#issuecomment-7702891959" target="_blank" rel="noopener noreferrer">escribió</a>: "I'm really glad to see that it works with an independent code base" (le da mucho gusto ver que funciona con una base de código independiente). Está en su rama de trabajo y llega a la rama principal de libevm solo si el
-      precompile llega. El precompile es experimental y no está activo en ninguna red; nuestras firmas son una
-      demo en testnet y protegen el registro de la attestation, no la wallet. Detalle completo:
+      precompile llega. El precompile es experimental y no está activo en C-Chain ni en Fuji; nuestras firmas son una
+      demo en testnet y protegen el registro de la attestation, no la wallet. El 22 de diciembre, en la L1 de pruebas de
+      Quill, la firma post-cuántica de Ava Labs para multifirmas de Safe, una Safe que necesita una firma común y una
+      ML-DSA-87 emitió y revocó una attestation en nuestro contrato sin cambios (<a href="https://github.com/kumplyprotocol/Kumply/tree/main/examples/quill-safe" target="_blank" rel="noopener noreferrer">prueba nuestra, con sus límites</a>);
+      nuestros contratos en vivo no se manejan así hoy. El 7 de diciembre, @avax reposteó <a href="https://x.com/kumplyavax/status/2130023148200538384" target="_blank" rel="noopener noreferrer">nuestro post sobre la prueba del precompile</a>; eso es alcance, no un respaldo. Detalle completo:
       <a href="https://kumply.xyz/blog/post-quantum-signatures-avalanche-ml-dsa-precompile" target="_blank" rel="noopener noreferrer">kumply.xyz/blog</a>.</p>
   </section>
 
@@ -1030,16 +1030,17 @@ export const DECK_HTML_ES = `
       <span class="eyebrow">Diferenciador</span>
       <span class="slide-num">07 / 12</span>
     </div>
-    <h2>KYA - Know Your Agent. Agentes ligados a un dueño responsable.</h2>
+    <h2>KYA - Know Your Agent. Agentes ligados a un dueño verificado.</h2>
     <p class="lede">
       Las DeFi agénticas están llegando: market makers autónomos, gestores de portafolio con IA, agentes on-chain
       manejando presupuestos reales. Todo protocolo va a necesitar distinguir un <strong>agente confiable y acotado</strong>
-      de un script anónimo - y hoy existen pocos rieles componibles on-chain para eso (el Agent Passport de Kite AI en Avalanche es pseudónimo, sin KYB detrás).
+      de un script anónimo - y hoy existen pocos rieles componibles on-chain para eso (el Agent Passport de Kite AI en Avalanche prueba que un agente pertenece a un humano verificado, pero por diseño el proveedor del servicio
+      <a href="https://docs.avax.network/blog/kite-passport-technical-deep-dive" target="_blank" rel="noopener noreferrer">no puede saber a cuál</a>).
     </p>
     <div class="grid cols-3">
       <div class="cell">
         <h3>Attestations Tier 5</h3>
-        <p>Los agentes obtienen una credencial on-chain Tier 5, diseñada para ligarse a un dueño verificado (Tier 4 KYB) - la responsabilidad encadena hacia arriba.</p>
+        <p>Los agentes obtienen una credencial on-chain Tier 5, diseñada para ligarse a un dueño verificado (Tier 4 KYB), para que quien trate con el agente pueda revisar quién está detrás.</p>
       </div>
       <div class="cell">
         <h3>Personas, empresas y agentes en un solo sistema</h3>
@@ -1079,7 +1080,7 @@ export const DECK_HTML_ES = `
     <p class="lede" style="margin-top: 1.5rem;">
       <strong>Software-only por diseño:</strong> no custodial, sin rieles fiat, sin venta de token negociable.
       KMP es el token de gas de la L1, no un producto de inversión. Esta postura está diseñada para mantener a KUMPLY fuera de clasificaciones
-      financieras reguladas - una opinión legal mexicana por escrito está planeada dentro de M3, antes de activar cualquier comisión en mainnet.
+      financieras reguladas - una opinión legal mexicana por escrito está planeada dentro de M2, antes de la primera verificación real y de activar cualquier comisión en mainnet.
     </p>
   </section>
 
@@ -1095,7 +1096,7 @@ export const DECK_HTML_ES = `
       evidencia de demanda comprometida. Convertirlo en design partners nombrados - builders y startups de Avalanche,
       el comprador real de corto plazo de KUMPLY, no necesariamente una institución regulada - es el milestone M0: acotado, con fecha,
       y con costo cero en la diapositiva 11. Los 2 integradores piloto que M0 está diseñado para confirmar (hasta hoy se ha corrido un piloto técnico, ver la
-      actualización del 30 de septiembre más abajo) son los candidatos para las integraciones piloto de M4 - un solo pipeline de proof-of-concept, no dos pedidos separados.
+      actualización del 30 de septiembre más abajo) son los candidatos para las integraciones de M3 - un solo pipeline, no dos pedidos separados.
       Preferimos mostrarte el hueco antes de que lo encuentres tú.</p>
     <p class="note"><strong>Actualización, 24 de septiembre y 2 de octubre de 2026:</strong> el hueco de arriba se acaba de reducir con
       un dato real, no una proyección. Un workshop técnico en vivo sobre KYA con Team1 LatAm cerró con
@@ -1123,27 +1124,27 @@ export const DECK_HTML_ES = `
     <div class="grid cols-3">
       <div class="cell">
         <h3>Presión regulatoria</h3>
-        <p>Bajo LFPDPPP, cada parte que almacena documentos de identidad carga con la responsabilidad de conservarlos. Las attestations ponen la
+        <p>Bajo LFPDPPP, cada parte que decide recabar y guardar documentos de identidad asume sus propias obligaciones sobre ellos. Las attestations ponen la
         <em>prueba</em> on-chain y dejan los <em>documentos</em> con un solo procesador independiente - la exposición deja de duplicarse.</p>
       </div>
       <div class="cell">
         <h3>El estándar institucional, a escala</h3>
-        <p>ERC-3643 ha tokenizado <strong>más de $32B en activos del mundo real en más de 180 jurisdicciones</strong>. La SEC lo nombra
-        en discursos oficiales, DTCC lo integró en ComposerX, MAS lo usa en Project Guardian, y avanza un proceso ISO.
-        Su arquitectura es la misma a la que llegamos de forma independiente: un registro de identidad on-chain,
+        <p>Tokeny, la empresa que creó ERC-3643, reporta <strong><a href="https://tokeny.com/erc3643/" target="_blank" rel="noopener noreferrer">más de $28B en activos tokenizados</a></strong> con él.
+        El presidente de la SEC lo nombró en <a href="https://www.sec.gov/newsroom/speeches-statements/atkins-digital-finance-revolution-073125" target="_blank" rel="noopener noreferrer">un discurso de julio de 2025</a> como ejemplo de estándar con cumplimiento integrado, DTCC lo cuenta entre
+        <a href="https://www.ledgerinsights.com/dtcc-joins-rwa-tokenization-body-erc3643/" target="_blank" rel="noopener noreferrer">los principales estándares que soporta ComposerX</a>, y hay <a href="https://www.erc3643.org/news/iso-standardization-initiative-for-the-t-rex-erc-3643-permissioned-tokens" target="_blank" rel="noopener noreferrer">una propuesta para llevarlo a ISO</a>. Su arquitectura se parece a la nuestra: un registro de identidad on-chain,
         claims verificados, emisores confiables, y un check de compliance antes de cada transferencia.</p>
       </div>
       <div class="cell">
         <h3>Avalanche ya es donde van las instituciones</h3>
-        <p>Los subnets Evergreen incrustan KYC/KYB a nivel de cadena mediante permisionamiento de validadores y allow-lists, y
-        Franklin Templeton y KKR ya lanzaron fondos tokenizados en Avalanche. El atractivo declarado
-        es una cadena <em>donde cada validador es conocido y pasó KYC</em>. Eso es exactamente lo que nuestra L1 exige en
-        código de contrato en vez de por política.</p>
+        <p>Las <a href="https://www.avax.network/about/blog/avalanche-launches-evergreen-for-institutional-blockchain-deployments" target="_blank" rel="noopener noreferrer">L1 Evergreen</a> de Avalanche se lanzaron para que las instituciones controlen quién usa y quién valida una cadena.
+        Franklin Templeton llevó <a href="https://www.avax.network/about/blog/franklin-templeton-launches-tokenized-money-market-fund-benji-avalanche" target="_blank" rel="noopener noreferrer">su fondo de mercado de dinero tokenizado</a> a Avalanche en 2024, y Securitize tokenizó ahí
+        <a href="https://www.ledgerinsights.com/kkr-fund-tokenized-avalanche-public-blockchain/" target="_blank" rel="noopener noreferrer">una participación en un fondo de KKR</a> en 2022. Nuestra L1 está diseñada para exigir una attestation KYB a cada validador
+        en código de contrato; está registrada en Fuji y todavía sin activar.</p>
       </div>
       <div class="cell">
         <h3>Señal del ecosistema</h3>
-        <p>El Hackathon LatAm Institucional de Avalanche (mayo 2026) se construyó alrededor de retos definidos por Arkangeles y
-        Bankaool. El ecosistema está activamente buscando rutas de despliegue institucional para esta región - esa señal de
+        <p>El <a href="https://build.avax.network/events/8a8ee2e9-d91d-4087-adba-c1221b72e407" target="_blank" rel="noopener noreferrer">Hackathon LatAm Institucional</a> de Avalanche (mayo 2026) se construyó alrededor de retos de empresas financieras de la
+        región, con sesiones sobre los de Arkangeles y Bankaool. El ecosistema está activamente buscando rutas de despliegue institucional para esta región - esa señal de
         demanda es de Avalanche, no algo que nosotros podamos reclamar.</p>
       </div>
       <div class="cell">
@@ -1207,11 +1208,11 @@ export const DECK_HTML_ES = `
       perspectives to the community. They also post regularly about Avalanche, helping more people learn about
       the ecosystem and stay connected. Their energy and teamwork make our community stronger." (cita original
       en inglés, el idioma de la llamada). Nota completa y captura: <a href="https://kumply.xyz/blog/team1-global-weekly-recognition" target="_blank" rel="noopener noreferrer">kumply.xyz/blog/team1-global-weekly-recognition</a>.</p>
-    <p class="note" style="margin-top: 1rem;"><strong>Bus factor, resuelto:</strong> la mayoría del código enviado
+    <p class="note" style="margin-top: 1rem;"><strong>Bus factor, dicho sin rodeos:</strong> la mayoría del código enviado
       sigue pasando hoy por un solo founder (Giovanny - cada commit atribuible a él, verificable en el historial
-      público del repo). Monserrat ya envió un fix real acá también (commit <code>49177e0</code>, validación de
-      dirección antes de <code>readContract</code>) - un segundo contribuidor es real, solo que todavía no está a
-      la par. Una persona externa al equipo también tiene tres pull requests fusionados, cada uno cerrando un "good first issue": <a href="https://github.com/kumplyprotocol/Kumply/pull/24" target="_blank" rel="noopener noreferrer">un fix de ESLint</a>, <a href="https://github.com/kumplyprotocol/Kumply/pull/25" target="_blank" rel="noopener noreferrer">la eliminación de un archivo de configuración y una imagen sin uso</a> y un helper puro <code>meetsTierRequirement()</code> en el SDK, con pruebas, que respeta la regla de tiers (<a href="https://github.com/kumplyprotocol/Kumply/pull/26" target="_blank" rel="noopener noreferrer">PR #26</a>). Es una persona contribuidora externa con tres PRs, no una comunidad de contribuidores.</p>
+      público del repo). Monserrat revisa y mergea: al 24 de diciembre de 2026, 63 de los 107 pull requests mergeados se mergearon desde su cuenta,
+      y un merge a main necesita la aprobación de alguien que no sea el autor. En código lleva un fix (<a href="https://github.com/kumplyprotocol/Kumply/commit/49177e0ade1c673e0267a8686f54f10b585c05ff" target="_blank" rel="noopener noreferrer">commit <code>49177e0</code></a>, validación de
+      dirección antes de <code>readContract</code>) y tiene un <a href="https://github.com/kumplyprotocol/Kumply/pull/112" target="_blank" rel="noopener noreferrer">rediseño de la página principal</a> en revisión. O sea: revisar y mergear ya no depende de una sola persona; escribir el código, en su mayoría, sí. Una persona externa al equipo también tiene tres pull requests fusionados, cada uno cerrando un "good first issue": <a href="https://github.com/kumplyprotocol/Kumply/pull/24" target="_blank" rel="noopener noreferrer">un fix de ESLint</a>, <a href="https://github.com/kumplyprotocol/Kumply/pull/25" target="_blank" rel="noopener noreferrer">la eliminación de un archivo de configuración y una imagen sin uso</a> y un helper puro <code>meetsTierRequirement()</code> en el SDK, con pruebas, que respeta la regla de tiers (<a href="https://github.com/kumplyprotocol/Kumply/pull/26" target="_blank" rel="noopener noreferrer">PR #26</a>). Es una persona contribuidora externa con tres PRs, no una comunidad de contribuidores.</p>
   </section>
 
   <!-- 11 · Roadmap y fondos -->
@@ -1226,19 +1227,24 @@ export const DECK_HTML_ES = `
         <thead><tr><th>Milestone</th><th>Entregable</th><th>Semanas</th><th>Presupuesto</th></tr></thead>
         <tbody>
           <tr><td>M0</td><td>Validación de demanda - 5 entrevistas estructuradas con operadores de L1 de Avalanche, plataformas de pago y proveedores de KYC sirviendo a LatAm. Entregable: un documento de hallazgos publicado con citas atribuibles, más 2 integradores piloto confirmados (builders/startups de Avalanche, no necesariamente instituciones reguladas) o una decisión documentada de re-enfocar el ICP. Corre haya o no grant, y no es un gate de desembolso - M1 arranca en paralelo en la semana 1</td><td class="num">1–2</td><td class="num">$0</td></tr>
-          <tr><td>M1</td><td>Hardening de seguridad y calidad de AttestationStore + ComplianceGate: análisis estático (Slither/Aderyn), suite de fuzz + invariant tests, cobertura ampliada de edge cases, detección de fallos y alertas en el path de emisión, y un threat-model report publicado - hallazgos corregidos, todo en el repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
-          <tr><td>M2</td><td>Entidad legal mexicana incorporada (prerrequisito duro: el tier de producción de Sumsub lo requiere), luego activación de producción de Sumsub y las primeras attestations KYC reales emitidas on-chain de punta a punta. Incluye una reserva acotada para el aprovisionamiento de KYB Tier-4, del que depende el gating de validadores de M4</td><td class="num">2–6</td><td class="num">$3,000</td></tr>
-          <tr><td>M3</td><td>Activación de comisiones de emisión en Mainnet C-Chain (las lecturas siguen gratis) - la capa de lectura gratis ya está en vivo y verificada en mainnet (autofinanciada, julio 2026); este milestone agrega una opinión legal fintech mexicana por escrito, registro de marca ante el IMPI, migra admin/treasury a operación con cold-key, activa comisiones tras el hardening, y libera el release del SDK para mainnet en npm</td><td class="num">6–9</td><td class="num">$2,000</td></tr>
-          <tr><td>M4</td><td>Activación de validador de la L1 de KUMPLY en Fuji; integración de ICM para lecturas de attestation cross-L1; 2 integraciones piloto generando actividad en mainnet</td><td class="num">9–12</td><td class="num">$3,000</td></tr>
+          <tr><td>M1</td><td>Hardening de seguridad de AttestationStore + ComplianceGate: análisis estático (Slither/Aderyn), pruebas de fuzz + invariantes en CI, y una alerta cuando una attestation no se logra emitir. <strong>Prueba:</strong> un reporte público de threat model con cada hallazgo corregido o explicado, todo en el repo</td><td class="num">1–3</td><td class="num">$2,000</td></tr>
+          <tr><td>M2</td><td>Listos para personas reales: empresa en México, aviso de privacidad completo, opinión legal por escrito y Sumsub en producción. No se verifica a ninguna persona real antes de tener el aviso de privacidad y la opinión. <strong>Prueba:</strong> la primera attestation KYC real en Mainnet C-Chain, con su transacción</td><td class="num">1–7</td><td class="num">$3,000</td></tr>
+          <tr><td>M3</td><td>2 proyectos ajenos al equipo revisan KUMPLY en su producto en vivo, al menos 1 en mainnet. El piloto de septiembre en Fuji no cuenta por sí solo. <strong>Prueba:</strong> su enlace público y transacciones desde wallets que no son nuestras</td><td class="num">4–9</td><td class="num">$2,000</td></tr>
+          <tr><td>M4</td><td>Uso real: 4 proyectos integrados en total y 25 personas reales verificadas en mainnet, ninguna del equipo. <strong>Prueba:</strong> attestations on-chain y un reporte público de resultados, incluido lo que no funcionó</td><td class="num">8–12</td><td class="num">$3,000</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note"><strong>M0 ya está produciendo señal, no solo planes.</strong> Un integrador externo,
       0xgasless, ya corrió un piloto técnico (ver la actualización del 30 de septiembre en la diapositiva 9). Una conversación temprana distinta -
-      con Fernando, fundador de <a href="https://wasiai.io/" target="_blank" rel="noopener noreferrer">WasiAI</a>,
-      una plataforma de pagos agénticos multi-chain, en vivo en Avalanche entre otras redes - cerró con un claro
+      con quien fundó una plataforma de pagos agénticos multi-chain, en vivo en Avalanche entre otras redes - cerró con un claro
       "todavía no": sin fondos reales en juego hoy, revisar cuando terceros puedan publicar agentes pagados en la
-      plataforma. Eso en sí es un hallazgo real de M0, no un tropiezo.</p>
+      plataforma. Eso en sí es un hallazgo real de M0, no un tropiezo. Lo que falta al 24 de diciembre de 2026: el documento de hallazgos no se
+      ha publicado y uno de los dos integradores piloto está por confirmarse. Las semanas de la tabla se cuentan desde la aprobación.</p>
+    <p class="note"><strong>Plan actualizado el 24 de diciembre de 2026: mismo monto, mismas 12 semanas, pruebas más claras.</strong> Revisamos
+      nuestros milestones como lo haría quien evalúa un grant y cambiamos tres cosas. La opinión legal pasó de M3 a M2, para que llegue
+      antes de la primera verificación real. M3 y M4 ahora pagan por proyectos y personas que usan KUMPLY. La activación de la L1, ICM, la
+      comisión de emisión, la marca y la verificación de empresas (KYB) quedan fuera de este grant: siguen en nuestro roadmap y las
+      retomamos cuando un integrador las necesite.</p>
     <p class="note"><strong>M1 no es teórico - aquí hay uno que encontramos mientras preparábamos esta aplicación.</strong>
       Una verificación de identidad aprobada no logró producir su credencial on-chain. La causa: el RPC público de Fuji
       devolvió intermitentemente una estimación de gas de ~9.3&times;10<sup>15</sup>, muy por encima del límite de bloque, así que la emisión revirtió
@@ -1246,47 +1252,26 @@ export const DECK_HTML_ES = `
       no fue la mala estimación - fue que el fallo era <strong>silencioso</strong>. Ese es exactamente el tipo de trabajo que
       financia M1: no solo análisis estático, sino detección y alertas para que una attestation perdida aparezca de inmediato
       en vez de parecer un spinner colgado.</p>
-    <p class="note"><strong>A dónde va realmente el dinero.</strong> M0 no cuesta nada salvo secuenciación - es lo primero que
-      hacemos, porque la parte más débil de esta aplicación es la demanda no comprobada y preferimos resolverla en la semana dos
-      que descubrirla en el mes seis. Todo lo que sigue son costos duros, desglosados contra las
-      <strong>tarifas publicadas de Sumsub (revisadas en agosto 2026)</strong>: Basic es $149/mes mínimo a $1.35 por
-      verificación, Compliance $299/mes a $1.85. <strong>Los $3,000 de M2 se desglosan en ~$900 para seis meses de Sumsub
-      Basic, ~$1,000 para incorporar la entidad mexicana, y ~$1,100 acotados contra la cotización pendiente de Enterprise
-      para KYB Tier-4.</strong> Esa reserva es deliberada, no relleno: KYB es el gate para el registro de validadores, así que
-      M4 no se puede entregar tal como está diseñado si el aprovisionamiento de Tier-4 no está financiado - y el precio de Enterprise
-      es la única línea que genuinamente no podemos pronosticar. Si la cotización sale más baja, el saldo se regresa o se
-      reasigna con tu aprobación; si sale más alta, re-acotamos el alcance en vez de sobrepasarnos. A nuestro volumen, el piso mensual
-      de Basic ya cubre ~110 verificaciones, así que no hace falta una línea aparte por consulta.
-      Empezamos en Basic y no en Compliance a propósito: la diferencia es la revisión antilavado. Si a KUMPLY le aplica
-      alguna obligación antilavado es parte de la opinión legal por escrito de M3; mientras tanto, subimos de plan el mes en que un cliente lo pida, no antes. Seis meses de
-      runway, no doce, porque este es un programa de doce semanas y preferimos devolver alcance sin usar que prepagar una
-      suscripción para un producto que todavía está probando demanda. El KYB Tier-4 es <strong>solo Enterprise y se cotiza
-      por cliente; esa cotización está pendiente</strong>, y re-acotaremos contra ella en vez de rellenar ahora.
-      A diferencia de los costos recurrentes de verificación de identidad y hardening que este grant está diseñado
-      para cubrir, los $1,000 de incorporación en M2 son un gasto único que podemos autofinanciar si hace falta -
-      saldría de runway que preferiríamos usar en otra cosa, retrasando gasto no crítico, no bloqueando el milestone.
-      M3 cubre la opinión legal fintech mexicana por escrito, el registro de marca ante el IMPI, y la configuración
-      de treasury con cold-key antes de activar cualquier comisión. Si la opinión legal o el registro de marca ante
-      el IMPI resultan no ser elegibles para el grant, esa porción de M3 se reasigna a extender el alcance de
-      seguridad de M1 - el milestone se sigue entregando, solo con más hardening y menos papeleo. <strong>M4</strong> cubre un año de hosting dedicado del nodo
-      validador junto con el trabajo de ICM y dos integraciones piloto.
-      <strong>M1 es $2,000</strong>, más que nuestro primer borrador, porque su alcance creció: además del tooling open-source
-      (Slither, Aderyn, fuzzing) y el threat model publicado, ahora financia detección y alertas de fallos en el
-      path de emisión - el hueco que expuso el incidente de arriba.</p>
-    <p class="note"><strong>Diseñado para discreción.</strong> Los milestones están acotados de forma independiente, así que el plan se degrada con gracia
-      si se financia por debajo del pedido completo: <strong>$5,000</strong> entrega M1–M2 (contratos endurecidos, entidad incorporada, verificaciones
-      reales de producción), <strong>$7,000</strong> agrega activación de comisiones en mainnet y la opinión legal, y el
-      <strong>$10,000</strong> completo completa la activación de la L1 e integraciones piloto. Nota dónde el dinero <em>no</em> se
-      concentra: los costos del proveedor de verificación de identidad son aproximadamente el <strong>20% del pedido total</strong>, y más de la mitad
-      de eso es la reserva retornable de KYB. El resto es
-      trabajo de seguridad, una entidad legal y su opinión, e infraestructura que mantiene corriendo una L1 de compliance. Lo que este
-      presupuesto deliberadamente
-      <strong>no</strong> incluye: una auditoría formal de terceros del gestor de validadores de la L1,
-      acotada para financiamiento de Retro9000 / Accelerator una vez que el uso en mainnet demuestre demanda. Nada de lo que financia este grant
-      pone fondos de usuarios bajo custodia en mainnet. <strong>Ya enviado y autofinanciado antes de esta aplicación</strong> - y no
-      facturado a ella: el lanzamiento en Mainnet C-Chain del núcleo no-custodial (verificado en Snowtrace), la suite completa de tests con CI,
-      el SDK publicado en npm, y el dashboard/demo en vivo en kumply.xyz.</p>
-    <p class="note"><strong>También autofinanciado antes de esta aplicación: una auditoría contra el código fuente real de Avalanche, no solo la documentación.</strong>
+    <p class="note"><strong>A dónde va realmente el dinero.</strong> M0 no cuesta nada y lo hacemos primero, porque la demanda no comprobada es
+      la parte más débil de esta aplicación. <strong>M1, M3 y M4 pagan nuestro tiempo de ingeniería</strong>: el hardening, ayudar a cada equipo a
+      integrarse y operar el servicio mientras la gente lo usa. <strong>M2 paga costos externos</strong>: ~$900 por seis meses de Sumsub Basic
+      ($149/mes mínimo a $1.35 por verificación, tarifas publicadas de Sumsub, revisadas el 24 de diciembre de 2026) y ~$2,100 para la
+      empresa, el aviso de privacidad y la opinión legal. Esas cotizaciones siguen pendientes. Si salen más bajas, el saldo pasa a trabajo de
+      seguridad, con tu aprobación; si salen más altas, te avisamos antes de gastar y ajustamos el alcance contigo.
+      El mínimo mensual de Sumsub ya cubre unas 110 verificaciones, muy por encima de las 25 personas de M4.
+      Si a KUMPLY le aplica alguna obligación antilavado es parte de la opinión legal.</p>
+    <p class="note"><strong>Qué nos puede retrasar.</strong> La empresa, la opinión legal y la revisión de Sumsub dependen de terceros, así que
+      empiezan en la semana 1. Si una se atrasa, las integraciones de M3 siguen avanzando en Fuji, lo decimos en público, y la segunda mitad del grant espera.</p>
+    <p class="note"><strong>Dos mitades, para que arriesgues menos.</strong> Sugerimos $5,000 al inicio, porque los costos externos de M2 van primero, y los otros $5,000 solo cuando las
+      pruebas de M3 y M4 sean públicas: $2,000 y $3,000. También nos funciona que paguen milestone por milestone. <strong>$5,000</strong> cubren M1 y M2: contratos endurecidos y
+      la primera verificación real. <strong>$7,000</strong> agregan dos integraciones en vivo. <strong>$10,000</strong> lo llevan a cuatro proyectos integrados y 25
+      personas verificadas.</p>
+    <p class="note"><strong>Lo que este presupuesto no incluye:</strong> una auditoría de terceros. Durante M1 pediremos cotizaciones en el
+      <a href="https://build.avax.network/audits" target="_blank" rel="noopener noreferrer">programa de auditorías de Avalanche</a>, que es gratis, para que el siguiente paso tenga un precio real. Nada de lo que financia este grant pone
+      fondos de usuarios bajo custodia en mainnet. <strong>Ya enviado y autofinanciado, sin cobrarlo aquí:</strong> los contratos de mainnet, administrados desde el
+      22 de diciembre por una <a href="https://snowtrace.io/address/0xc57b3A291e84FA0274d5A037836E7641AEe6dB50" target="_blank" rel="noopener noreferrer">Safe que necesita 2 de 3 firmas</a>; la suite de pruebas con CI;
+      <a href="https://www.npmjs.com/package/@kumply/sdk" target="_blank" rel="noopener noreferrer">@kumply/sdk</a> en npm, que apunta a los <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596" target="_blank" rel="noopener noreferrer">contratos actuales de mainnet</a>; y el dashboard y la demo en vivo.</p>
+    <p class="note"><strong>También autofinanciado antes de esta aplicación: una revisión nuestra contra el código fuente real de Avalanche, no solo la documentación.</strong> No es una auditoría de terceros.
       Revisar KumplyValidatorSetManager directamente contra ava-labs/icm-contracts encontró un bug crítico en nuestro propio contrato que hubiera
       bloqueado permanentemente la activación de la L1 - corregido, redesplegado, y re-verificado en Fuji. El mismo proceso reportó 3 bugs
       reales de documentación en el paquete comunitario AVAXSKILLS
@@ -1299,7 +1284,7 @@ export const DECK_HTML_ES = `
       (<a href="https://github.com/Ayomisco/avaxskills/pull/5" target="_blank" rel="noopener noreferrer">#5</a>,
       <a href="https://github.com/Ayomisco/avaxskills/pull/6" target="_blank" rel="noopener noreferrer">#6</a>,
       <a href="https://github.com/Ayomisco/avaxskills/pull/7" target="_blank" rel="noopener noreferrer">#7</a>,
-      ninguno mergeado todavía). Reporte completo:
+      ninguno mergeado al 24 de diciembre de 2026). Reporte completo:
       <a href="https://github.com/kumplyprotocol/Kumply/blob/main/docs/audits/avalanche-ecosystem-audit-2026-08-17.md" target="_blank" rel="noopener noreferrer">docs/audits</a>.</p>
   </section>
 
@@ -1310,12 +1295,12 @@ export const DECK_HTML_ES = `
       <span class="slide-num">12 / 12</span>
     </div>
     <h2>Financia el puente de beta a producción.</h2>
-    <p class="lede">
+    <p class="lede"><strong>Pedimos $10,000 para 12 semanas, en dos mitades:</strong> M1 $2,000, M2 $3,000, M3 $2,000 y M4 $3,000. M0 no cuesta nada.</p>
+    <p class="lede" style="margin-top: 1rem;">
       KUMPLY ya está construido, probado, y en vivo en Mainnet C-Chain como beta gratuita de solo lectura - eso lo
-      enviamos nosotros mismos. Lo que separa esta beta de verificaciones reales de producción son exactamente dos cosas
-      que un equipo de dos personas autofinanciado no puede pagar por su cuenta: <strong>los costos de verificación de identidad en producción</strong>
-      y un <strong>proceso disciplinado de hardening de seguridad</strong> antes de que las comisiones se activen en el núcleo de mainnet.
-      Eso es lo que compra este grant - todo lo demás lo enviamos nosotros.
+      enviamos nosotros mismos. Dos cosas separan esta beta de las verificaciones reales de producción, y un equipo de dos personas autofinanciado no puede pagar ambas por su cuenta: <strong>los costos de verificación de identidad en producción</strong>
+      y un <strong>proceso disciplinado de hardening de seguridad</strong> antes de verificar a la primera persona real. Esos son los primeros $5,000 (M1 y M2). Los otros $5,000 pagan por uso:
+      dos proyectos en vivo con KUMPLY (M3), y después cuatro proyectos y 25 personas reales verificadas en mainnet (M4). Esa segunda mitad se paga solo cuando su prueba es pública.
     </p>
     <div class="grid cols-2">
       <div class="cell">
@@ -1332,6 +1317,7 @@ export const DECK_HTML_ES = `
       <a href="https://discord.gg/fuSpmPa9dc">Discord</a>
       <a href="https://t.me/+1X7jBa3Avb84NWU5">Telegram</a>
       <a href="https://x.com/kumplyavax">X</a>
+      <a href="mailto:hello@kumply.xyz">hello@kumply.xyz</a>
       <a href="https://kumply.xyz/demo">Demo en vivo</a>
       <a href="https://kumply.xyz/verify">Flujo de verificación</a>
       <a href="https://kumply.xyz/check">Revisar una wallet</a>
@@ -1340,7 +1326,7 @@ export const DECK_HTML_ES = `
       <a href="https://www.npmjs.com/package/@kumply/cli">@kumply/cli</a>
       <a href="https://www.npmjs.com/package/@kumply/mcp">@kumply/mcp</a>
       <a href="https://registry.modelcontextprotocol.io/?q=io.github.kumplyprotocol%2Fkumply">MCP Registry</a>
-      <a href="https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71">Snowtrace</a>
+      <a href="https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596">Snowtrace</a>
     </div>
     <p class="legal">
       Las marcas AVALANCHE® y AVAX® son propiedad de Ava Labs, Inc. KUMPLY es un proyecto independiente -

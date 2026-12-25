@@ -4,7 +4,7 @@ Thanks for helping. KUMPLY is a pnpm monorepo: Solidity contracts, a TypeScript 
 
 ## Setup
 
-Requirements: Node.js 20, pnpm 10.
+Requirements: Node.js 20 or newer, pnpm 10 or newer.
 
 ```bash
 git clone https://github.com/kumplyprotocol/Kumply.git
@@ -22,7 +22,10 @@ Keep everything green before opening a PR. New code needs tests.
 pnpm test                               # everything
 pnpm --filter @kumply/contracts test    # Hardhat + Chai
 pnpm --filter @kumply/sdk test          # Vitest
+pnpm --filter @kumply/cli test          # Vitest
+pnpm --filter @kumply/mcp test          # Vitest
 pnpm --filter @kumply/api test          # Vitest + Supertest
+pnpm --filter web test                  # Vitest
 pnpm --filter web build                 # Next.js build
 ```
 

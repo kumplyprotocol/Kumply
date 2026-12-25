@@ -44,14 +44,15 @@ if (await client.isPersonAtLeast("0xUserAddress", TIER.STANDARD)) {
 
 | Contract | Network | Address |
 |----------|---------|---------|
-| AttestationStore | Mainnet C-Chain | [`0xa116261Ed3a848A9E1cd34923D5A0442D1455F71`](https://snowtrace.io/address/0xa116261Ed3a848A9E1cd34923D5A0442D1455F71) |
-| ComplianceGate | Mainnet C-Chain | [`0x01BEEA13A485c7bAD58f926E345325e9e3773bEe`](https://snowtrace.io/address/0x01BEEA13A485c7bAD58f926E345325e9e3773bEe) |
+| AttestationStore | Mainnet C-Chain | [`0xe796e3dF685Fd9C813948aC6f993597a198B9596`](https://snowtrace.io/address/0xe796e3dF685Fd9C813948aC6f993597a198B9596) |
+| ComplianceGate | Mainnet C-Chain | [`0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601`](https://snowtrace.io/address/0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601) |
 | AttestationStore | Fuji Testnet | [`0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD`](https://testnet.snowtrace.io/address/0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD) |
 | ComplianceGate | Fuji Testnet | [`0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF`](https://testnet.snowtrace.io/address/0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF) |
 | KumplyValidatorSetManager | Fuji Testnet | [`0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64`](https://testnet.snowtrace.io/address/0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64) |
 | IdentityLinkRegistry | Fuji Testnet | [`0x5853e1582Adb38301DF87b415f481A2d37c79DAc`](https://testnet.snowtrace.io/address/0x5853e1582Adb38301DF87b415f481A2d37c79DAc) |
+| PqKeyRegistry | Fuji Testnet | [`0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87`](https://testnet.snowtrace.io/address/0x2Ba6cd94F66889E1467209E8e88Ef4FCa24e1c87) |
 
-All addresses ship in the SDK as the `DEPLOYMENTS` constant — no copy-pasting needed.
+All addresses ship in the SDK as the `DEPLOYMENTS` constant (`PQ_KEY_REGISTRY` for PqKeyRegistry), so there is no need to copy them.
 Mainnet currently runs as a **read-only beta with `verificationFee = 0`**; the automated
 Sumsub KYC flow issues attestations on Fuji.
 
@@ -62,7 +63,7 @@ The SDK only reads. Attestations are written to `AttestationStore` by KUMPLY's v
 
 - **Fuji:** the user verifies at [kumply.xyz/verify](https://kumply.xyz/verify) (Sumsub flow), and the
   attestation is issued automatically to the wallet they verify with.
-- **Mainnet:** read-only beta. Attestations are issued manually for now.
+- **Mainnet:** read-only beta. No attestations have been issued there yet, and no address holds `VERIFIER_ROLE`.
 
 Your app then checks that wallet with `verify()` or one of the helpers below.
 
@@ -135,7 +136,7 @@ const r = await client.checkPqAttestation(address, bundle, { pqKeyRegistryAddres
 if (r.attestation !== "active") {
   // expired, revoked or never issued: stop here, whatever r.pq says
 }
-r.pq; // "valid" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable"
+r.pq; // "valid" | "stale" | "unsigned" | "unrecognized-key" | "invalid-signature" | "not-applicable"
 ```
 
 A signature counts only if it comes from the key pinned in `PQ_ISSUER_KEYS` for the verifier that issued the record, and that key is the first one the verifier registered on-chain. Needs Node >= 20.19 or a bundler.
@@ -295,7 +296,7 @@ import {
 
 The **KUMPLY Compliance L1** is a planned custom Avalanche L1 (ACP-77 + ACP-99) whose validator manager gates registration on a KUMPLY attestation: today the deployed `KumplyValidatorSetManager` accepts Tier 4 (KYB) or higher, and a fix that restricts it to exactly Tier 4 is already in the code and ships with the manager's redeploy before the L1 is activated. The chain is registered on the Fuji P-Chain with its genesis committed, and the manager is deployed and verified on Fuji C-Chain, but it is not initialized and the L1 has no validators yet.
 
-> **Don't use `network: "kumply-l1"` until activation.** Its public RPC does not serve requests yet (it answers HTTP 405). Constructing a client with `network: "kumply-l1"` throws a clear error unless you pass your own `rpcUrl` (for example a local devnet). `KUMPLY_L1_CONFIG.live` is `false` until activation. See [kumply.xyz/l1](https://kumply.xyz/l1) for live status and [`contracts/l1/`](https://github.com/kumplyprotocol/Kumply/tree/main/contracts/l1) for the architecture.
+> **Don't use `network: "kumply-l1"` until activation.** Its public RPC does not serve the chain yet. Constructing a client with `network: "kumply-l1"` throws a clear error unless you pass your own `rpcUrl` (for example a local devnet). `KUMPLY_L1_CONFIG.live` is `false` until activation. See [kumply.xyz/l1](https://kumply.xyz/l1) for live status and [`contracts/l1/`](https://github.com/kumplyprotocol/Kumply/tree/main/contracts/l1) for the architecture.
 
 ## Using ABIs directly with viem
 

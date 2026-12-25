@@ -1,6 +1,6 @@
 {
-  "_comment": "KUMPLY Compliance L1 — Subnet-EVM genesis (ACP-77 compliant)",
-  "_chainId": "43210 reserved for the KUMPLY Compliance L1 (Fuji-testnet variant: 432103)",
+  "_comment": "KUMPLY Compliance L1 — Subnet-EVM genesis (designed for ACP-77). Commented source; the version registered on Fuji is .deployment/genesis.clean.json",
+  "_chainId": "43210 reserved for the KUMPLY Compliance L1 (registered on Fuji with this same ID)",
   "config": {
     "chainId": 43210,
     "homesteadBlock": 0,
@@ -31,13 +31,13 @@
     },
     "allowFeeRecipients": false,
     "warpConfig": {
-      "_comment": "Warp Messaging enabled at genesis — required for ACP-77 P-Chain communication and cross-L1 attestation propagation",
+      "_comment": "Warp Messaging enabled at genesis — needed for ACP-77 messages with the P-Chain, and for the planned cross-L1 attestation propagation",
       "blockTimestamp": 0,
       "quorumNumerator": 67,
       "requirePrimaryNetworkSigners": true
     },
     "contractDeployerAllowListConfig": {
-      "_comment": "Only KYB-verified institutions (resolved off-chain at deploy time) may deploy contracts. Admin = KUMPLY deployer wallet (Tier 4/KYB attested in AttestationStore on C-Chain). Admin can grant deploy rights to additional KYB-verified addresses post-genesis via setEnabled.",
+      "_comment": "Only KYB-verified institutions (checked off-chain; an admin adds each address) may deploy contracts. Admin = KUMPLY deployer wallet (Tier 4/KYB attested in AttestationStore on C-Chain). Admin can grant deploy rights to additional KYB-verified addresses post-genesis via setEnabled.",
       "blockTimestamp": 0,
       "adminAddresses": [
         "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076"
@@ -55,9 +55,9 @@
     }
   },
   "alloc": {
-    "_comment_purpose": "FUJI TESTNET ONLY. KMP has no market value and is non-tradable in this deployment. Mainnet KMP allocation is explicitly NOT defined here — it will be set by KUMPLY governance at L1 mainnet launch, after (a) on-chain traction is demonstrated, (b) institutional validator agreements are formalized, and (c) a written Mexican legal opinion confirms the software-only positioning of the protocol.",
+    "_comment_purpose": "FUJI TESTNET ONLY. KMP has no market value and is non-tradable in this deployment. Mainnet KMP allocation is explicitly NOT defined here — it will be set by KUMPLY governance at L1 mainnet launch, after (a) on-chain traction is demonstrated, (b) institutional validator agreements are formalized, and (c) there is a written Mexican legal opinion on the software-only design.",
     "_comment_supply": "Total testnet supply = 1,000,000,000 KMP (1e9 * 1e18 wei = 1e27 wei = 0x33B2E3C9FD0803CE8000000). 100% allocated to the deployer/operator wallet for testnet operations (faucet distribution, demo grants, hackathon stipends, validator gas top-ups).",
-    "_comment_legal": "This genesis allocation is a testnet operational choice, NOT a binding mainnet tokenomics commitment. KMP is not an investment instrument, not e-money, not a virtual asset offered for exchange under LFPIORPI Art. 17 fracción XVI. See LEGAL_REVIEW_BRIEF.md (gitignored, internal) for the pending counsel scope.",
+    "_comment_legal": "This genesis allocation is a testnet operational choice, NOT a binding mainnet tokenomics commitment. KMP is the gas token of this testnet: it is not offered for sale or exchange and is not meant as an investment. How Mexican law classifies it is pending a written legal opinion.",
     "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076": {
       "balance": "0x33B2E3C9FD0803CE8000000"
     }

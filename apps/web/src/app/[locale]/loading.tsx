@@ -1,4 +1,7 @@
+import { useTranslations } from "next-intl";
+
 export default function Loading() {
+  const t = useTranslations("Layout");
   return (
     <div style={{
       display: 'flex',
@@ -17,7 +20,7 @@ export default function Loading() {
         animation: 'spin 0.8s linear infinite'
       }} />
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      <p style={{ color: 'var(--text-tertiary)', fontSize: '0.875rem' }}>Loading…</p>
+      <p style={{ color: 'var(--text-tertiary)', fontSize: '0.875rem' }}>{t("loading")}</p>
     </div>
   );
 }

@@ -107,6 +107,49 @@ describe("ComplianceGate", function () {
     });
   });
 
+  describe("Admin transfer", function () {
+    it("moves the admin only after the proposed address accepts", async function () {
+      await expect(gate.connect(admin).proposeAdmin(verifiedUser.address))
+        .to.emit(gate, "AdminTransferProposed")
+        .withArgs(admin.address, verifiedUser.address);
+      expect(await gate.admin()).to.equal(admin.address);
+      expect(await gate.pendingAdmin()).to.equal(verifiedUser.address);
+
+      await expect(gate.connect(verifiedUser).acceptAdmin())
+        .to.emit(gate, "AdminTransferred")
+        .withArgs(admin.address, verifiedUser.address);
+      expect(await gate.admin()).to.equal(verifiedUser.address);
+      expect(await gate.pendingAdmin()).to.equal(ethers.ZeroAddress);
+
+      await expect(gate.connect(admin).updateRequiredTier(3)).to.be.revertedWithCustomError(gate, "NotAdmin");
+      await gate.connect(verifiedUser).updateRequiredTier(3);
+      expect(await gate.requiredTier()).to.equal(3);
+    });
+
+    it("only the admin proposes and only the proposed address accepts", async function () {
+      await expect(gate.connect(unverifiedUser).proposeAdmin(unverifiedUser.address))
+        .to.be.revertedWithCustomError(gate, "NotAdmin");
+      await expect(gate.connect(unverifiedUser).acceptAdmin())
+        .to.be.revertedWithCustomError(gate, "NotPendingAdmin");
+      await gate.connect(admin).proposeAdmin(verifiedUser.address);
+      await expect(gate.connect(unverifiedUser).acceptAdmin())
+        .to.be.revertedWithCustomError(gate, "NotPendingAdmin");
+      await expect(gate.connect(admin).acceptAdmin())
+        .to.be.revertedWithCustomError(gate, "NotPendingAdmin");
+    });
+
+    it("a new proposal replaces the last one, and zero cancels it", async function () {
+      await gate.connect(admin).proposeAdmin(verifiedUser.address);
+      await gate.connect(admin).proposeAdmin(verifier.address);
+      await expect(gate.connect(verifiedUser).acceptAdmin())
+        .to.be.revertedWithCustomError(gate, "NotPendingAdmin");
+      await gate.connect(admin).proposeAdmin(ethers.ZeroAddress);
+      await expect(gate.connect(verifier).acceptAdmin())
+        .to.be.revertedWithCustomError(gate, "NotPendingAdmin");
+      expect(await gate.admin()).to.equal(admin.address);
+    });
+  });
+
   describe("Fee Integration — Verify Once model", function () {
     const FEE = 100n;
 

@@ -2,8 +2,10 @@
 
 KUMPLY's codebase, documentation, and this repository's engineering process use AI assistance
 (Claude Code, Anthropic). This file discloses that use plainly, for grant reviewers and anyone
-else evaluating the project. Every AI-assisted commit carries a `Co-Authored-By: Claude Sonnet 5
-<noreply@anthropic.com>` trailer, which is the ongoing, code-level record of this disclosure.
+else evaluating the project. Since 18 August 2026, every AI-assisted commit by the team carries a `Co-Authored-By:` trailer that names
+the Claude model used for it, which is the ongoing, code-level record of this disclosure. Some
+earlier commits, from May to 17 August 2026, do not carry it, so a missing trailer there does not
+mean AI was not used.
 Findings and fixes that touch identity-verification logic, custody, or an already-deployed and
 verified contract are reported first and confirmed by a human before being applied, not applied
 automatically.
@@ -159,3 +161,17 @@ description discloses AI assistance explicitly, same as every finding in this do
 validate` (the repo's own CI check) passes locally for all edited files before each PR was opened.
 None of these PRs are merged yet - the README's finding table links directly to each PR's live
 status rather than asserting it's accepted.
+
+## 24 Dec 2026 - site, README and litepaper against live state
+
+An AI-assisted pass compared kumply.xyz (every page, both languages, both networks), the README,
+the litepaper and the L1 documents with what is deployed, published on npm and passing in CI. It
+fixed out-of-date addresses, dates and test counts, removed claims the code or the chain could not
+back, and found one real bug: the dashboard read its history with a call that public RPCs no longer
+accept, so it showed zeros.
+
+A second pass the same day followed the README on a clean clone and checked the L1 documents against
+the ACPs and Ava Labs' source. It fixed the setup steps (the tests failed without building the SDK
+first), an environment variable the site never read, a litepaper line that said L1 validators are
+paid by the ACP-77 fee when they pay it, and another that said a commitment was on-chain when it
+is only in a repository file.

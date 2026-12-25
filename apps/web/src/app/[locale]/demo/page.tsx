@@ -6,7 +6,7 @@ import { tierLabel } from "@/lib/tier-labels";
 import { useAccount } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { Link } from "@/i18n/routing";
-import { KumplyClient, meetsTierRequirement } from "@kumply/sdk";
+import { DEPLOYMENTS, KumplyClient, meetsTierRequirement } from "@kumply/sdk";
 import { useKumplyNetwork } from "@/providers/KumplyNetworkProvider";
 
 const TIER_COLORS: Record<number, string> = {
@@ -31,11 +31,10 @@ interface CheckResult {
 // Seeded example addresses (Fuji fixtures from seed-fuji.ts; subjects never sign).
 //  - Tier 2 person: 0x1F98... ("Standard KYC - retail trader")
 //  - Tier 4 business: 0xD650... ("Demo KYB Business")
-// Mainnet: 0x55a3... is the KUMPLY verifier wallet. Mainnet has no attestations yet
-// (read-only beta), so every mainnet check is expected to show "no credential".
+// Mainnet has no attestations yet (read-only beta), so there is no example to show there:
+// the use cases always read Fuji. "Check any address" and "my wallet" follow the selected network.
 const DEMO_PERSON_WALLET_FUJI = "0x1F98431c8aD98523631AE4a59f267346ea31F984";
 const DEMO_VERIFIED_WALLET_FUJI = "0xD65042534CE80fcb641fd6Eb99a16eBF6C0cd076";
-const DEMO_VERIFIED_WALLET_MAINNET = "0x55a3D0a6bF61bFcE5b2526cd6e089545007aFE8D";
 const DEAD_WALLET = "0x000000000000000000000000000000000000dead";
 
 // Tiers 1-3 are a ladder for people; 4 (business) and 5 (agent) are separate
@@ -97,6 +96,7 @@ const COPY = {
     upgrade: "Upgrade verification", noCredential: "No active credential found for this address.", getVerified: "Get a credential",
     validUntil: "Valid until", placeholder: "0x... wallet address", requiredOption: (n: number, l: string) => `Required: Tier ${n} (${l})`,
     sdkDocs: "SDK docs", dateLocale: "en-US",
+    fujiExamples: "This example runs on Fuji Testnet: Mainnet has no attestations yet. The two checks with your own address use the network you selected.",
   },
   es: {
     cases: {
@@ -113,6 +113,7 @@ const COPY = {
     upgrade: "Subir de nivel", noCredential: "Esta dirección no tiene una credencial vigente.", getVerified: "Obtener credencial",
     validUntil: "Vigente hasta el", placeholder: "0x... dirección de wallet", requiredOption: (n: number, l: string) => `Requerido: Tier ${n} (${l})`,
     sdkDocs: "Docs del SDK", dateLocale: "es-MX",
+    fujiExamples: "Este ejemplo corre en Fuji Testnet: en Mainnet todavía no hay atestaciones. Las dos revisiones con tu propia dirección usan la red que elegiste.",
   },
 };
 
@@ -125,7 +126,6 @@ export default function DemoPage() {
   const { open } = useAppKit();
   const { network, contractAddress, complianceGateAddress } = useKumplyNetwork();
   const explorerUrl = network === "mainnet" ? "https://snowtrace.io" : "https://testnet.snowtrace.io";
-  const verifiedExample = network === "mainnet" ? DEMO_VERIFIED_WALLET_MAINNET : DEMO_VERIFIED_WALLET_FUJI;
 
   const [selectedUseCase, setSelectedUseCase] = useState<UseCase>(USE_CASES[0]);
   const ucCopy = c.cases[selectedUseCase.id];
@@ -136,7 +136,7 @@ export default function DemoPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function runCheck(addresses: string[], requiredTier: number, labels: string[]) {
+  async function runCheck(addresses: string[], requiredTier: number, labels: string[], onFuji = network === "fuji") {
     if (!contractAddress) {
       setError(c.noContract);
       return;
@@ -147,40 +147,38 @@ export default function DemoPage() {
     setResultLabels(labels);
 
     try {
-      const client = new KumplyClient({ network, contractAddress });
+      const client = onFuji
+        ? new KumplyClient({ network: "fuji", contractAddress: DEPLOYMENTS.fuji.attestationStore })
+        : new KumplyClient({ network, contractAddress });
+      // A failed read must show the connection error below, never "not verified".
       const checks = await Promise.all(
         addresses.map(async (addr): Promise<CheckResult> => {
-          try {
-            const result = await client.verify(addr);
-            return {
-              address: addr,
-              verified: result.verified,
-              tier: result.tier,
-              expiry: result.expiry,
-              requiredTier,
-              accessGranted: result.verified && meetsRequirement(result.tier, requiredTier),
-            };
-          } catch {
-            return { address: addr, verified: false, tier: 0, expiry: 0, requiredTier, accessGranted: false };
-          }
+          const result = await client.verify(addr.toLowerCase());
+          return {
+            address: addr,
+            verified: result.verified,
+            tier: result.tier,
+            expiry: result.expiry,
+            requiredTier,
+            accessGranted: result.verified && meetsRequirement(result.tier, requiredTier),
+          };
         })
       );
       setResults(checks);
-    } catch (e) {
-      setError(c.connectError(network === "mainnet" ? "Mainnet" : "Fuji testnet"));
+    } catch {
+      setError(c.connectError(onFuji ? "Fuji testnet" : "Mainnet"));
     } finally {
       setLoading(false);
     }
   }
 
   function handleUseCaseDemo() {
-    // On mainnet there are no seeded fixtures, so both slots use the verifier wallet / dead wallet.
-    const walletA = network === "mainnet" ? verifiedExample : selectedUseCase.walletA;
-    const walletB = network === "mainnet" ? DEAD_WALLET : selectedUseCase.walletB;
+    // The seeded example wallets only exist on Fuji.
     runCheck(
-      [walletA, walletB],
+      [selectedUseCase.walletA, selectedUseCase.walletB],
       selectedUseCase.requiredTier,
-      [ucCopy.a, ucCopy.b]
+      [ucCopy.a, ucCopy.b],
+      true
     );
   }
 
@@ -275,6 +273,9 @@ export default function DemoPage() {
           <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: "0.75rem" }}>
             {ucCopy.description}
           </p>
+          {network === "mainnet" && (
+            <p style={{ fontSize: "0.8rem", color: "var(--text-tertiary)", lineHeight: 1.6, marginBottom: "0.75rem" }}>{c.fujiExamples}</p>
+          )}
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)" }}>{c.requiredTier}</span>
             <span style={{ fontSize: "0.85rem", fontWeight: 700, color: TIER_COLORS[selectedUseCase.requiredTier] }}>

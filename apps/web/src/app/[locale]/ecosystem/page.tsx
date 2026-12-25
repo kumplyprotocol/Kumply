@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { Link } from "@/i18n/routing";
 import { getLocale } from "next-intl/server";
 
@@ -39,6 +40,8 @@ const content = {
     tx3Label: "Operación patrocinada, wallet de control",
   },
 };
+
+export const generateMetadata = () => pageMetadata("/ecosystem", "ecosystem");
 
 export default async function EcosystemPage() {
   const locale = await getLocale();

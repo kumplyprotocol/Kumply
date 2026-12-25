@@ -73,7 +73,7 @@ export default function VerifyPage() {
   async function launchSumsub() {
     if (!address || sdkLaunchedRef.current) return;
     // Automated attestations are only issued on Fuji — the Sumsub webhook
-    // writes to the Fuji AttestationStore. Mainnet attestations are manual.
+    // writes to the Fuji AttestationStore. Mainnet has no issuer yet.
     if (network === "mainnet") {
       setError(t("mainnetKycNotice"));
       setStep("tierSelect");

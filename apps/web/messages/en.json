@@ -249,7 +249,7 @@
     "mainnetGate": "Compliance Gate",
     "ruleTitle": "How tiers compare",
     "ruleDesc": "Tiers 1 to 3 are a ladder for people: Standard (2) also covers Enhanced (3). Tier 4 (Business, KYB) and Tier 5 (AI Agent, KYA) are separate categories, not higher levels. A business is not a person with extra checks, and an agent is not a business. So a protocol should ask for \"a person at level 2 or higher\", \"a business\" or \"an agent\", never for \"tier 2 or higher\".",
-    "ruleGateNote": "The ComplianceGate contracts already deployed on Fuji and Mainnet C-Chain still use the old single ladder (tier >= 2). They are immutable; a category-aware gate is planned for mainnet hardening.",
+    "ruleGateNote": "The ComplianceGate contracts already deployed on Fuji and Mainnet C-Chain still use the old single ladder (tier >= 2). Their code cannot be changed; a category-aware gate is planned for mainnet hardening.",
     "tier1Features": [
       "Email verification",
       "Phone number (code)"
@@ -358,11 +358,15 @@
     "pmCounterDesc": "It is a historical counter of every issuance, including re-issues. It does not go down on revocation or expiry, so it is not the number of currently valid attestations.",
     "pmSnippetTitle": "Example: validation helper without TIMESTAMP",
     "pmSnippetNote": "Example code, not audited. It compiles and is tested in the KUMPLY repo (contracts/examples/KumplyPaymasterCheck.sol), including a trace check that it never executes TIMESTAMP. It requires an exact tier (5 for agents), because tiers 4 and 5 are categories, not higher levels. Adapt requiredTier and the rest of your paymaster logic to your own policy.",
-    "gateLadderNote": "The deployed ComplianceGate contracts (Fuji and Mainnet C-Chain) check tier >= 2, the old single-ladder rule, so businesses (Tier 4) and agents (Tier 5) pass them. They are immutable; a category-aware gate is planned for mainnet hardening."
+    "gateLadderNote": "The deployed ComplianceGate contracts (Fuji and Mainnet C-Chain) check tier >= 2, the old single-ladder rule, so businesses (Tier 4) and agents (Tier 5) pass them. Their code cannot be changed; a category-aware gate is planned for mainnet hardening."
   },
   "Network": {
     "title": "Fuji Testnet",
     "subtitle": "This is our sandbox environment. Use it to test your integration before going to production.",
+    "subtitleMainnet": "Mainnet is a read-only beta: apps can already read the contracts, but no attestations have been issued here yet.",
+    "statusLabel": "Status",
+    "currency": "Currency",
+    "liveOn": "Live on {network}",
     "status": "Network Status",
     "online": "Online",
     "blockHeight": "Block Height",
@@ -372,10 +376,14 @@
     "faucetDesc": "You need test AVAX® tokens to interact with KUMPLY contracts on Fuji. It’s free and takes 10 seconds.",
     "contractsTitle": "KUMPLY Contracts",
     "contractsSubtitle": "Live and ready for testing",
+    "contractsSubtitleMainnet": "Deployed on December 22, 2026, with verified source",
     "attestationStore": "AttestationStore",
     "complianceGate": "ComplianceGate",
     "pqKeyRegistry": "PqKeyRegistry (post-quantum keys and signatures)",
+    "identityLinkRegistry": "IdentityLinkRegistry (several wallets, one identity)",
     "verifierAddress": "Admin / Verifier",
+    "adminAddress": "Admin (Safe multisig, 2 of 3)",
+    "mainnetAdminNote": "No address can issue attestations on Mainnet yet: a verifier will be added when identity checks move to production.",
     "viewOnSnowtr": "View ↗",
     "addToWallet": "Add Fuji to Your Wallet",
     "addToWalletDesc": "One click to configure MetaMask or Core for the AVALANCHE® Fuji testnet."
@@ -458,6 +466,7 @@
     }
   },
   "Legal": {
+    "updated": "Last updated: {date, date, long}",
     "privacy": {
       "title": "Privacy",
       "subtitle": "What data we process, why, and what happens on-chain",
@@ -499,7 +508,7 @@
       "title": "Security and audits",
       "subtitle": "What we review today and what is still pending",
       "p1": "When you handle identity credentials, security is part of the product. We plan audits of each component as it is built: smart contracts first, then the encryption and cross-chain layers once they exist.",
-      "p2": "Our smart contracts are open-source and tested in CI on every push. Team-led hardening (static analysis, fuzz testing, a published threat model) is planned as our next milestone, with formal third-party audits after that. The fix for issue #4 and a capped, two-step read fee are already in the code and ship with the next contract deployment. All results will be published here.",
+      "p2": "Our smart contracts are open-source and tested in CI on every push. Team-led hardening (static analysis, fuzz testing, a published threat model) is planned as our next milestone, with formal third-party audits after that. The fix for issue #4 and a capped, two-step read fee are live on Mainnet C-Chain since December 22, 2026; the Fuji deployment is older and does not have them. All results will be published here.",
       "f1Title": "Smart contract audit (planned)",
       "f1Desc": "Planned: formal third-party review of all on-chain logic. Today: team code review, tests in CI, an internal report in docs/audits, and the ValidatorSetManager reviewed against Ava Labs' reference code. Not a formal audit.",
       "f2Title": "Encryption review",
@@ -534,13 +543,19 @@
     "issuedAt": "Issued",
     "validUntil": "Valid Until",
     "tierDistTitle": "Tier Distribution",
-    "tierDistDesc": "Distribution of issued credentials by tier (last 10,000 blocks).",
+    "tierDistDesc": "Every attestation issued so far, by tier. Renewals count; expired and revoked ones are included.",
     "viewContract": "View Contract on Snowtrace",
     "refresh": "Refresh",
     "recentTitle": "Recent Attestations",
-    "recentDesc": "Last 50 attestations within the last 10,000 blocks. Updates every 30 seconds.",
+    "recentDesc": "The last 50 attestations issued. Updates every minute.",
     "loading": "Loading on-chain data…",
-    "noEvents": "No attestation events found in the last 10,000 blocks.",
+    "noEvents": "No attestations issued on this network yet.",
+    "historyError": "The attestation history could not be read right now. The totals above come straight from the contract.",
+    "autoRefresh": "Auto-refresh 60s",
+    "colSubject": "Subject",
+    "colTx": "Transaction",
+    "invalidAddress": "Invalid address (0x followed by 40 hex characters).",
+    "queryError": "Could not query the contract. Check your connection.",
     "statTotalFuji": "Demo attestations (issued by KUMPLY)",
     "statReadFee": "Read fee",
     "statFeesCollected": "Read fees collected",
@@ -683,7 +698,7 @@
       "title": "Smart Contracts",
       "subtitle": "AttestationStore and ComplianceGate are on Mainnet C-Chain and Fuji; IdentityLinkRegistry, PqKeyRegistry and the ValidatorSetManager are on Fuji only. Each is open-source, internally reviewed, and documented with NatSpec.",
       "methodsLabel": "Key methods",
-      "gateLadderNote": "Note: both deployed ComplianceGate contracts check tier >= requiredTier with requiredTier = 2, the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. They are immutable; a category-aware gate is planned for mainnet hardening. For new integrations, call verify() and compare by category (see the tier rule)."
+      "gateLadderNote": "Note: both deployed ComplianceGate contracts check tier >= requiredTier with requiredTier = 2, the old single-ladder rule, so a Tier 4 business or a Tier 5 agent passes them. Their code cannot be changed; a category-aware gate is planned for mainnet hardening. For new integrations, call verify() and compare by category (see the tier rule)."
     },
     "sdk": {
       "title": "SDK Reference",
@@ -937,5 +952,71 @@
     "pqInvalid": "The post-quantum signature does not match this credential.",
     "pqError": "Could not read the post-quantum signature.",
     "privacy": "The lookup runs in your browser against Avalanche's public RPC. KUMPLY's servers don't receive or store what you check. Opening a shared /check link is a normal page visit for our host."
+  },
+  "Meta": {
+    "home": {
+      "title": "Know who's behind the wallet, or the agent",
+      "description": "Before your app lets a wallet or an AI agent in, KUMPLY tells you whether a verified person or company stands behind it, and at what level. Public attestations on Avalanche® C-Chain; documents stay with the identity provider. Non-custodial."
+    },
+    "verify": {
+      "title": "Get your credential",
+      "description": "Connect your wallet and request a demo KUMPLY credential on Fuji Testnet. Mainnet issuance is not open yet."
+    },
+    "tiers": {
+      "title": "Verification levels",
+      "description": "Three levels for people, one for companies and one for AI agents: what each KUMPLY credential says and what it does not."
+    },
+    "demo": {
+      "title": "Live demo",
+      "description": "Run a live on-chain check: which wallets a lending protocol, a tokenized fund or an agent marketplace would let in, and why."
+    },
+    "dashboard": {
+      "title": "Verification dashboard",
+      "description": "Every attestation KUMPLY has issued on Avalanche®, by level and by date, read from the public contracts."
+    },
+    "developers": {
+      "title": "Developers",
+      "description": "Require a verification from your app or your Solidity contract: SDK, contracts, CLI, MCP server and API."
+    },
+    "docs": {
+      "title": "Documentation",
+      "description": "Contracts, SDK, CLI, MCP server, API, tiers and architecture of KUMPLY on Avalanche®, with the live addresses."
+    },
+    "build": {
+      "title": "What to build with KUMPLY",
+      "description": "Ideas by category for Avalanche® builders: where a verified person, company or agent makes the product work, with code to start."
+    },
+    "hackathon": {
+      "title": "Hackathon kit",
+      "description": "Everything to add KUMPLY to a hackathon project in an afternoon: test wallets, addresses, snippets and ideas."
+    },
+    "ecosystem": {
+      "title": "Integrations",
+      "description": "The Avalanche® pieces KUMPLY works with today, the ones being built and the ones planned."
+    },
+    "network": {
+      "title": "Networks and contracts",
+      "description": "RPC, chain ID, faucet and the KUMPLY contract addresses on Avalanche® Mainnet C-Chain and Fuji Testnet."
+    },
+    "l1": {
+      "title": "Compliance L1 (planned)",
+      "description": "A planned Avalanche L1 whose validators must hold a KYB attestation. Registered on Fuji, not activated yet."
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or was moved.",
+    "home": "Back to home",
+    "check": "Check a wallet or agent"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. You can try again or go back to the home page.",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "Layout": {
+    "skip": "Skip to main content",
+    "loading": "Loading…"
   }
 }

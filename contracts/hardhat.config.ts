@@ -24,7 +24,7 @@ const config: HardhatUserConfig = {
       accounts: process.env.DEPLOYER_PRIVATE_KEY ? [process.env.DEPLOYER_PRIVATE_KEY] : [],
     },
     avalanche: {
-      url: "https://api.avax.network/ext/bc/C/rpc",
+      url: process.env.AVALANCHE_RPC_URL || "https://api.avax.network/ext/bc/C/rpc",
       chainId: 43114,
       // Mainnet uses its own key so the Fuji key never signs on mainnet
       // (and vice versa). Falls back to DEPLOYER_PRIVATE_KEY if unset.

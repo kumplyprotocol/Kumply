@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { CodeBlock } from "@/components/CodeBlock";
 import { DocsTocSelect } from "@/components/DocsTocSelect";
 
-const ATTESTATION_STORE_MAINNET = "0xa116261Ed3a848A9E1cd34923D5A0442D1455F71";
+const ATTESTATION_STORE_MAINNET = "0xe796e3dF685Fd9C813948aC6f993597a198B9596";
 const ATTESTATION_STORE_FUJI = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
-const COMPLIANCE_GATE_MAINNET = "0x01BEEA13A485c7bAD58f926E345325e9e3773bEe";
+const COMPLIANCE_GATE_MAINNET = "0xDe9b45193Dc99ae02C1b1f61E63574C06F7A1601";
 const ATTESTATION_STORE = "0xa3Bc5564A18e107807aF41fF2a5215Db050b22dD";
 const COMPLIANCE_GATE = "0xcFDdeA5482baE9A6733B58F6a39FC36BCe6164cF";
 const VALIDATOR_SET_MANAGER = "0x935114966Ac6CB6Ec569c8C6959aDF5Ceb9E6f64";
@@ -94,6 +95,8 @@ function AddressRow({ label, value, href }: { label: string; value: string; href
     </div>
   );
 }
+
+export const generateMetadata = () => pageMetadata("/docs", "docs");
 
 export default function DocsPage() {
   const t = useTranslations("Docs");
@@ -260,12 +263,17 @@ checkCompliance(address) payable → (bool, uint32)
 issueAttestation(address, uint32 tier, uint64 expiry)
 revoke(address)
 setSubscription(address gate, bool)
-setVerificationFee(uint256 wei)
+proposeVerificationFee(uint256 wei)   // capped; applies after 7 days
+applyVerificationFee()
+cancelVerificationFeeChange()
+// The Fuji deployment still has the older one-step setVerificationFee(uint256)
 
 // ComplianceGate
 protectedAction() payable
 updateRequiredTier(uint32)
 getVerificationFee() view
+proposeAdmin(address)
+acceptAdmin()
 
 // KumplyValidatorSetManager (ACP-99)
 initiateValidatorRegistration(nodeID, blsKey, balOwner, disOwner, weight)
