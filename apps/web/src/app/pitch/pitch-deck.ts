@@ -640,6 +640,8 @@ export const DECK_HTML = `
       every project. They join all our meetings, share ideas, and bring new perspectives to the community. They
       also post regularly about Avalanche, helping more people learn about the ecosystem and stay connected.
       Their energy and teamwork make our community stronger." Full writeup and screenshot: <a href="https://kumply.xyz/blog/team1-global-weekly-recognition" target="_blank" rel="noopener noreferrer">kumply.xyz/blog/team1-global-weekly-recognition</a>.</p>
+    <p class="note" style="margin-top: 1rem;"><strong>Recognized by Team1 LatAm:</strong> on December 30, 2026, the chapter
+      named KUMPLY one of its 2 featured projects of the year (<a href="https://x.com/Team1LatAm/status/2138438482137899290" target="_blank" rel="noopener noreferrer">video</a> in Spanish, at 0:38).</p>
     <p class="note" style="margin-top: 1rem;"><strong>Bus factor, stated plainly:</strong> most shipped code still runs
       through one founder today (Giovanny - every commit attributable to him, verifiable in the repo's public
       history). Monserrat reviews and merges: as of December 24, 2026, 63 of the 107 merged pull requests were merged from the M0nsxx account,
@@ -1208,6 +1210,8 @@ export const DECK_HTML_ES = `
       perspectives to the community. They also post regularly about Avalanche, helping more people learn about
       the ecosystem and stay connected. Their energy and teamwork make our community stronger." (cita original
       en inglés, el idioma de la llamada). Nota completa y captura: <a href="https://kumply.xyz/blog/team1-global-weekly-recognition" target="_blank" rel="noopener noreferrer">kumply.xyz/blog/team1-global-weekly-recognition</a>.</p>
+    <p class="note" style="margin-top: 1rem;"><strong>Reconocidos por Team1 LatAm:</strong> el 30 de diciembre de 2026, el
+      chapter nombró a KUMPLY como uno de sus 2 proyectos destacados del año (<a href="https://x.com/Team1LatAm/status/2138438482137899290" target="_blank" rel="noopener noreferrer">video</a>, minuto 0:38).</p>
     <p class="note" style="margin-top: 1rem;"><strong>Bus factor, dicho sin rodeos:</strong> la mayoría del código enviado
       sigue pasando hoy por un solo founder (Giovanny - cada commit atribuible a él, verificable en el historial
       público del repo). Monserrat revisa y mergea: al 24 de diciembre de 2026, 63 de los 107 pull requests mergeados se mergearon desde su cuenta,
